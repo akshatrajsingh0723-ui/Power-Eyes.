@@ -18,7 +18,7 @@ function freePort() {
 
 async function startServer(env = {}) {
   const port = await freePort();
-  const child = spawn(process.execPath, ['--max-old-space-size=192', 'backend/server.js'], {
+  const child = spawn(process.execPath, ['--max-old-space-size=128', 'backend/server.js'], {
     cwd: APP,
     // keys blanked so a local .env cannot switch the AI on during the test
     env: { ...process.env, PORT: String(port), GEMINI_API_KEY: '', GEMINI_API_KEYS: '', BEDROCK_API_KEY: '', ADMIN_TOKEN: '', ...env },
@@ -87,6 +87,25 @@ test('server without ADMIN_TOKEN', async t => {
     assert.equal(r.status, 403);
   });
 
+  await t.test('river sketches are capped (tracing costs about points squared)', async () => {
+    const long = Array.from({ length: 65 }, (_, i) => [25 + i * 0.01, 82 + i * 0.01]);
+    const ok = [[30.1, 78.3], [29.9, 78.2]];
+    const many = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [`s${i}`, ok]));
+    const r = await fetch(`${srv.base}/api/v1/rivers/trace`, {
+      method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': '198.51.100.30' },
+      body: JSON.stringify({ sketches: { long, ...many } }),
+    });
+    assert.equal(r.status, 200);
+    const { rivers: out } = await r.json();
+    assert.ok(!('long' in out), 'a 65-point sketch is not traced');
+    assert.equal(Object.keys(out).length, 15, 'at most 16 sketches are read (the long one counts but is skipped)');
+    const atlas = await fetch(`${srv.base}/api/v1/dam/atlas`, {
+      method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': '198.51.100.31' },
+      body: JSON.stringify({ sketch: long }),
+    });
+    assert.equal(atlas.status, 400, 'the dam atlas refuses a 65-point sketch too');
+  });
+
   await t.test('river tracing is rate-limited per visitor', async () => {
     const body = JSON.stringify({ sketches: { a: [[30.1, 78.3], [29.9, 78.2]] } });
     const statuses = [];
@@ -98,14 +117,62 @@ test('server without ADMIN_TOKEN', async t => {
     assert.equal(statuses.at(-1), 429);
   });
 
+  await t.test('Solar Eyes is served, with its map data and the right types', async () => {
+    const page = await fetch(`${srv.base}/solar-eyes/index.html`);
+    assert.equal(page.status, 200);
+    assert.match(await page.text(), /Solar Eyes/);
+    const shell = await (await fetch(`${srv.base}/`)).text();
+    assert.match(shell, /id="btn-solar"/);
+    const geo = await fetch(`${srv.base}/solar-eyes/data/districts.geojson`, { headers: { 'accept-encoding': 'gzip' } });
+    assert.equal(geo.status, 200);
+    assert.match(geo.headers.get('content-type'), /application\/geo\+json/);
+    // the same file again comes from the size-limited cache, still with the right type
+    const again = await fetch(`${srv.base}/solar-eyes/data/districts.geojson`);
+    assert.equal(again.status, 200);
+    assert.match(again.headers.get('content-type'), /application\/geo\+json/);
+    assert.equal((await fetch(`${srv.base}/solar-eyes/SOURCE.json`)).status, 200);
+    assert.equal((await fetch(`${srv.base}/solar-eyes/.hidden`)).status, 404);
+  });
+
+  await t.test('a snap request with a point far outside its box is refused, and the server keeps running', async () => {
+    // 55 bytes that used to run the server out of memory (densifying a line to longitude 100000)
+    const r = await fetch(`${srv.base}/api/v1/rivers/snap`, {
+      method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': '198.51.100.40' },
+      body: '{"lines":[[[5,5],[100000,5]]],"bbox":[0,0,10,10],"z":9}',
+    });
+    assert.equal(r.status, 400);
+    const flipped = await fetch(`${srv.base}/api/v1/rivers/snap`, {
+      method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': '198.51.100.41' },
+      body: JSON.stringify({ lines: [[[5, 5], [6, 6]]], bbox: [10, 10, 0, 0], z: 9 }),
+    });
+    assert.equal(flipped.status, 400, 'a box with west > east is refused');
+    assert.equal((await fetch(`${srv.base}/api/v1/health`)).status, 200);
+  });
+
+  await t.test('a null byte in a file path is a 404, not a server error', async () => {
+    assert.equal((await fetch(`${srv.base}/index.html%00`)).status, 404);
+  });
+
+  await t.test('an empty proxy header still counts as a remote visitor for the admin', async () => {
+    const r = await fetch(`${srv.base}/api/admin27/overview`, { headers: { via: '1.1 proxy' } });
+    assert.equal(r.status, 404);
+  });
+
   await t.test('weather refuses invalid coordinates without calling out', async () => {
     const r = await fetch(`${srv.base}/api/v1/weather?lat=91&lon=0`);
     assert.equal(r.status, 400);
   });
 });
 
+test('a short ADMIN_TOKEN keeps the admin off', async t => {
+  const srv = await startServer({ ADMIN_TOKEN: 'short-token-123' });
+  t.after(() => srv.stop());
+  const r = await fetch(`${srv.base}/api/admin27/overview`, { headers: { ...proxied, authorization: 'Bearer short-token-123' } });
+  assert.equal(r.status, 404);
+});
+
 test('server with ADMIN_TOKEN', async t => {
-  const TOKEN = 'test-token-0123456789abcdef';
+  const TOKEN = 'test-token-0123456789abcdef-0123456789abcd'; // 40 characters: shorter ones keep the admin off
   const srv = await startServer({ ADMIN_TOKEN: TOKEN });
   t.after(() => srv.stop());
   const admin = (headers = {}) => fetch(`${srv.base}/api/admin27/overview`, { headers });

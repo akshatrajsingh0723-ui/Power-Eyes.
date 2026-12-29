@@ -17,7 +17,8 @@ const URL = (z, x, y) => `https://s3.amazonaws.com/elevation-tiles-prod/terrariu
 const SOURCE = 'AWS Terrain Tiles (Mapzen/Tilezen: SRTM, GMTED, ETOPO1 and national DEMs), ~38 m';
 
 const tiles = new Map(); // key → Promise<Float32Array>
-const MAX_TILES = 200;   // Int16 tiles: ~26 MB worst case (the free host has 512 MB in total)
+// Int16 tiles, ~128 kB each: 120 = ~15 MB worst case (the free host has 512 MB in total, most of it data)
+const MAX_TILES = Number(process.env.ELEVATION_CACHE_TILES) || 120;
 
 /** PNG → raw pixels { width, height, bpp, px } (8-bit RGB/RGBA). Also used for JRC water tiles. */
 function decodePngPixels(buf) {

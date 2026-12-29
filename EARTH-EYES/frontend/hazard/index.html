@@ -137,7 +137,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     'use strict';
-    // Demo places follow the Forest / River toggle of the main app (?mode=forest|river).
+    // Demo places follow the Forest / River / Solar tabs of the main app (?mode=forest|river|solar).
     const PRESETS = {
       river: [
         { name: 'Joshimath, Chamoli (India)', lat: 30.555, lon: 79.565 },
@@ -154,8 +154,19 @@
         { name: 'São Félix do Xingu, Pará (Brazil)', lat: -6.6, lon: -52.3 },
         { name: 'Riau, Sumatra (Indonesia)', lat: -0.2, lon: 101.95 },
       ],
+      // Large mapped solar plants of Solar Eyes: coordinates as in solar-eyes/data/solar_points.json (plant = 1),
+      // names from the same records in solar-eyes/data/tiles/solar/*.json, district and state from data/districts.json
+      solar: [
+        { name: 'Bhadla Solar Park, Phalodi (Rajasthan)', lat: 27.4904, lon: 71.95392 },
+        { name: 'Pavagada Solar Park, Tumakuru (Karnataka)', lat: 14.23654, lon: 77.42073 },
+        { name: 'Kurnool Ultra Mega Solar Park, Nandyal (Andhra Pradesh)', lat: 15.67239, lon: 78.29232 },
+        { name: 'Rewa Ultra Mega Solar, Rewa (Madhya Pradesh)', lat: 24.46776, lon: 81.54677 },
+      ],
     };
-    let mode = new URLSearchParams(location.search).get('mode') === 'forest' ? 'forest' : 'river';
+    // Unknown or missing modes fall back to River (hasOwn: names like "constructor" are not modes)
+    const knownMode = m => typeof m === 'string' && Object.hasOwn(PRESETS, m);
+    const urlMode = new URLSearchParams(location.search).get('mode');
+    let mode = knownMode(urlMode) ? urlMode : 'river';
 
     const map = L.map('map', { worldCopyJump: true, zoomControl: false }).setView([25, 20], 3);
     L.control.zoom({ position: 'bottomleft' }).addTo(map);
@@ -186,10 +197,10 @@
       }));
     }
     showPresets();
-    // The main app tells us when the user switches Forest / River
+    // The main app tells us when the user switches Forest / River / Solar
     window.addEventListener('message', e => {
       if (e.origin !== location.origin || e.data?.type !== 'hazard-mode') return;
-      if (e.data.mode !== mode && PRESETS[e.data.mode]) { mode = e.data.mode; showPresets(); }
+      if (e.data.mode !== mode && knownMode(e.data.mode)) { mode = e.data.mode; showPresets(); }
     });
 
     // Inside the main app's overlay: let Esc close it.

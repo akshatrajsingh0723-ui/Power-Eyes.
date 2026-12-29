@@ -6,9 +6,10 @@ services:
     runtime: node
     plan: free
     buildCommand: "true"
-    # node directly (npm would add a ~50 MB process); a 192 MB heap leaves room in 512 MB for the
-    # ~250 MB of river, soil and climate data held outside the heap
-    startCommand: node --max-old-space-size=192 backend/server.js
+    # node directly (npm would add a ~50 MB process). A 128 MB heap leaves room in 512 MB for the
+    # ~290 MB of river, soil and climate data and file caches held outside the heap; with 192 MB, V8
+    # kept ~150 MB of mostly empty heap after a large river map, with 128 MB it gives it back
+    startCommand: node --max-old-space-size=128 backend/server.js
     healthCheckPath: /api/v1/health
     envVars:
       - key: NODE_VERSION

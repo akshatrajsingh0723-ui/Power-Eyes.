@@ -346,7 +346,7 @@ async function treeLoss(lat, lon, halfKm = 5) {
 // Main
 // ---------------------------------------------------------------------------
 async function assess({ lat, lon, name, focus }) {
-  focus = focus === 'forest' ? 'forest' : 'river';
+  focus = focus === 'forest' || focus === 'solar' ? focus : 'river'; // only steers the prompt (forest also adds tree loss)
   lat = Number(lat); lon = Number(lon);
   if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 85 || Math.abs(lon) > 180) {
     throw httpError(400, 'Valid lat and lon are required.');
@@ -396,7 +396,9 @@ RULES
 - If the GloFAS mean flow is far from the HydroRIVERS mean discharge, the flood grid cell may be on a different stream: lower your confidence and say so.
 - ${focus === 'forest'
     ? 'FOCUS: forests. Lead with deforestation and land-cover change (clearings, plantations, burn scars, roads into forest) and the hazards it drives (erosion, landslides, flash floods). Use tree_cover_loss numbers when present.'
-    : 'FOCUS: rivers. Lead with floods, river flow, sediment, low flow and slope hazards along the river.'}
+    : focus === 'solar'
+      ? 'FOCUS: a ground-mounted solar plant. Lead with the hazards to the plant and its access: flooding and waterlogging of the site, landslides and erosion on nearby slopes, and dust or sand that soils the panels (use type "other" for dust). Say whether panels are visible in the image.'
+      : 'FOCUS: rivers. Lead with floods, river flow, sediment, low flow and slope hazards along the river.'}
 - This is a screening aid, not an official warning.
 - Write every string as a normal, short English sentence with spaces (e.g. "Bare landslide scars on the slope above the town"), never hyphenated-keywords.`;
 

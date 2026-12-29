@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solar Eyes — India Rooftop &amp; Solar Farm Intelligence</title>
+<meta name="description" content="Solar Eyes, the India Solar Map inside Earth Eyes: rooftop and solar farm potential for the districts of India, mapped solar, district adoption of PM Surya Ghar, and area analysis from open data.">
+<meta name="theme-color" content="#050d1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f5b83d'/%3E%3Cg stroke='%23f5b83d' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M16 2v4M16 26v4M2 16h4M26 16h4M6 6l3 3M23 23l3 3M6 26l3-3M23 9l3-3'/%3E%3C/g%3E%3C/svg%3E">
+<script>
+  // Inside the Earth Eyes shell (an iframe) the shell's mode switch floats over this page: style.css keeps controls clear of it.
+  try { if (window.self !== window.top) document.documentElement.classList.add("in-shell"); } catch (e) { document.documentElement.classList.add("in-shell"); }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Leaflet 1.9.4 (BSD-2-Clause, vendor/LEAFLET-LICENSE.txt), bundled: no CDN at run time. -->
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="map" role="application" aria-label="Map of India's districts. Hover a district or city for details, click a spot for its coordinates, double-click a district for all its solar."></div>
+
+<!-- header: brand left, status right; the middle stays empty for the Earth Eyes mode switch -->
+<header class="header" id="header">
+  <button class="menu-btn" id="se-menu" type="button" aria-controls="control-panel" aria-expanded="false" aria-label="Show the controls" title="Controls">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span class="menu-label" aria-hidden="true">Controls</span>
+  </button>
+  <div class="header-brand brand" title="Solar Eyes: the India Solar Map inside Earth Eyes">
+    <div class="brand-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5b83d" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></div>
+    <div class="brand-text">
+      <h1>Solar Eyes</h1>
+      <span>India Rooftop &amp; Solar Farm Intelligence</span>
+    </div>
+  </div>
+  <div class="header-spacer" aria-hidden="true"></div>
+  <div class="header-status" id="se-status" data-state="loading" role="status" aria-live="polite">
+    <span class="status-dot" aria-hidden="true"></span>
+    <span class="status-text" id="se-status-text">Loading map data…</span>
+  </div>
+</header>
+
+<!-- left: controls -->
+<aside class="panel panel-left" id="control-panel" aria-label="Solar Eyes controls">
+  <section class="panel-section">
+    <h2 class="panel-title">Location Input</h2>
+    <div class="input-group search">
+      <label for="q">Search by Name</label>
+      <div class="search-box">
+        <svg class="mag" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="q" type="text" placeholder="e.g. Jaipur, or 28.61, 77.21" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list" aria-label="Search a place in India or enter coordinates">
+      </div>
+      <ul class="sugg" id="sugg" role="listbox" aria-label="Places"></ul>
+    </div>
+    <div class="divider"><span>or enter coordinates</span></div>
+    <form class="coords-row" id="se-coords" novalidate>
+      <div class="input-group">
+        <label for="se-lat">Latitude</label>
+        <div class="prefix-input"><span class="prefix" id="se-lat-p" aria-hidden="true">N</span>
+          <input type="number" id="se-lat" placeholder="e.g. 28.61" step="any" min="-90" max="90" inputmode="decimal" autocomplete="off"></div>
+      </div>
+      <div class="input-group">
+        <label for="se-lon">Longitude</label>
+        <div class="prefix-input"><span class="prefix" id="se-lon-p" aria-hidden="true">E</span>
+          <input type="number" id="se-lon" placeholder="e.g. 77.21" step="any" min="-180" max="180" inputmode="decimal" autocomplete="off"></div>
+      </div>
+      <button class="btn-icon" id="se-go" type="submit" title="Drop a pin at these coordinates" aria-label="Drop a pin at these coordinates"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </form>
+    <div class="input-group radius">
+      <label for="se-radius">Analysis Radius (km)</label>
+      <input type="range" id="se-radius" min="0.5" max="5" step="0.5" value="5" disabled aria-describedby="se-rval" style="--fill: 100%">
+      <div class="range-label">
+        <span id="se-rmin">0.5 km</span>
+        <output class="range-value" id="se-rval" for="se-radius">5 km</output>
+        <span id="se-rmax"></span>
+      </div>
+    </div>
+    <button class="btn-primary" id="se-rooftop" type="button">Analyse Rooftop Solar</button>
+    <button class="btn-accent farm" id="se-farm" type="button">Find Solar Farm Land</button>
+    <button class="btn-accent" id="se-draw" type="button">Draw Your Own Solar Area</button>
+    <p class="panel-hint" id="se-pin-hint">Pick a spot first: click the map, search a place or enter coordinates.</p>
+  </section>
+  <section class="panel-section">
+    <h2 class="panel-title">Explore the Data</h2>
+    <div class="tools" role="toolbar" aria-label="Map tools">
+      <button class="btn-tool tool" id="t-state" type="button" title="India and its states: totals" aria-label="India and State Totals: the states and union territories">India &amp; State Totals</button>
+      <button class="btn-tool tool" id="t-review" type="button" title="Review: fix plant positions and label sample roofs on satellite imagery" aria-label="Review mode: fix plants and label samples">Review Mode</button>
+      <button class="btn-tool tool" id="t-about" type="button" title="About the data" aria-label="About the data and sources">About the Data</button>
+      <!-- kept for app.js: Earth Eyes is dark only, and the layer toggles are always on screen (bottom bar) -->
+      <button class="tool" id="t-theme" type="button" hidden aria-hidden="true" tabindex="-1"></button>
+      <button class="tool" id="t-layers" type="button" hidden aria-hidden="true" tabindex="-1" aria-controls="layers" aria-expanded="true"></button>
+    </div>
+  </section>
+</aside>
+
+<!-- right: results. The sheet shows only what the user asked for; the empty state stands in when it is closed -->
+<aside class="sheet glass" id="sheet" aria-live="polite" hidden>
+  <header class="sh-head">
+    <div class="sh-titles"><div class="sh-kicker" id="sh-kicker"></div><h2 id="sh-title"></h2></div>
+    <button class="x" id="sh-close" type="button" aria-label="Close panel (Esc)" title="Close (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+  <div class="sh-body" id="sh-body"></div>
+</aside>
+<aside class="se-empty" id="se-empty" aria-label="Solar analysis">
+  <section class="panel-section">
+    <h2 class="panel-title">Solar Analysis</h2>
+    <div class="result-placeholder">
+      <div class="placeholder-icon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f5b83d" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></div>
+      <p><strong>Click</strong> a spot on the map, <strong>search</strong> a place, or enter coordinates, then choose
+        <strong>Rooftop Solar</strong> or <strong>Solar Farm</strong>.</p>
+      <p><strong>Double-click</strong> a district for all its solar at once.</p>
+    </div>
+  </section>
+  <section class="panel-section">
+    <h2 class="panel-title">India at a Glance</h2>
+    <div class="glance" id="se-glance"><p class="note">Loading the national numbers…</p></div>
+  </section>
+</aside>
+
+<!-- bottom: map layers (always on screen) -->
+<div class="layer-controls layers" id="layers" role="group" aria-label="Map layers">
+  <!-- the base map buttons app.js and review.js read (aria-checked); the Satellite switch drives them -->
+  <div class="seg" role="radiogroup" aria-label="Base map" hidden>
+    <button type="button" role="radio" aria-checked="true" data-base="map">Map</button>
+    <button type="button" role="radio" aria-checked="false" data-base="sat">Satellite</button>
+  </div>
+  <div class="layer-toggles">
+  <div class="layer-toggle-title" aria-hidden="true">Map Layers</div>
+  <label class="layer-toggle chk">
+    <input type="checkbox" id="se-sat">
+    <span class="toggle-slider sw" aria-hidden="true"></span>
+    <span class="toggle-label">Satellite</span>
+  </label>
+  <label class="layer-toggle chk">
+    <input type="checkbox" id="l-solar" checked aria-describedby="zh-solar">
+    <span class="toggle-slider sw" aria-hidden="true"></span>
+    <span class="toggle-label">Mapped solar</span>
+  </label>
+  <label class="layer-toggle chk">
+    <input type="checkbox" id="l-cities" checked aria-describedby="zh-cities">
+    <span class="toggle-slider sw" aria-hidden="true"></span>
+    <span class="toggle-label">Cities &amp; towns</span>
+  </label>
+  <label class="layer-toggle chk">
+    <input type="checkbox" id="l-subs" aria-describedby="zh-subs">
+    <span class="toggle-slider sw" aria-hidden="true"></span>
+    <span class="toggle-label">Substations</span>
+  </label>
+  </div>
+  <!-- what each layer needs to show at this zoom (app.js zoomHints); the row hides when all three are empty -->
+  <div class="zh-row">
+    <small class="zh" id="zh-solar" hidden></small>
+    <small class="zh" id="zh-cities" hidden></small>
+    <small class="zh" id="zh-subs" hidden></small>
+  </div>
+</div>
+
+<!-- map legend: bottom-left of the map, above the layers bar -->
+<div class="legend glass" id="legend">
+  <div class="lgd"><span class="k-dot"></span>Solar panels mapped (OpenStreetMap)</div>
+  <div class="lgd"><span class="k-plant"></span>Solar plant mapped (OpenStreetMap)</div>
+  <div class="lgd"><span class="k-city"></span>City or town (hover for solar)</div>
+  <div class="lgd lgd-zoom" id="legend-zoom"></div>
+  <div class="lgd-extra" id="legend-extra"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="hint glass" id="hint"><b>Click</b> a spot for its coordinates&nbsp;·&nbsp;<b>Double-click</b> a district for all its solar</div>
+<div class="busy glass" id="busy" role="status" hidden><span class="spin sm"></span><span>Loading map data…</span></div>
+<div class="scrim" id="se-scrim" hidden></div>
+<div class="loader" id="loader"><div class="spin"></div><span>Loading map data…</span></div>
+<script>
+  // Opened as a file (file://), browsers block the page's module script and its data, and the loader would spin for ever:
+  // say how to open the map instead. js/app.js leaves this note in place.
+  if (location.protocol === "file:") {
+    var ld = document.getElementById("loader");
+    ld.classList.add("file");
+    ld.innerHTML =
+      '<p class="why"><b>Open Solar Eyes through the Earth Eyes server.</b> Browsers block its scripts and data when ' +
+      'index.html is opened as a file. In the Earth Eyes folder run <code>npm start</code>, then open ' +
+      '<code>http://localhost:8080/#solar</code> (Solar Eyes alone: <code>http://localhost:8080/solar-eyes/</code>).</p>';
+    var st = document.getElementById("se-status-text");
+    if (st) st.textContent = "Needs the Earth Eyes server";
+    document.getElementById("se-status").dataset.state = "error";
+  }
+</script>
+
+<script src="vendor/leaflet.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 This repository combines two projects:
 
-1. **Earth Intelligence Platform** (`frontend/`, `backend/`): **Forest Eyes** (deforestation) + **River Eyes** (rivers, water quality, hydropower siting) + **Hazard Lens** (Gemma 4 reads a satellite image together with live river, flood, terrain, rain, soil and forest data), plus planting leaderboard, tree shop, and `/admin27` site administration.
+1. **Earth Intelligence Platform** (`frontend/`, `backend/`): **Forest Eyes** (deforestation) + **River Eyes** (rivers, water quality, hydropower siting) + **Solar Eyes** (the India Solar Map: rooftop and solar-farm potential of every district of India) + **Hazard Lens** (Gemma 4 reads a satellite image together with live river, flood, terrain, rain, soil and forest data), plus planting leaderboard, tree shop, and `/admin27` site administration.
 2. **Odisha Solar Map** (`site/`): interactive map of rooftop and solar farm potential in Odisha — mapped solar, district adoption, and area analysis from open data.
 
 ---
@@ -17,6 +17,8 @@ frontend/                 everything the browser loads (served as-is)
   transition.css/.js      the water / forest transition
   forest-eyes/            Forest Eyes app (map, 3D globe, Treeko assistant, "Which trees can grow here?" planner, leaderboard, tree shop)
   river-eyes/             River Eyes app (river network, site conditions, water quality, City Power Planner, River Dam Atlas)
+  solar-eyes/             Solar Eyes: the India Solar Map (indian-solar/site) in the Earth Eyes style. data/, vendor/,
+                          js/analysis.js and js/review.js are copies; refresh them with `npm run sync-solar -- ../indian-solar`
   hazard/                 Hazard Lens page
   admin27/                Site configuration, leaderboard, and tree shop admin console
 backend/                  Node.js server, no npm packages needed (Node 22+)
@@ -50,7 +52,7 @@ backend/                  Node.js server, no npm packages needed (Node 22+)
 copy .env.example .env      # then add your keys to .env (never commit it)
 npm start                   # or: node backend/server.js
 ```
-Open http://localhost:8080 — useful links: `#river` (opens River Eyes), `#lens` (opens the Hazard Lens),
+Open http://localhost:8080 — useful links: `#river` (opens River Eyes), `#solar` (opens Solar Eyes), `#lens` (opens the Hazard Lens),
 `river-eyes/index.html#plan` (runs the City Power Planner demo), `/admin27` (admin console).
 
 ### Deploy (Render, free)
@@ -66,6 +68,7 @@ Open http://localhost:8080 — useful links: `#river` (opens River Eyes), `#lens
 | `GEMINI_API_KEYS` | optional: several Google AI keys, comma-separated. Every AI request is sent with all of them at once and the first good answer is used; a key that hits its quota or is rejected is skipped for a while. Faster and more reliable, but each request uses quota on every key |
 | `GFW_API_KEY` | Global Forest Watch tree-loss analysis in Forest Eyes (without it, Global Nature Watch is used) |
 | `ADMIN_TOKEN` | the admin console (`/admin27`) on a public server: a long random secret, entered once per browser tab. Without it the admin API is turned off, except for requests made directly on your own computer (local development) |
+| `STATIC_CACHE_MB` | optional: memory for page and map files kept by the server (default 24, counting raw + gzip). Solar Eyes has ~170 MB of map data, so the cache keeps only the most recently used files |
 | `BEDROCK_API_KEY`, `BEDROCK_MODEL_ID`, `BEDROCK_REGION` | optional: Gemma 4 on Amazon Bedrock, tried first |
 
 **AI misuse protection.** Keys stay on the server and are never sent to the browser. The AI routes only accept JSON

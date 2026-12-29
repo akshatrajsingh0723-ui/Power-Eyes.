@@ -72,6 +72,28 @@ function rateLimiter({ max, siteMax, windowMs = 10 * 60 * 1000 }) {
     return true;
   };
 }
+// River map data (network, river at a point): called on every pan, so the limit is generous
+const mapAllowed = rateLimiter({
+  max: Number(process.env.MAP_MAX_PER_WINDOW) || 1200,
+  siteMax: Number(process.env.MAP_MAX_SITE_PER_WINDOW) || 30000,
+});
+// Centring rivers on the real water (water-snap.js) fetches many tiles and holds them while it works:
+// at most SNAP_JOBS_MAX jobs at once, the next ones wait in line, and a long line is refused (503)
+const SNAP_JOBS_MAX = Number(process.env.SNAP_JOBS_MAX) || 2, SNAP_QUEUE_MAX = 20;
+let snapActive = 0;
+const snapWaiting = [];
+async function withSnapSlot(fn) {
+  if (snapActive < SNAP_JOBS_MAX) snapActive++;
+  else {
+    if (snapWaiting.length >= SNAP_QUEUE_MAX) throw Object.assign(new Error('The map is busy. Try again in a minute.'), { status: 503 });
+    await new Promise(resolve => snapWaiting.push(resolve)); // the slot is handed over by the job that ends
+  }
+  try { return await fn(); } finally {
+    const next = snapWaiting.shift();
+    if (next) next(); else snapActive--;
+  }
+}
+const networkInFlight = new Map(); // key -> Promise<gzip>: identical requests made at the same time share one job
 // River tracing and snapping: heavy per request, and the pages call them only a few times per visit
 const gisAllowed = rateLimiter({
   max: Number(process.env.GIS_MAX_PER_WINDOW) || 120,
@@ -142,14 +164,22 @@ function refuseAiRequest(req, res, limiter, tooManyBody) {
  * "Authorization: Bearer <ADMIN_TOKEN>". Without it, the admin is turned off, except for requests
  * made directly on this computer (local development: loopback address and no proxy headers).
  */
-const ADMIN_TOKEN = (process.env.ADMIN_TOKEN || '').trim();
+const ADMIN_TOKEN_SET = (process.env.ADMIN_TOKEN || '').trim();
+// A short token could be guessed: below 32 characters the admin stays off (and the log says why)
+const ADMIN_TOKEN = ADMIN_TOKEN_SET.length >= 32 ? ADMIN_TOKEN_SET : '';
+if (ADMIN_TOKEN_SET && !ADMIN_TOKEN) console.warn('[admin27] ADMIN_TOKEN is shorter than 32 characters: the admin console stays off.');
 const adminFailures = new Map(); // client address -> times of wrong tokens in the last 15 min
 const ADMIN_FAIL_MAX = 10, ADMIN_FAIL_WINDOW_MS = 15 * 60 * 1000;
+// Site-wide too: client addresses can be faked off Render, so wrong tokens are also counted for everyone
+const ADMIN_FAIL_SITE_MAX = 50;
+let adminFailuresSite = [];
 const clientIp = req => String(req.headers['cf-connecting-ip'] || '').trim() ||
   String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || '?';
 
 function isDirectLocalRequest(req) {
-  const proxied = ['x-forwarded-for', 'cf-connecting-ip', 'x-real-ip', 'forwarded', 'true-client-ip'].some(h => req.headers[h]);
+  // any forwarding header at all, even an empty one, means the request did not come straight from this computer
+  const proxied = ['x-forwarded-for', 'cf-connecting-ip', 'x-real-ip', 'forwarded', 'true-client-ip', 'via', 'x-client-ip', 'x-forwarded-host']
+    .some(h => h in req.headers);
   return !proxied && ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress);
 }
 
@@ -158,14 +188,18 @@ function adminAccess(req) {
   if (!ADMIN_TOKEN) return isDirectLocalRequest(req) ? 'ok' : 'disabled';
   const ip = clientIp(req), now = Date.now();
   const fails = (adminFailures.get(ip) || []).filter(t => now - t < ADMIN_FAIL_WINDOW_MS);
-  if (fails.length >= ADMIN_FAIL_MAX) return 'limited'; // checked before the token: no guessing past the limit
+  adminFailuresSite = adminFailuresSite.filter(t => now - t < ADMIN_FAIL_WINDOW_MS);
+  // checked before the token: no guessing past the limits
+  if (fails.length >= ADMIN_FAIL_MAX || adminFailuresSite.length >= ADMIN_FAIL_SITE_MAX) return 'limited';
   const m = /^Bearer\s+(.+)$/i.exec(String(req.headers.authorization || ''));
   const given = Buffer.from(m ? m[1].trim() : '');
   const want = Buffer.from(ADMIN_TOKEN);
   if (given.length === want.length && crypto.timingSafeEqual(given, want)) return 'ok';
   fails.push(now);
-  adminFailures.set(ip, fails);
-  if (adminFailures.size > 5000) adminFailures.clear();
+  adminFailuresSite.push(now);
+  adminFailures.delete(ip);
+  adminFailures.set(ip, fails); // re-inserted: the Map stays ordered oldest first
+  for (const k of adminFailures.keys()) { if (adminFailures.size <= 5000) break; adminFailures.delete(k); }
   return 'denied';
 }
 const hazard = require('./hazard.js');
@@ -178,12 +212,19 @@ const rivers = require('./rivers.js');
 const leaderboard = require('./leaderboard.js');
 const shop = require('./shop.js');
 const siteConfig = require('./site-config.js');
-const traceCache = new Map();     // sketch -> traced river; the pages only send the built-in sketches
-const TRACE_CACHE_MAX = 300;
+const traceCache = new Map();     // sketch hash -> { traced, bytes }; the pages only send their 12 built-in sketches
+const TRACE_CACHE_MAX_BYTES = 4 * 1024 * 1024; // a long traced river is ~0.3 MB of heap: keep the cache small
+let traceCacheBytes = 0;
+// River sketches: the River Eyes page sends 12 of at most 32 points. Tracing costs about (points)^2, so a
+// 2000-point sketch took over a minute of CPU: keep every caller (trace, dam atlas) to these limits.
+const SKETCH_MAX_POINTS = 64, SKETCHES_MAX = 16;
 const networkCache = new Map();   // tile-ish key -> gzipped network, bounded by total bytes as well
 const NETWORK_CACHE_MAX_BYTES = (Number(process.env.NETWORK_CACHE_MB) || 24) * 1024 * 1024;
 let networkCacheBytes = 0;
 const tileCache = new Map(); // GFW loss and tree cover tiles forwarded for the 3D globe
+const GFW_TILE_CACHE = Number(process.env.GFW_TILE_CACHE) || 200; // tiles, mostly 8-37 kB
+const GFW_TILE_CACHE_BYTES = 16 * 1024 * 1024;
+let tileCacheBytes = 0;
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -193,9 +234,12 @@ const MIME = {
   '.jpg':  'image/jpeg',
   '.svg':  'image/svg+xml',
   '.json': 'application/json; charset=utf-8',
+  '.geojson': 'application/geo+json; charset=utf-8',
   '.ico':  'image/x-icon',
   '.webp': 'image/webp',
   '.md':   'text/markdown; charset=utf-8',
+  '.txt':  'text/plain; charset=utf-8',
+  '.csv':  'text/csv; charset=utf-8',
 };
 
 function readBody(req, limit = 64 * 1024) {
@@ -221,6 +265,7 @@ function serveStatic(req, res) {
   if (req.url === '/favicon.ico') { res.writeHead(204, { 'cache-control': 'public, max-age=86400' }); return res.end(); }
   let rel;
   try { rel = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { rel = '/'; }
+  if (rel.includes('\0')) { res.writeHead(404, { 'content-type': 'text/plain' }); return res.end('404 Not Found'); }
   if (rel === '/admin27') rel = '/admin27/index.html';
   if (rel.endsWith('/')) rel += 'index.html';
 
@@ -246,24 +291,60 @@ function serveStatic(req, res) {
     const etag = `"${st.size.toString(36)}-${Math.round(st.mtimeMs).toString(36)}"`;
     const headers = { 'content-type': MIME[ext] || 'application/octet-stream', 'cache-control': 'no-cache', etag };
     if (req.headers['if-none-match'] === etag) { res.writeHead(304, headers); return res.end(); }
-    const cached = staticCache.get(file);
     const send = entry => {
       const gzip = entry.gz && /\bgzip\b/.test(req.headers['accept-encoding'] || '');
       res.writeHead(200, { ...headers, ...(entry.gz ? { vary: 'Accept-Encoding' } : {}), ...(gzip ? { 'content-encoding': 'gzip' } : {}) });
       res.end(gzip ? entry.gz : entry.raw);
     };
-    if (cached && cached.etag === etag) return send(cached);
+    const cached = staticCacheGet(file, etag);
+    if (cached) return send(cached);
     fs.readFile(file, (err2, raw) => {
       if (err2) { res.writeHead(404, { 'content-type': 'text/plain' }); return res.end('404 Not Found'); }
-      // Text files are gzipped once and kept (the whole frontend is ~1 MB, ~250 kB gzipped)
-      const entry = { etag, raw, gz: COMPRESSIBLE.has(ext) && raw.length > 1024 ? zlib.gzipSync(raw, { level: 9 }) : null };
-      staticCache.set(file, entry);
-      send(entry);
+      const keep = gz => { const entry = { etag, raw, gz }; staticCachePut(file, entry); send(entry); };
+      if (!COMPRESSIBLE.has(ext) || raw.length <= 1024) return keep(null);
+      // Text files are gzipped once, on the thread pool so a 2 MB file never blocks other requests.
+      // Above 128 kB, level 9 costs 2-6x the CPU of level 6 for an output at most ~3% smaller.
+      zlib.gzip(raw, { level: raw.length > GZIP_LEVEL9_MAX ? 6 : 9 }, (err3, gz) => err3 ? send({ raw, gz: null }) : keep(gz));
     });
   });
 }
-const staticCache = new Map(); // file → { etag, raw, gz }
-const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.json', '.svg', '.csv', '.txt', '.md']);
+const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.json', '.geojson', '.svg', '.csv', '.txt', '.md']);
+const GZIP_LEVEL9_MAX = 128 * 1024;
+
+// Static files stay in memory once read (raw + gzip), in a cache bounded in bytes: Solar Eyes alone
+// has ~170 MB of map data, and the free host gives 512 MB, most of it already used by the river,
+// soil and climate data. STATIC_CACHE_MB (default 24) is the budget, counting raw + gzip bytes; the
+// least recently used files go first. A file bigger than a quarter of the budget is sent but not
+// kept. STATIC_CACHE_MB=0 turns the cache off.
+const STATIC_CACHE_BYTES = (String(process.env.STATIC_CACHE_MB ?? '').trim() !== '' && Number(process.env.STATIC_CACHE_MB) >= 0
+  ? Number(process.env.STATIC_CACHE_MB) : 24) * 1024 * 1024;
+const staticCache = new Map(); // file → { etag, raw, gz, bytes }; Map order = least recently used first
+let staticCacheBytes = 0;
+
+function staticCacheGet(file, etag) {
+  const entry = staticCache.get(file);
+  if (!entry) return null;
+  staticCache.delete(file);
+  if (entry.etag !== etag) { staticCacheBytes -= entry.bytes; return null; } // changed on disk
+  staticCache.set(file, entry); // now the most recently used
+  return entry;
+}
+
+function staticCachePut(file, entry) {
+  const old = staticCache.get(file);
+  if (old) { staticCache.delete(file); staticCacheBytes -= old.bytes; }
+  entry.bytes = entry.raw.length + (entry.gz ? entry.gz.length : 0);
+  if (entry.bytes > STATIC_CACHE_BYTES / 4) return;
+  staticCache.set(file, entry);
+  staticCacheBytes += entry.bytes;
+  for (const [key, e] of staticCache) {
+    if (staticCacheBytes <= STATIC_CACHE_BYTES) break;
+    staticCache.delete(key);
+    staticCacheBytes -= e.bytes;
+  }
+}
+// For tests and memory checks: a script preloaded with `node -r` reads process.mainModule.exports.staticCacheStats()
+module.exports.staticCacheStats = () => ({ files: staticCache.size, bytes: staticCacheBytes, budget: STATIC_CACHE_BYTES });
 
 // Aqua for River Eyes — answers through the shared Gemma 4 client (gemma.js)
 async function handleAquaChat(body) {
@@ -620,6 +701,7 @@ async function handleRequest(req, res) {
 
   // River Dam Atlas: every feasible site along a whole river (/api/v1/dam/atlas) — { name, sketch } or { lat, lon }
   if (url.pathname === '/api/v1/dam/atlas' && req.method === 'POST') {
+    if (!gisAllowed(req)) return tooMany(res, TOO_MANY_AI);
     try {
       const result = await dam.atlas(JSON.parse(await readBody(req, 64 * 1024) || '{}'));
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
@@ -634,6 +716,7 @@ async function handleRequest(req, res) {
 
   // City planner: dam sites to supply a city's demand (/api/v1/dam/plan) — { city, lat, lon, targetMw, radiusKm }
   if (url.pathname === '/api/v1/dam/plan' && req.method === 'POST') {
+    if (!gisAllowed(req)) return tooMany(res, TOO_MANY_AI);
     try {
       const result = await dam.plan(JSON.parse(await readBody(req, 4 * 1024) || '{}'));
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
@@ -648,6 +731,7 @@ async function handleRequest(req, res) {
 
   // Hydropower site screening along the real river (/api/v1/dam/screen)
   if (url.pathname === '/api/v1/dam/screen' && req.method === 'POST') {
+    if (!gisAllowed(req)) return tooMany(res, TOO_MANY_AI);
     try {
       const result = await dam.screen(JSON.parse(await readBody(req, 4 * 1024) || '{}'));
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
@@ -684,8 +768,15 @@ async function handleRequest(req, res) {
         tile = { status: 502, body: null };
       }
       if (tile.status === 200 || tile.status === 404) {
-        if (tileCache.size > 400) tileCache.delete(tileCache.keys().next().value);
+        // oldest out first, by count and by bytes (a tile can be up to ~260 kB)
+        const size = tile.body ? tile.body.length : 0;
+        for (const [k, v] of tileCache) {
+          if (tileCache.size < GFW_TILE_CACHE && tileCacheBytes + size <= GFW_TILE_CACHE_BYTES) break;
+          tileCache.delete(k);
+          tileCacheBytes -= v.body ? v.body.length : 0;
+        }
         tileCache.set(key, tile);
+        tileCacheBytes += size;
       }
     }
     if (!tile.body) { res.writeHead(tile.status); return res.end(); }
@@ -695,6 +786,7 @@ async function handleRequest(req, res) {
 
   // River under the cursor, whole main stem (/api/v1/rivers/at?lat=&lon=&km=&min=) — for hover highlighting
   if (url.pathname === '/api/v1/rivers/at' && req.method === 'GET') {
+    if (!mapAllowed(req)) return tooMany(res, TOO_MANY_AI);
     const lat = Number(url.searchParams.get('lat')), lon = Number(url.searchParams.get('lon'));
     const km = Math.min(30, Math.max(0.2, Number(url.searchParams.get('km')) || 5));
     const min = Math.max(100, Number(url.searchParams.get('min')) || rivers.MAJOR_KM2);
@@ -720,6 +812,7 @@ async function handleRequest(req, res) {
 
   // River network for the map (/api/v1/rivers/network?bbox=w,s,e,n&z=zoom) — gzipped, cached by tile-ish key
   if (url.pathname === '/api/v1/rivers/network' && req.method === 'GET') {
+    if (!mapAllowed(req)) return tooMany(res, TOO_MANY_AI);
     const bbox = String(url.searchParams.get('bbox') || '').split(',').map(Number);
     const z = Math.max(0, Math.min(18, Math.round(Number(url.searchParams.get('z')))));
     if (bbox.length !== 4 || !bbox.every(Number.isFinite) || !Number.isFinite(z) || !rivers.available()) {
@@ -744,12 +837,26 @@ async function handleRequest(req, res) {
     const classes = new Set(String(url.searchParams.get('classes') || '1,2,3,4,5').split(',').map(Number).filter(c => c >= 1 && c <= 5));
     const key = `${z}|${w},${s},${e},${n}|${[...classes].sort().join('')}`;
     let gz = networkCache.get(key);
+    if (!gz && networkInFlight.has(key)) {
+      try { gz = await networkInFlight.get(key); } catch (err) {
+        res.writeHead(err.status || 500, { 'content-type': 'application/json' });
+        return res.end(JSON.stringify({ error: err.status ? err.message : 'The river map could not be built.' }));
+      }
+    }
     if (!gz) {
-      const net = rivers.network([w, s, e, n], z, classes);
-      // Close up, centre the lines on the real water (JRC surface water); the 15" source lines
-      // can sit a few hundred metres off the channel, invisible when zoomed out.
-      if (z >= 9) await waterSnap.snapNetwork(net, z, [w, s, e, n]).catch(err => console.warn('[rivers] water snap skipped:', err.message));
-      gz = zlib.gzipSync(JSON.stringify(net));
+      const build = async () => {
+        const net = rivers.network([w, s, e, n], z, classes);
+        // Close up, centre the lines on the real water (JRC surface water); the 15" source lines
+        // can sit a few hundred metres off the channel, invisible when zoomed out.
+        if (z >= 9) await waterSnap.snapNetwork(net, z, [w, s, e, n]).catch(err => console.warn('[rivers] water snap skipped:', err.message));
+        return zlib.gzipSync(JSON.stringify(net));
+      };
+      const job = (z >= 9 ? withSnapSlot(build) : build()).finally(() => networkInFlight.delete(key));
+      networkInFlight.set(key, job);
+      try { gz = await job; } catch (err) {
+        res.writeHead(err.status || 500, { 'content-type': 'application/json' });
+        return res.end(JSON.stringify({ error: err.status ? err.message : 'The river map could not be built.' }));
+      }
       // Oldest out first, until both the entry count and the total size fit
       while (networkCache.size && (networkCache.size >= 300 || networkCacheBytes + gz.length > NETWORK_CACHE_MAX_BYTES)) {
         const oldest = networkCache.keys().next().value;
@@ -774,21 +881,33 @@ async function handleRequest(req, res) {
       const { sketches } = JSON.parse(await readBody(req, 256 * 1024) || '{}');
       if (!sketches || typeof sketches !== 'object') throw Object.assign(new Error('sketches required'), { status: 400 });
       const out = {};
-      for (const [id, sketch] of Object.entries(sketches).slice(0, 50)) {
-        if (!Array.isArray(sketch) || sketch.length < 2 || sketch.length > 2000
+      for (const [id, sketch] of Object.entries(sketches).slice(0, SKETCHES_MAX)) {
+        if (!Array.isArray(sketch) || sketch.length < 2 || sketch.length > SKETCH_MAX_POINTS
           || !sketch.every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite))) continue;
         // Keyed by a hash (a long sketch would otherwise be its own large key); oldest out first
         const key = crypto.createHash('sha1').update(JSON.stringify(sketch)).digest('base64');
-        let traced = traceCache.get(key);
-        if (traced === undefined) {
-          traced = rivers.traceAlong(sketch);
-          if (traceCache.size >= TRACE_CACHE_MAX) traceCache.delete(traceCache.keys().next().value);
-          traceCache.set(key, traced);
+        let hit = traceCache.get(key);
+        if (!hit) {
+          const traced = rivers.traceAlong(sketch);
+          hit = { traced, bytes: JSON.stringify(traced ?? null).length * 2 };
+          // oldest out first until it fits; an entry bigger than a quarter of the budget is not kept
+          if (hit.bytes <= TRACE_CACHE_MAX_BYTES / 4) {
+            for (const [k, v] of traceCache) {
+              if (traceCacheBytes + hit.bytes <= TRACE_CACHE_MAX_BYTES) break;
+              traceCache.delete(k);
+              traceCacheBytes -= v.bytes;
+            }
+            traceCache.set(key, hit);
+            traceCacheBytes += hit.bytes;
+          }
         }
-        out[id] = traced;
+        out[id] = hit.traced;
       }
-      res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
-      return res.end(JSON.stringify({ rivers: out, source: 'HydroRIVERS v1.0 (HydroSHEDS)' }));
+      // a few small sketches can come back as megabytes of river: send it gzipped when the browser accepts it
+      const body = JSON.stringify({ rivers: out, source: 'HydroRIVERS v1.0 (HydroSHEDS)' });
+      const gzipOk = /\bgzip\b/.test(req.headers['accept-encoding'] || '');
+      res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...(gzipOk ? { 'content-encoding': 'gzip', vary: 'Accept-Encoding' } : {}) });
+      return res.end(gzipOk ? zlib.gzipSync(body, { level: 6 }) : body);
     } catch (err) {
       res.writeHead(err.status || 400, { 'content-type': 'application/json' });
       return res.end(JSON.stringify({ error: err.message }));
@@ -808,8 +927,16 @@ async function handleRequest(req, res) {
         || bbox[2] - bbox[0] > 10 || bbox[3] - bbox[1] > 10 || !(zoom >= 9 && zoom <= 18)) {
         throw Object.assign(new Error('lines (≤ 20), bbox (≤ 10°) and z ≥ 9 are required'), { status: 400 });
       }
+      // Every point must be a real coordinate inside the box (the page sends only the parts of a river
+      // inside the box it sends). One point at longitude 100000 used to make the line millions of
+      // points long and run the server out of memory.
+      const [bw, bs, be, bn] = bbox, eps = 0.01;
+      const inBox = ([la, lo]) => la >= bs - eps && la <= bn + eps && lo >= bw - eps && lo <= be + eps;
+      if (!(bw < be && bs < bn && bw >= -180 - eps && be <= 180 + eps && bs >= -90 - eps && bn <= 90 + eps) || !lines.every(l => l.every(inBox))) {
+        throw Object.assign(new Error('bbox must be a real box, and every point must lie inside it'), { status: 400 });
+      }
       const net = { lines: { 5: lines } };
-      await waterSnap.snapNetwork(net, zoom, bbox);
+      await withSnapSlot(() => waterSnap.snapNetwork(net, zoom, bbox));
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
       return res.end(JSON.stringify({ lines: net.lines[5], source: 'JRC Global Surface Water (2021)' }));
     } catch (err) {
@@ -873,6 +1000,9 @@ async function handleRequest(req, res) {
   res.writeHead(405);
   res.end();
 }
+
+server.requestTimeout = 30 * 1000;
+server.headersTimeout = 15 * 1000;
 
 server.listen(PORT, () => {
   console.log(`\n================================================================`);

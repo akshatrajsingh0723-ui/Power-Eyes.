@@ -2,6 +2,8 @@
 *.bin binary
 *.png binary
 *.jpg binary
+# Solar Eyes: the vendored Leaflet 1.9.4 must stay byte-identical (sync-solar-site.js mirrors it)
+frontend/solar-eyes/vendor/** binary
 # evidence files must stay byte-identical so their SHA-256 hashes hold
 data/raw/** binary
 *.pdf binary

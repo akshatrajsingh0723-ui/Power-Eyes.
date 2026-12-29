@@ -25,7 +25,8 @@ const SPACING_M = 80;
 const SEARCH_M = 1500;
 const STEP_M = 30;
 const MIN_OCCURRENCE = 50;    // %: permanent water, not occasional floods
-const MAX_TILES = 300;        // 64 kB each
+// 64 kB each: 150 = ~10 MB. Only a memo between requests: each request keeps the tiles it needs itself
+const MAX_TILES = Number(process.env.WATER_SNAP_CACHE_TILES) || 150;
 
 const tiles = new Map();      // "z/x/y" → Promise<Uint8Array occurrence 0-100 | null>
 
@@ -67,6 +68,17 @@ function pixelOf(lat, lon, z) {
 
 const mPerDegLat = 111320;
 const kOf = lat => Math.cos(lat * Math.PI / 180);
+
+// A line that would densify into more points than this is left as it is (a 4K view at zoom 9 needs a few thousand)
+const MAX_DENSE_POINTS = 50000;
+function densifiedCount(line, spacingM) {
+  let count = 1;
+  for (let i = 1; i < line.length && count <= MAX_DENSE_POINTS; i++) {
+    const [a, b] = [line[i - 1], line[i]];
+    count += Math.max(1, Math.ceil(Math.hypot((b[0] - a[0]) * mPerDegLat, (b[1] - a[1]) * mPerDegLat * kOf(a[0])) / spacingM));
+  }
+  return count;
+}
 
 function densify(line, spacingM = SPACING_M) {
   const out = [line[0]];
@@ -110,6 +122,7 @@ function simplify(pts, tolM = 15) {
  */
 async function snapLine(line, spacingM = SPACING_M, z = MAX_Z) {
   if (line.length < 2) return line;
+  if (!(densifiedCount(line, spacingM) <= MAX_DENSE_POINTS)) return line; // also catches NaN
   const pts = densify(line, spacingM);
   const n = pts.length;
   // 1. load every tile the search can touch (each point's tile and its neighbours)

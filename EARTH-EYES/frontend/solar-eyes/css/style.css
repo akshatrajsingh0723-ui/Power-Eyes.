@@ -1,0 +1,523 @@
+/* Solar Eyes: the India Solar Map inside Earth Eyes, in the Earth Eyes design system (forest-eyes/style.css, river-eyes):
+   dark navy glass, Inter + JetBrains Mono, a 60 px header, a 320 px control panel on the left, the results panel on the
+   right, the map between them and a floating "Map layers" bar. One accent: the India Solar sun (amber). Dark only.
+   The map colours keep their meaning: blue = mapped solar, amber = rooftops and your pin, green = solar farm land.
+   Animations use transform and opacity only. */
+:root {
+  /* Earth Eyes surfaces */
+  --bg-deep: #050d1a; --bg-dark: #0a1628; --bg: var(--bg-deep);
+  --glass: rgba(10, 22, 40, .82); --glass-solid: rgba(10, 22, 40, .95); --glass-2: rgba(255, 255, 255, .045);
+  --card-hover: rgba(255, 255, 255, .075); --line: rgba(255, 255, 255, .08); --line-hover: rgba(255, 255, 255, .16);
+  /* text (AA on the panels: --muted 8.9:1, --faint 5.8:1 on #0a1628) */
+  --text: #e8f0fe; --muted: #a9b6cc; --faint: #8592a8;
+  /* the accent and the map's meaning colours */
+  --sun: #f5b83d; --sun-2: #f2a516; --sun-ink: #1f1503; --sun-soft: rgba(245, 184, 61, .12); --sun-line: rgba(245, 184, 61, .45);
+  --solar: #3aa0ff; --solar-glow: rgba(58, 160, 255, .55);
+  --farm: #4cd18a; --farm-soft: rgba(76, 209, 138, .13); --warn: #ffb454; --bad: #ff6b6b; --good: #4cd18a;
+  --dist-line: rgba(168, 182, 214, .55); --dist-hover: #f5b83d; --state-line: rgba(214, 224, 245, .8); --india-line: #e8f0fe;
+  --tiles-filter: invert(100%) hue-rotate(195deg) saturate(.3) brightness(88%) contrast(105%);
+  /* Earth Eyes shape */
+  --shadow: 0 24px 64px rgba(0, 0, 0, .6), 0 4px 16px rgba(0, 0, 0, .4); --shadow-sm: 0 6px 18px rgba(0, 0, 0, .4);
+  --radius: 16px; --radius-sm: 8px; --radius-btn: 10px; --ease: cubic-bezier(.2, .8, .2, 1); --transition: .25s cubic-bezier(.4, 0, .2, 1);
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  /* layout: header, the two panels, the layers bar (its height is measured by app.js) */
+  --header-h: 60px; --left-w: 320px; --right-w: clamp(340px, 27.5vw, 420px);
+  --bar-gap: 16px; --bar-h: 46px; --shell-gap: 0px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg-deep); color: var(--text);
+  font: 14px/1.45 "Inter", "Segoe UI", -apple-system, Roboto, "Noto Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .12); border-radius: 4px; }
+.glass { background: var(--glass); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(20px) saturate(1.5); -webkit-backdrop-filter: blur(20px) saturate(1.5); }
+
+/* ---------------------------------------------------------------- map: the space between the panels */
+#map { position: fixed; top: var(--header-h); left: var(--left-w); right: var(--right-w); bottom: 0; z-index: 0; background: var(--bg-dark); }
+.leaflet-container { background: var(--bg-dark); font: inherit; outline: none; }
+/* the map is a Tab stop (keyboard panning): show it to keyboard users, inset so the header and panels do not hide the ring */
+.leaflet-container:focus-visible { outline: 2px solid var(--sun); outline-offset: -3px; }
+path.leaflet-interactive:focus { outline: none; }
+.base-osm { filter: var(--tiles-filter); }
+
+/* ---------------------------------------------------------------- header (Earth Eyes) */
+.header { position: fixed; z-index: 1000; top: 0; left: 0; right: 0; height: var(--header-h); display: flex; align-items: center; gap: 12px;
+  padding: 0 24px; background: var(--glass); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--line); box-shadow: 0 4px 32px rgba(0, 0, 0, .4); }
+.header-brand { display: flex; align-items: center; gap: 12px; min-width: 0; flex: none; }
+.brand-icon { width: 38px; height: 38px; flex: none; display: grid; place-items: center; font-size: 21px; line-height: 1; border-radius: 10px;
+  background: radial-gradient(circle at 50% 45%, rgba(245, 184, 61, .34), rgba(245, 184, 61, .07) 72%), #0d1a2e; border: 1px solid rgba(245, 184, 61, .55);
+  box-shadow: 0 0 16px rgba(245, 184, 61, .3); }
+.brand-text { min-width: 0; }
+.brand-text h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.5px; line-height: 1.2; white-space: nowrap;
+  background: linear-gradient(135deg, #ffd166 0%, #f5b83d 45%, #ff9f43 100%); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: var(--sun); }
+.brand-text span { display: block; font-size: 11px; font-weight: 500; letter-spacing: .5px; color: var(--faint); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; }
+.header-spacer { flex: 1; min-width: 0; }
+.header-status { display: flex; align-items: center; gap: 8px; min-width: 0; flex: none; padding: 6px 14px; border-radius: 100px;
+  background: var(--glass-2); border: 1px solid var(--line); font-size: 12px; font-weight: 500; color: var(--muted); }
+.status-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--good); box-shadow: 0 0 8px var(--good); animation: blink 2s ease-in-out infinite; }
+.header-status[data-state="loading"] .status-dot, .header-status[data-state="busy"] .status-dot { background: var(--sun); box-shadow: 0 0 8px var(--sun); animation-duration: .9s; }
+.header-status[data-state="busy"] { color: var(--text); border-color: var(--sun-line); }
+.header-status[data-state="error"] .status-dot { background: var(--bad); box-shadow: 0 0 8px var(--bad); animation: none; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+.menu-btn { display: none; width: 40px; height: 40px; flex: none; place-items: center; padding: 0; cursor: pointer; border-radius: var(--radius-btn);
+  background: var(--glass-2); border: 1px solid var(--line); color: var(--text); transition: border-color var(--transition), background var(--transition); }
+.menu-btn svg { width: 20px; height: 20px; }
+.menu-label { display: none; font: 600 13px "Inter", sans-serif; }
+.menu-btn:hover, .menu-btn[aria-expanded="true"] { border-color: var(--sun-line); background: var(--sun-soft); color: var(--sun); }
+/* In the Earth Eyes shell the mode switch (about 480 px) floats in the middle of the header: brand and status stay clear of it */
+.in-shell .header-brand, .in-shell .header-status { max-width: calc(50% - 264px); }
+.in-shell .brand-text { overflow: hidden; }
+.in-shell .brand-text h1 { overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------------------------------------------------------------- panels (Earth Eyes) */
+.panel { position: fixed; z-index: 900; top: var(--header-h); bottom: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, .12) transparent; background: var(--glass); backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%); }
+.panel-left { left: 0; width: var(--left-w); border-right: 1px solid var(--line); box-shadow: 4px 0 32px rgba(0, 0, 0, .3); }
+.panel-section { padding: 20px 18px; border-bottom: 1px solid var(--line); }
+.panel-title { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); }
+.panel-hint { margin: 10px 0 0; font-size: 12px; line-height: 1.45; color: var(--faint); }
+.panel-hint b { color: var(--text); font-weight: 600; }
+
+/* form controls */
+.input-group { margin-bottom: 12px; position: relative; min-width: 0; }
+.input-group > label { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 600; letter-spacing: .3px; color: var(--muted); }
+.search-box { position: relative; }
+.search .mag { position: absolute; left: 11px; top: 50%; width: 15px; height: 15px; transform: translateY(-50%); color: var(--faint); pointer-events: none; }
+#q, .prefix-input { width: 100%; background: rgba(255, 255, 255, .05); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--text);
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition); }
+#q { padding: 9px 12px 9px 33px; font: 13px "Inter", sans-serif; outline: none; }
+#q::placeholder, .prefix-input input::placeholder { color: var(--faint); opacity: 1; }
+.prefix-input input::placeholder { font-family: "Inter", sans-serif; }   /* "e.g. 28.61": an example, not a value */
+#q:focus, .prefix-input:focus-within { border-color: var(--sun); background: rgba(245, 184, 61, .05); box-shadow: 0 0 0 3px var(--sun-soft); }
+.sugg { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 5px; list-style: none; max-height: 340px; overflow: auto;
+  background: rgba(7, 18, 32, .98); border: 1px solid var(--line-hover); border-radius: var(--radius-sm); box-shadow: var(--shadow);
+  opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .15s var(--ease), transform .15s var(--ease); }
+.sugg.open { opacity: 1; transform: none; pointer-events: auto; }
+.sugg li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.sugg li[aria-selected="true"], .sugg li:hover { background: var(--sun-soft); }
+.sugg .nm { flex: none; max-width: 60%; overflow-wrap: anywhere; }
+.sugg .nm mark { background: none; color: var(--sun); font-weight: 700; }
+.sugg .meta { min-width: 0; color: var(--muted); font-size: 12px; text-align: right; }
+.sugg .empty { color: var(--muted); cursor: default; font-size: 12.5px; }
+.sugg .empty:hover { background: none; }
+.divider { display: flex; align-items: center; gap: 10px; margin: 14px 0; color: var(--faint); font-size: 11px; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.coords-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; margin: 0 0 14px; }
+.coords-row .input-group { margin: 0; }
+.prefix-input { display: flex; align-items: center; }
+.prefix-input .prefix { padding: 0 0 0 10px; color: var(--sun); font-size: 11px; font-weight: 700; user-select: none; }
+.prefix-input input { width: 100%; min-width: 0; padding: 9px 8px; border: 0; background: transparent; color: var(--text); outline: none;
+  font: 13px var(--mono); -moz-appearance: textfield; }
+.prefix-input input::-webkit-outer-spin-button, .prefix-input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.btn-icon { height: 38px; padding: 0 12px; display: inline-grid; place-items: center; border-radius: var(--radius-sm); cursor: pointer; font-size: 14px; color: var(--text);
+  background: rgba(255, 255, 255, .05); border: 1px solid var(--line); transition: background var(--transition), border-color var(--transition); }
+.btn-icon:hover { background: var(--sun-soft); border-color: var(--sun); }
+/* radius slider (the fill follows the value: app.js sets --fill) */
+.radius input[type="range"] { --fill: 50%; width: 100%; height: 4px; margin: 10px 0 6px; appearance: none; -webkit-appearance: none; border-radius: 4px; outline: none; cursor: pointer;
+  background: linear-gradient(to right, var(--sun) 0 var(--fill), rgba(255, 255, 255, .12) var(--fill) 100%); }
+.radius input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--sun);
+  box-shadow: 0 0 12px rgba(245, 184, 61, .6); cursor: pointer; transition: transform var(--transition); }
+.radius input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--sun); box-shadow: 0 0 12px rgba(245, 184, 61, .6); }
+.radius input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+.radius input[type="range"]:focus-visible { outline: 2px solid var(--sun); outline-offset: 6px; }
+.radius input[type="range"]:disabled { opacity: .5; cursor: wait; }
+.range-label { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: var(--faint); }
+.range-value { font: 500 12px var(--mono); color: var(--sun); }
+
+/* buttons (Earth Eyes: one filled primary, outlined accents, neutral tools) */
+.btn-primary, .btn-accent, .btn-tool { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+  font: 700 14px/1.2 "Inter", sans-serif; letter-spacing: .3px; border-radius: var(--radius-btn);
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition), color var(--transition); }
+.btn-primary { margin-top: 4px; padding: 12px 18px; border: 0; color: var(--sun-ink); background: linear-gradient(135deg, var(--sun-2), var(--sun));
+  box-shadow: 0 4px 20px rgba(245, 184, 61, .3); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(245, 184, 61, .45); }
+.btn-primary:active { transform: translateY(0); }
+.btn-accent { margin-top: 8px; padding: 11px 18px; color: var(--sun); background: rgba(245, 184, 61, .08); border: 1px solid var(--sun-line); }
+.btn-accent:hover { background: rgba(245, 184, 61, .16); transform: translateY(-1px); }
+.btn-tool { justify-content: flex-start; margin-top: 8px; padding: 10px 14px; font-weight: 600; font-size: 13.5px; color: var(--text);
+  background: var(--glass-2); border: 1px solid var(--line); }
+.btn-tool:first-child { margin-top: 0; }
+.btn-tool:hover { border-color: var(--sun-line); background: var(--card-hover); }
+.btn-tool.on { border-color: var(--sun); color: var(--sun); background: var(--sun-soft); }
+.btn-primary:disabled, .btn-accent:disabled { opacity: .5; cursor: wait; transform: none; box-shadow: none; }
+.btn-icon-left { font-size: 15px; line-height: 1; }
+.tools { display: flex; flex-direction: column; }
+
+/* ---------------------------------------------------------------- right: the results panel (#sheet) and its empty state */
+.sheet, .se-empty { position: fixed; z-index: 900; top: var(--header-h); right: 0; bottom: 0; width: var(--right-w); display: flex; flex-direction: column;
+  overflow: hidden; background: var(--glass); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-left: 1px solid var(--line); box-shadow: -4px 0 32px rgba(0, 0, 0, .3); }
+.sheet.glass { border-radius: 0; border-top: 0; border-right: 0; border-bottom: 0; }
+.sheet { animation: slidein .26s var(--ease); }
+.sheet:not([hidden]) ~ .se-empty { display: none; }
+.se-empty { overflow-y: auto; }
+@keyframes slidein { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+.sh-head { display: flex; align-items: flex-start; gap: 10px; padding: 18px 14px 14px 18px; border-bottom: 1px solid var(--line); flex: none; }
+.sh-titles { flex: 1; min-width: 0; }
+.sh-kicker { font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--sun); }
+.sh-head h2 { margin: 4px 0 0; font-size: 18px; font-weight: 700; line-height: 1.25; letter-spacing: -.2px; overflow-wrap: anywhere; }
+.x { border: 1px solid transparent; background: none; width: 32px; height: 32px; border-radius: var(--radius-sm); cursor: pointer; display: grid; place-items: center;
+  color: var(--muted); flex: none; transition: background var(--transition), color var(--transition), border-color var(--transition); }
+.x:hover { background: var(--glass-2); border-color: var(--line); color: var(--text); }
+.x svg { width: 18px; height: 18px; }
+.sh-body { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 22px; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .12) transparent; font-size: 13.5px; }
+/* empty state (Earth Eyes' "Enter a location and click Analyze…") */
+.result-placeholder { text-align: center; padding: 10px 6px 4px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.result-placeholder p { margin: 0 0 10px; }
+.result-placeholder strong { color: var(--text); font-weight: 600; }
+.placeholder-icon { font-size: 40px; margin-bottom: 12px; opacity: .9; }
+.glance .grid2 { margin: 0 0 10px; }
+.glance .note { margin: 6px 0; }
+.glance .btn-tool { margin-top: 12px; }
+
+/* sheet content */
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 99px; font-size: 12px; font-weight: 600;
+  background: rgba(255, 255, 255, .08); color: var(--text); }
+.chip.High { background: rgba(255, 107, 107, .16); color: #ff9a9a; } .chip.Medium { background: var(--sun-soft); color: var(--sun); }
+.chip.Low { background: rgba(76, 209, 138, .14); color: var(--good); }
+.hero { margin: 4px 0 14px; }
+.hero .big { font-size: 28px; font-weight: 800; letter-spacing: -.6px; line-height: 1.12; font-variant-numeric: tabular-nums; }
+.hero .big small { font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.hero .sub { color: var(--muted); margin-top: 4px; font-size: 13px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 14px; }
+.stat { background: var(--glass-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; min-width: 0; transition: background var(--transition); }
+.stat:hover { background: var(--card-hover); }
+.stat .v { font: 600 15px/1.3 var(--mono); letter-spacing: -.3px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.stat .l { color: var(--muted); font-size: 12.5px; line-height: 1.35; margin-top: 2px; }
+.stat.sun .v { color: var(--sun); } .stat.farm .v { color: var(--farm); } .stat.solar .v { color: var(--solar); }
+.sect { margin: 18px 0 8px; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
+.card { background: var(--sun-soft); border: 1px solid rgba(245, 184, 61, .22); border-radius: 10px; padding: 11px 13px; margin: 8px 0; }
+.card.farm { background: var(--farm-soft); border-color: rgba(76, 209, 138, .25); }
+.card b { font-variant-numeric: tabular-nums; }
+.note { color: var(--muted); font-size: 12.5px; margin: 8px 0; }
+.note b { color: var(--text); }
+.warn { border-left: 3px solid var(--warn); padding: 7px 10px; color: var(--muted); font-size: 12.5px; margin: 10px 0; background: rgba(255, 180, 84, .07); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+ul.recs { margin: 6px 0; padding-left: 18px; } ul.recs li { margin: 5px 0; }
+.list { display: flex; flex-direction: column; gap: 6px; margin: 6px 0; }
+.item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 11px; border-radius: var(--radius-sm); cursor: pointer;
+  background: var(--glass-2); border: 1px solid var(--line); text-align: left; width: 100%; color: var(--text);
+  transition: border-color var(--transition), background var(--transition), transform .12s var(--ease); }
+.item:hover { border-color: var(--sun-line); background: var(--card-hover); } .item:active { transform: scale(.99); }
+.item .t { font-weight: 600; } .item .s { color: var(--muted); font-size: 12px; }
+.item .r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.item .r b { font-family: var(--mono); font-weight: 600; font-size: 13px; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--glass-2); border: 1px solid var(--line); border-radius: var(--radius-btn); padding: 3px; margin-bottom: 14px; }
+.tabs button { border: 0; background: none; border-radius: 7px; padding: 8px; cursor: pointer; color: var(--muted); font-weight: 600; font-size: 13px; transition: background var(--transition), color var(--transition); }
+.tabs button:hover { color: var(--text); }
+.tabs button[aria-selected="true"].rooftop { background: var(--sun); color: var(--sun-ink); }
+.tabs button[aria-selected="true"].farm { background: var(--farm); color: #06210f; }
+.btn { border: 1px solid var(--line); background: rgba(255, 255, 255, .05); color: var(--text); border-radius: var(--radius-sm); padding: 8px 12px; cursor: pointer;
+  font-weight: 600; font-size: 13px; transition: border-color var(--transition), background var(--transition); }
+.btn:hover { border-color: var(--sun-line); background: var(--card-hover); }
+.btn.primary { background: linear-gradient(135deg, var(--sun-2), var(--sun)); color: var(--sun-ink); border-color: var(--sun); }
+.btn.primary:hover { box-shadow: 0 4px 16px rgba(245, 184, 61, .35); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn[aria-pressed="true"] { border-color: var(--sun); color: var(--sun); }
+.btn.back { padding: 5px 10px; font-size: 12.5px; margin-bottom: 12px; }
+.src { color: var(--faint); font-size: 11.5px; margin-top: 16px; border-top: 1px solid var(--line); padding-top: 10px; line-height: 1.5; }
+.src a, .sh-body a, .leaflet-popup a { color: var(--solar); }
+.bar { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .1); overflow: hidden; margin-top: 6px; }
+.bar i { display: block; height: 100%; background: var(--sun); border-radius: 99px; transform-origin: left; animation: grow .6s var(--ease); }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--glass-2); border: 1px solid var(--line); border-radius: var(--radius-btn); padding: 3px; }
+.seg button { border: 0; background: none; padding: 7px; border-radius: 7px; cursor: pointer; color: var(--muted); font-weight: 600; font-size: 13px; }
+.seg button[aria-checked="true"] { background: var(--sun); color: var(--sun-ink); }
+
+/* ---------------------------------------------------------------- map layers bar (Earth Eyes), centred on the map */
+.layer-controls { position: fixed; z-index: 950; bottom: calc(var(--bar-gap) + var(--shell-gap));
+  left: calc(var(--left-w) + (100vw - var(--left-w) - var(--right-w)) / 2); transform: translateX(-50%);
+  max-width: calc(100vw - var(--left-w) - var(--right-w) - 24px); width: max-content;
+  display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 9px 14px;
+  background: var(--glass); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.layer-toggles { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 13px; row-gap: 6px; }
+.layer-toggle-title { font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); white-space: nowrap;
+  padding-right: 13px; border-right: 1px solid var(--line); }
+.layer-toggle { position: relative; display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; min-height: 26px; }
+/* the checkbox itself covers its switch and label, invisible: clicks and the keyboard reach the real input */
+.layer-toggle input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.toggle-slider { width: 32px; height: 18px; border-radius: 18px; background: rgba(255, 255, 255, .12); position: relative; flex: none; transition: background var(--transition); }
+.toggle-slider::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: rgba(255, 255, 255, .55);
+  transition: transform var(--transition), background var(--transition); }
+.layer-toggle input:checked + .toggle-slider { background: var(--sun); }
+.layer-toggle input:checked + .toggle-slider::after { transform: translateX(14px); background: #fff; }
+.layer-toggle input:focus-visible + .toggle-slider { outline: 2px solid var(--sun); outline-offset: 2px; }
+.toggle-label { font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.layer-toggle:hover .toggle-label, .layer-toggle input:checked ~ .toggle-label { color: var(--text); }
+.zh-row { contain: inline-size; display: flex; flex-wrap: wrap; justify-content: center; column-gap: 14px; row-gap: 2px; }
+.zh-row:not(:has(.zh:not([hidden]))) { display: none; }
+.zh { color: var(--faint); font-size: 11px; line-height: 1.3; }
+
+/* ---------------------------------------------------------------- legend (bottom-left of the map), hint, toast, loader */
+.legend { position: fixed; z-index: 940; left: calc(var(--left-w) + 12px); bottom: calc(var(--bar-gap) + var(--shell-gap) + var(--bar-h) + 10px);
+  padding: 8px 11px; font-size: 12.5px; line-height: 1.35; display: flex; flex-direction: column; gap: 3px;
+  max-width: min(290px, calc(100vw - var(--left-w) - var(--right-w) - 70px));
+  max-height: calc(100vh - var(--header-h) - var(--bar-gap) - var(--shell-gap) - var(--bar-h) - 40px); overflow-y: auto; border-radius: 12px; }
+.lgd { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.lgd-extra:empty { display: none; }
+.lgd-extra { border-top: 1px solid var(--line); margin-top: 3px; padding-top: 5px; display: flex; flex-direction: column; gap: 3px; }
+.lgd-zoom:empty { display: none; }
+.lgd-zoom { font-size: 11.5px; color: var(--faint); }
+/* the Map layers bar already says what zoom each layer needs; and while a result has its own key (#legend-extra) the legend
+   shows only that key, so it stays small over the result (app.js mapCover keeps result fits clear of it) */
+.legend .lgd-zoom { display: none; }
+.legend:has(.lgd-extra:not(:empty)) > .lgd { display: none; }
+.legend:has(.lgd-extra:not(:empty)) .lgd-extra { border-top: 0; margin-top: 0; padding-top: 0; }
+.k-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--solar); box-shadow: 0 0 0 3px var(--solar-glow); flex: none; margin: 0 3px; }
+.k-plant { width: 16px; height: 16px; flex: none; background: center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='1' y='1' width='26' height='26' rx='7' fill='%230d1b33' stroke='%233aa0ff' stroke-width='2'/%3E%3Cpath d='M6 19l3-10h13l-3 10z' fill='%233aa0ff'/%3E%3Cpath d='M10.3 14h10.4M14 9l-2 10M18 9l-2 10' stroke='%230d1b33' stroke-width='1.3'/%3E%3C/svg%3E"); }
+.k-city { width: 9px; height: 9px; border-radius: 50%; background: #fff; border: 2px solid #1b2436; flex: none; margin: 0 3px; }
+.k-sq { width: 12px; height: 12px; border-radius: 3px; flex: none; margin: 0 2px; }
+/* the hint: the empty results panel says the same on wide screens, so it shows on phones only */
+.hint { display: none; }
+.toast { position: fixed; z-index: 1100; top: calc(var(--header-h) + 14px); left: calc(var(--left-w) + (100vw - var(--left-w) - var(--right-w)) / 2);
+  transform: translate(-50%, -8px); padding: 10px 16px; border-radius: 12px; font-size: 13px; color: var(--text);
+  background: var(--glass-solid); border: 1px solid var(--sun-line); box-shadow: var(--shadow); opacity: 0; pointer-events: none;
+  transition: opacity .2s var(--ease), transform .2s var(--ease); max-width: min(520px, calc(100vw - var(--left-w) - var(--right-w) - 28px)); width: max-content; text-align: center; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.show ~ .hint { opacity: 0; }
+/* loading files: the header's status pill says so (app.js); the old floating pill stays in the page for the scripts only */
+.busy { display: none !important; }
+.loader { position: fixed; z-index: 1200; top: var(--header-h); left: var(--left-w); right: var(--right-w); bottom: 0; display: flex; flex-direction: column; gap: 12px;
+  align-items: center; justify-content: center; background: var(--bg-deep); color: var(--muted); font-size: 13px; transition: opacity .35s var(--ease); }
+.loader.done { opacity: 0; pointer-events: none; }
+.loader.file { inset: 0; z-index: 2000; }
+.loader .why { max-width: 36em; margin: 0 20px; line-height: 1.6; text-align: center; }
+.loader .why b { color: var(--text); }
+.loader code { font: 12.5px var(--mono); color: var(--sun); background: var(--sun-soft); padding: 1px 5px; border-radius: 4px; }
+.spin { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .1); border-top-color: var(--sun); animation: rot .8s linear infinite; }
+.spin.sm { width: 14px; height: 14px; border-width: 2px; flex: none; }
+@keyframes rot { to { transform: rotate(360deg); } }
+.scrim { position: fixed; z-index: 1140; inset: var(--header-h) 0 0 0; background: rgba(5, 13, 26, .55); }
+
+/* ---------------------------------------------------------------- Leaflet in Earth Eyes */
+/* zoom buttons bottom-right above the layers bar; credits top-right (the bar takes the bottom), wrapping inside the map */
+.leaflet-bottom.leaflet-right .leaflet-control-zoom { margin-bottom: calc(var(--bar-gap) + var(--shell-gap) + var(--bar-h) + 10px); margin-right: 12px; }
+.leaflet-control-attribution { background: rgba(10, 22, 40, .85) !important; color: var(--muted); font-size: 10.5px; line-height: 1.4; padding: 2px 7px !important;
+  max-width: min(560px, calc(100vw - var(--left-w) - var(--right-w) - 24px)); }
+.leaflet-top.leaflet-right .leaflet-control-attribution { border-radius: 0 0 0 8px; }
+.leaflet-bottom.leaflet-right .leaflet-control-attribution { border-radius: 8px 0 0 0; }
+.leaflet-control-attribution a { color: #c3cee0; }
+.leaflet-bar { border: 1px solid var(--line) !important; box-shadow: var(--shadow-sm) !important; border-radius: 10px !important; overflow: hidden; }
+.leaflet-bar a { background: var(--glass-solid); color: var(--text); border-color: var(--line); width: 34px; height: 34px; line-height: 34px; }
+.leaflet-bar a:hover, .leaflet-bar a:focus { background: #13233d; color: var(--sun); }
+.leaflet-bar a.leaflet-disabled { background: var(--glass-solid); color: var(--faint); }
+.leaflet-tooltip.tip { background: var(--glass-solid); color: var(--text); border: 1px solid var(--line-hover); border-radius: 10px; box-shadow: var(--shadow-sm);
+  padding: 8px 11px; font: 12.5px/1.45 "Inter", sans-serif; width: max-content; max-width: 300px; white-space: normal; }
+.leaflet-tooltip.tip::before { display: none; }
+.tip .tt { font-weight: 700; } .tip .ts { color: var(--muted); font-size: 12px; }
+.tip .tn { font: 600 17px var(--mono); color: var(--sun); font-variant-numeric: tabular-nums; }
+.tip .tsolar { color: var(--solar); font-weight: 700; }
+.leaflet-popup-content-wrapper { background: var(--glass-solid); color: var(--text); box-shadow: var(--shadow); border: 1px solid var(--line-hover); border-radius: var(--radius);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+.leaflet-popup-tip { background: var(--glass-solid); box-shadow: none; border: 1px solid var(--line-hover); }
+.leaflet-popup-content { margin: 14px 16px; font-size: 13px; line-height: 1.45; }
+.leaflet-container a.leaflet-popup-close-button { color: var(--muted); top: 6px; right: 6px; }
+.leaflet-container a.leaflet-popup-close-button:hover { color: var(--text); }
+
+/* map features */
+.solar-dot { filter: drop-shadow(0 0 4px var(--solar-glow)); }
+.plant-ic { filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .5)); transition: transform .15s var(--ease); }
+.plant-ic:hover { transform: scale(1.18); }
+.pin { position: relative; width: 22px; height: 22px; }
+.pin .dot { position: absolute; inset: 4px; border-radius: 50%; background: var(--sun); border: 2px solid #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, .5); }
+.pin .ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--sun); opacity: 0; animation: pulse 1.8s var(--ease) infinite; }
+@keyframes pulse { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.6); opacity: 0; } }
+.sub-ic { display: grid; place-items: center; filter: drop-shadow(0 0 2px #000); }
+.city-label { background: none !important; border: 0 !important; box-shadow: none !important; color: var(--text) !important; font-weight: 600;
+  font-size: 12px; text-shadow: 0 0 3px var(--bg-deep), 0 0 6px var(--bg-deep); padding: 0 !important; }
+.city-label::before { display: none; }
+.leaflet-tooltip.shape-label { background: rgba(26, 20, 5, .8); color: #ffd166; border: 1px solid var(--sun); font-weight: 700; padding: 2px 6px; box-shadow: none; }
+.leaflet-tooltip.shape-label::before { display: none; }
+.solar-outline { pointer-events: none; }
+.own-priv { color: #c39bff; }
+/* canvases of thousands of points or cells must not block hover or clicks on the layers below */
+.leaflet-analysis-pane > canvas, .leaflet-overview-pane > canvas { pointer-events: none; }
+
+/* pick popup: choose the analysis */
+.pick { width: 270px; }
+.pick .pt { font-weight: 700; font-size: 15px; }
+.pick .pc { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+.pick .coord { display: flex; align-items: center; gap: 8px; margin: 6px 0 4px; }
+.pick .coord code { flex: 1; font: 600 13.5px/1.3 var(--mono); color: var(--text); background: var(--sun-soft); border: 1px solid rgba(245, 184, 61, .25);
+  border-radius: var(--radius-sm); padding: 5px 8px; user-select: all; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pick .cp { padding: 5px 10px; font-size: 12px; }
+.pick .rad { display: flex; align-items: center; gap: 9px; color: var(--muted); margin-bottom: 10px; font-size: 12.5px; }
+.pick input[type=range] { flex: 1; accent-color: var(--sun); }
+.pick output { font: 600 12.5px var(--mono); color: var(--sun); min-width: 54px; text-align: right; font-variant-numeric: tabular-nums; }
+.pick .go { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 10px 11px; margin-top: 7px; border-radius: var(--radius-btn); cursor: pointer;
+  border: 1px solid var(--line); background: var(--glass-2); color: var(--text); transition: border-color var(--transition), background var(--transition), transform .12s var(--ease); }
+.pick .go:hover { border-color: var(--sun); background: var(--sun-soft); } .pick .go.farm:hover { border-color: var(--farm); background: var(--farm-soft); }
+.pick .go:active { transform: scale(.98); }
+.pick .go svg { width: 30px; height: 30px; flex: none; }
+.pick .go b { display: block; font-size: 13.5px; } .pick .go small { color: var(--muted); font-size: 12px; }
+.pick .go:disabled { opacity: .5; cursor: wait; }
+.pick .pk-load, .sh-body .loading { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+.hide-roof { width: 250px; }
+.hide-roof .pt { font-weight: 700; font-size: 15px; }
+.hide-roof .pc { color: var(--muted); font-size: 12px; margin: 2px 0 8px; }
+.hide-roof .hr-sat { width: 100%; }
+.hide-roof .hr-why { color: var(--muted); font-size: 12px; margin-top: 4px; }
+.hide-roof .hr-reasons { display: grid; gap: 6px; margin-top: 6px; }
+.hide-roof .hr-reasons .btn { text-align: left; }
+.card code { font-size: 12px; }
+
+/* the way into the custom solar area tool from the Solar farm and district panels */
+.draw-cta { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 10px 12px; margin: 10px 0; border-radius: var(--radius-btn); cursor: pointer;
+  border: 1px solid rgba(76, 209, 138, .55); background: var(--farm-soft); color: var(--text); font: inherit; transition: transform .12s var(--ease), box-shadow var(--transition); }
+.draw-cta:hover { box-shadow: 0 0 0 2px var(--farm-soft); } .draw-cta:active { transform: scale(.99); }
+.draw-cta svg { width: 30px; height: 30px; flex: none; }
+.draw-cta b { display: block; font-size: 13.5px; } .draw-cta small { color: var(--muted); font-size: 12px; }
+/* custom solar area: drawing mode (hold Space to move the map) */
+.leaflet-container.drawing, .leaflet-container.drawing .leaflet-interactive { cursor: crosshair !important; }
+.leaflet-container.drawing .leaflet-marker-icon, .leaflet-container.drawing .leaflet-interactive { pointer-events: none !important; }
+.leaflet-container.drawing.pan-key, .leaflet-container.drawing.pan-key .leaflet-interactive { cursor: grab !important; }
+.leaflet-container.drawing.pan-key.leaflet-dragging, .leaflet-container.drawing.pan-key.leaflet-dragging .leaflet-interactive { cursor: grabbing !important; }
+
+/* rank and ranking units */
+.rankline { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.card.unit-card { background: var(--glass-2); border-color: var(--line); font-size: 12.5px; }
+.item.unit { cursor: default; align-items: flex-start; }
+.item.unit:hover { border-color: var(--line); background: var(--glass-2); }
+.members { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.mchip { border: 1px solid var(--line); background: rgba(255, 255, 255, .05); color: var(--text); border-radius: 99px; padding: 2px 9px; font-size: 12px; cursor: pointer; }
+.mchip:hover, .mchip:focus-visible { border-color: var(--sun); outline: none; }
+.mchip.more { color: var(--muted); }
+/* the states and union territories table (India panel) */
+.st-wrap { overflow-x: auto; margin: 6px 0; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--glass-2); }
+.st-table { width: 100%; border-collapse: collapse; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+/* five columns in the panel's width: proportional figures (tabular-nums keeps them aligned), tight cell padding, full bleed */
+.st-table th, .st-table td { padding: 5px 3px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.st-table td { font-family: inherit; font-size: 11px; }
+.st-table tbody th, .st-table tfoot th, .st-table thead th:first-child { padding-left: 8px; }
+.st-table td:last-child, .st-table thead th:last-child { padding-right: 6px; }
+.sh-body .st-wrap { margin-left: -16px; margin-right: -16px; border-radius: 0; border-left: 0; border-right: 0; }
+.st-table th:first-child { text-align: left; white-space: normal; }
+.st-table thead th { position: sticky; top: 0; background: #101d31; font-weight: 600; color: var(--muted); vertical-align: bottom; white-space: normal; }
+.st-table thead button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; padding: 0; text-align: inherit; line-height: 1.2; }
+.st-table thead th[aria-sort="ascending"], .st-table thead th[aria-sort="descending"] { color: var(--sun); }
+.st-table tbody tr { cursor: pointer; }
+.st-table tbody tr:hover { background: var(--sun-soft); }
+.st-table .st-go { border: 0; background: none; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; padding: 0; text-align: left; }
+.st-table .st-go:focus-visible, .st-table thead button:focus-visible { outline: 2px solid var(--sun); outline-offset: 1px; border-radius: 3px; }
+.st-table td.sun { color: var(--sun); } .st-table td.farm { color: var(--farm); }
+.st-table tfoot th, .st-table tfoot td { font-weight: 700; border-bottom: 0; }
+.note.st-key { font-size: 11.5px; margin-top: 4px; }
+
+/* ---------------------------------------------------------------- review mode (js/review.js) */
+.rv-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; background: var(--glass-2); border: 1px solid var(--line);
+  border-radius: var(--radius-btn); padding: 3px; margin-bottom: 12px; }
+.rv-tabs button { border: 0; background: none; border-radius: 7px; padding: 7px 4px; cursor: pointer; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+.rv-tabs button[aria-selected="true"] { background: var(--sun); color: var(--sun-ink); }
+.rv-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 9px 0; }
+.rv-f { display: grid; gap: 4px; margin: 9px 0; font-size: 12px; color: var(--muted); }
+.rv-f input, .rv-f select { padding: 7px 9px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: rgba(255, 255, 255, .05); color: var(--text);
+  font: inherit; font-size: 13px; }
+.rv-f select option { background: var(--bg-dark); }
+.rv-f input:focus, .rv-f select:focus { outline: 2px solid var(--sun); outline-offset: 0; }
+.rv-q { margin: 10px 0; } .rv-q > span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; text-transform: capitalize; }
+.rv-seg { display: flex; flex-wrap: wrap; gap: 5px; }
+.rv-seg button { border: 1px solid var(--line); background: rgba(255, 255, 255, .05); color: var(--text); border-radius: var(--radius-sm); padding: 6px 10px; cursor: pointer; font-size: 12.5px; }
+.rv-seg button[aria-checked="true"] { background: var(--sun); border-color: var(--sun); color: var(--sun-ink); font-weight: 600; }
+.rv-h { font-size: 12.5px; margin: 16px 0 6px; color: var(--muted); }
+.rv-list { margin: 0; padding-left: 20px; font-size: 12.5px; } .rv-list li { margin: 4px 0; }
+.x-s { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 15px; padding: 0 4px; }
+.x-s:hover { color: var(--text); }
+.sh-body code { font: 11.5px var(--mono); background: rgba(255, 255, 255, .06); padding: 1px 4px; border-radius: 4px; }
+
+/* ---------------------------------------------------------------- narrower screens */
+/* the layers bar's title only where the map is wide enough for one row */
+@media (max-width: 1499px) { .layer-toggle-title { display: none; } }
+/* where the four switches do not fit one row: two even rows, not three and an orphan */
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .layer-toggles { display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; column-gap: 18px; }
+}
+@media (max-width: 1199px) {
+  :root { --left-w: 300px; }
+  .brand-text span { display: none; }
+  .prefix-input input { padding: 9px 5px 9px 6px; font-size: 12.5px; }   /* "26.912437" fits the narrower panel */
+}
+/* 761-1099 px: the controls become a drawer (menu button), so the map keeps its room beside the results panel */
+@media (max-width: 1099px) {
+  :root { --left-w: 0px; --right-w: 340px; }
+  .in-shell .header-brand { max-width: calc(50% - 316px); }
+  .menu-btn { display: grid; }
+  .panel-left { width: min(320px, 88vw); z-index: 1150; transform: translateX(-104%); visibility: hidden;
+    transition: transform .28s var(--ease), visibility 0s linear .28s; background: var(--glass-solid); }
+  .panel-left.open { transform: none; visibility: visible; transition: transform .28s var(--ease), visibility 0s; }
+}
+/* tablets: the drawer button says what it holds (the empty state tells people to search or enter coordinates) */
+@media (min-width: 761px) and (max-width: 1099px) {
+  .menu-btn { width: auto; padding: 0 13px 0 10px; grid-auto-flow: column; gap: 7px; }
+  .menu-label { display: inline; }
+}
+@media (max-width: 979px) and (min-width: 901px) { .in-shell .brand-icon { display: none; } }
+/* the shell's mode switch moves to the bottom centre below 900 px: the layers bar and the panels' ends keep clear of it */
+@media (max-width: 900px) {
+  .in-shell { --shell-gap: 56px; }
+  .in-shell .header-brand, .in-shell .header-status { max-width: none; }
+  .in-shell .sh-body, .in-shell .se-empty, .in-shell .panel-left { padding-bottom: 64px; }
+}
+
+/* phones: the map takes the screen; the controls and the layer switches are in the drawer (menu button), the results a bottom sheet */
+@media (max-width: 760px) {
+  :root { --header-h: 56px; --left-w: 0px; --right-w: 0px; --drawer-w: min(320px, 88vw); }
+  .header { padding: 0 10px; gap: 10px; }
+  .header-brand { flex: 0 1 auto; gap: 10px; }
+  .brand-icon { width: 34px; height: 34px; font-size: 18px; }
+  .brand-text { overflow: hidden; }
+  .brand-text h1 { font-size: 18px; overflow: hidden; text-overflow: ellipsis; }
+  .header-status, .in-shell .header-status { padding: 5px 10px; font-size: 11.5px; max-width: 42vw; }
+  .panel-left { width: var(--drawer-w); }
+  .panel-left, .in-shell .panel-left { padding-bottom: calc(var(--bar-h) + var(--shell-gap) + 8px); }
+  .se-empty { display: none !important; }
+  /* the layer switches: at the foot of the open drawer */
+  .layer-controls { display: none; }
+  .drawer-open .layer-controls { display: flex; z-index: 1160; top: auto; bottom: var(--shell-gap); left: 0; width: var(--drawer-w); max-width: none; transform: none;
+    padding: 12px 18px 14px; border: 0; border-top: 1px solid var(--line-hover); border-right: 1px solid var(--line); border-radius: 0;
+    background: #0b1729; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .layer-toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 12px; justify-content: stretch; }
+  .layer-toggle-title { grid-column: 1 / -1; padding: 0; border: 0; }
+  .zh-row { flex-direction: column; justify-content: flex-start; margin-top: 4px; }
+  .legend { display: none; }
+  .sheet, .sheet.glass { top: auto; left: 8px; right: 8px; bottom: calc(8px + var(--shell-gap)); width: auto;
+    max-height: min(56vh, calc(100% - var(--header-h) - 24px - var(--shell-gap)));
+    border: 1px solid var(--line-hover) !important; border-radius: var(--radius); background: var(--glass-solid); box-shadow: var(--shadow); animation-name: slideup; }
+  @keyframes slideup { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .in-shell .sh-body { padding-bottom: 18px; }
+  .sh-head { padding: 12px 10px 10px 14px; }
+  .sh-head h2 { font-size: 16.5px; }
+  .sh-body { padding: 12px 14px 16px; }
+  .hint { display: block; position: fixed; z-index: 990; left: 50%; top: calc(var(--header-h) + 10px); transform: translateX(-50%);
+    width: calc(100vw - 32px); max-width: 420px; padding: 8px 14px; font-size: 12.5px; color: var(--muted); text-align: center; pointer-events: none;
+    transition: opacity .4s var(--ease), transform .4s var(--ease); }
+  .hint b { color: var(--text); }
+  .hint.gone { opacity: 0; transform: translate(-50%, -8px); }
+  .toast { top: calc(var(--header-h) + 10px); left: 50%; max-width: calc(100vw - 24px); }
+  .loader { left: 0; right: 0; }
+  .leaflet-bottom { bottom: var(--shell-gap); }
+  .leaflet-bottom.leaflet-right .leaflet-control-zoom { margin-bottom: 10px; margin-right: 10px; }
+  /* with the results sheet open the zoom buttons sit just above it (app.js measures --sheet-h); the credits stay at the foot */
+  body:has(#sheet:not([hidden])) .leaflet-bottom.leaflet-right { bottom: calc(var(--sheet-h, 0px) + 8px + var(--shell-gap)); }
+  body:has(#sheet:not([hidden])) .leaflet-bottom.leaflet-right .leaflet-control-attribution { position: absolute; right: 0; bottom: calc(-1 * var(--sheet-h, 0px));
+    width: max-content; }
+  .leaflet-control-attribution { max-width: calc(100vw - 60px); }
+  .st-table { font-size: 11px; } .st-table th, .st-table td { padding: 4px 3px; }
+  .sh-body .st-wrap { margin-left: -14px; margin-right: -14px; }
+  .grid2 { gap: 6px; }
+  .stat { padding: 8px 10px; }
+  .stat .v { font-size: 14.5px; }
+  .hero .big { font-size: 24px; }
+}
+@media (max-width: 400px) { .brand-icon { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

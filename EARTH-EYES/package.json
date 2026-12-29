@@ -2,12 +2,13 @@
   "name": "earth-intelligence-platform",
   "version": "1.0.0",
   "private": true,
-  "description": "Forest Eyes + River Eyes + Hazard Lens: global environmental hazard screening with Gemma 4",
+  "description": "Forest Eyes + River Eyes + Solar Eyes + Hazard Lens: global environmental hazard screening with Gemma 4, and India rooftop and solar-farm potential",
   "main": "backend/server.js",
   "scripts": {
-    "start": "node --max-old-space-size=192 backend/server.js",
+    "start": "node --max-old-space-size=128 backend/server.js",
     "test": "node --test tests/ai-keys-and-guard.test.js tests/server-hardening.test.js",
-    "export-datasets": "node backend/scripts/export-datasets.js"
+    "export-datasets": "node backend/scripts/export-datasets.js",
+    "sync-solar": "node backend/scripts/sync-solar-site.js"
   },
   "engines": {
     "node": ">=22"

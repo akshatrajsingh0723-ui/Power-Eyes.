@@ -420,7 +420,8 @@ function mainStem(id, { maxPoints = 4000 } = {}) {
     mouthDischargeCms: Math.round(d.dischargeCms[last]),
     path: path.map(([la, lo]) => [+la.toFixed(4), +lo.toFixed(4)]),
   };
-  if (stemCache.size > 300) stemCache.delete(stemCache.keys().next().value);
+  // a long main stem is ~0.15 MB of heap (Amazon tributaries measured): 60 keeps this under ~10 MB
+  if (stemCache.size >= (Number(process.env.RIVER_STEM_CACHE) || 60)) stemCache.delete(stemCache.keys().next().value);
   stemCache.set(key, stem);
   return stem;
 }

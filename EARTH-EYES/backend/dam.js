@@ -563,7 +563,8 @@ async function atlas({ name, sketch, lat, lon, reachId }) {
     if (!stem) throw httpError(404, 'That river is not in the river network.');
     ids = stem.reachIds;
     riverName = riverName || 'Selected river';
-  } else if (Array.isArray(sketch) && sketch.length >= 2 && sketch.every(p => Array.isArray(p) && p.every(Number.isFinite))) {
+  } else if (Array.isArray(sketch) && sketch.length >= 2 && sketch.length <= 64 // tracing costs ~points^2: the pages send at most 32
+    && sketch.every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite))) {
     const tr = rivers.traceAlong(sketch);
     if (!tr) throw httpError(404, 'Could not trace this river in the river network.');
     ids = tr.reachIds;

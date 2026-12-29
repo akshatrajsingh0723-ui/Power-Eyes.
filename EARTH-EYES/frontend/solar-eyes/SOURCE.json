@@ -1,0 +1,29 @@
+{
+  "project": "India Solar Map",
+  "repo": "https://github.com/AryamanGlitch/indian-solar",
+  "commit": "0ac442a143e10d890ee3fd00e2c193ed558897bd",
+  "uncommitted_upstream": [
+    "site/css/style.css",
+    "site/index.html",
+    "site/js/app.js"
+  ],
+  "copied_at": "2026-12-25T10:40:17.139Z",
+  "files": 1180,
+  "bytes": 177434027,
+  "counts_of": "data/",
+  "synced": [
+    "data/",
+    "vendor/",
+    "js/analysis.js",
+    "js/review.js",
+    "DATA-LICENCES.md"
+  ],
+  "hand_ported": {
+    "note": "Earth Eyes versions, never copied by sync-solar-site.js. The hashes are those of the upstream files each port is based on; the script warns when upstream no longer matches. After porting a change by hand, run the script with --ui-ported.",
+    "files": {
+      "index.html": "d199ff2a090c81f20d981eeb7e3138ef18c28afd20f40c039c48b90373cd42ea",
+      "css/style.css": "51ee8250b332be4333ca41fd797c0535fb81907f7737867653b297d71361a3ff",
+      "js/app.js": "6418e895948098408a08b835687c1498811b6717e4da3f40920d7ab0808c9364"
+    }
+  }
+}
