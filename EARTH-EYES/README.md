@@ -65,6 +65,7 @@ Open http://localhost:8080 — useful links: `#river` (opens River Eyes), `#lens
 | `GEMINI_API_KEY` | Gemma 4 via Google AI Studio (Treeko, Aqua, Hazard Lens) |
 | `GEMINI_API_KEYS` | optional: several Google AI keys, comma-separated. Every AI request is sent with all of them at once and the first good answer is used; a key that hits its quota or is rejected is skipped for a while. Faster and more reliable, but each request uses quota on every key |
 | `GFW_API_KEY` | Global Forest Watch tree-loss analysis in Forest Eyes (without it, Global Nature Watch is used) |
+| `ADMIN_TOKEN` | the admin console (`/admin27`) on a public server: a long random secret, entered once per browser tab. Without it the admin API is turned off, except for requests made directly on your own computer (local development) |
 | `BEDROCK_API_KEY`, `BEDROCK_MODEL_ID`, `BEDROCK_REGION` | optional: Gemma 4 on Amazon Bedrock, tried first |
 
 **AI misuse protection.** Keys stay on the server and are never sent to the browser. The AI routes only accept JSON

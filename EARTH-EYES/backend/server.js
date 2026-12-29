@@ -11,6 +11,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
+const crypto = require('crypto');
 
 const ROOT = path.join(__dirname, '..');            // project root
 const FRONTEND = path.join(ROOT, 'frontend');       // the only folder served to browsers
@@ -59,14 +60,23 @@ function rateLimiter({ max, siteMax, windowMs = 10 * 60 * 1000 }) {
     const now = Date.now();
     siteHits = siteHits.filter(t => now - t < windowMs);
     const hits = (ipHits.get(ip) || []).filter(t => now - t < windowMs);
-    if (hits.length >= max || siteHits.length >= siteMax) { ipHits.set(ip, hits); return false; }
+    if (hits.length >= max || siteHits.length >= siteMax) {
+      // refused: never store an empty list, or faked addresses would pile up forever
+      if (hits.length) ipHits.set(ip, hits); else ipHits.delete(ip);
+      return false;
+    }
     hits.push(now);
     siteHits.push(now);
     ipHits.set(ip, hits);
-    if (ipHits.size > 5000) for (const [k, v] of ipHits) if (now - v[v.length - 1] >= windowMs) ipHits.delete(k);
+    if (ipHits.size > 5000) for (const [k, v] of ipHits) if (!v.length || now - v[v.length - 1] >= windowMs) ipHits.delete(k);
     return true;
   };
 }
+// River tracing and snapping: heavy per request, and the pages call them only a few times per visit
+const gisAllowed = rateLimiter({
+  max: Number(process.env.GIS_MAX_PER_WINDOW) || 120,
+  siteMax: Number(process.env.GIS_MAX_SITE_PER_WINDOW) || 5000,
+});
 // Treeko and Aqua chat
 const chatAllowed = rateLimiter({
   max: Number(process.env.CHAT_MAX_PER_WINDOW) || 20,
@@ -125,6 +135,39 @@ function refuseAiRequest(req, res, limiter, tooManyBody) {
   if (!limiter(req) || !aiDailyAllowed(req)) { tooMany(res, tooManyBody); return true; }
   return false;
 }
+
+/**
+ * Admin console (/api/admin27/*): it can change the live site and read shop orders (names and
+ * contacts), so it fails closed. With ADMIN_TOKEN set, every request needs
+ * "Authorization: Bearer <ADMIN_TOKEN>". Without it, the admin is turned off, except for requests
+ * made directly on this computer (local development: loopback address and no proxy headers).
+ */
+const ADMIN_TOKEN = (process.env.ADMIN_TOKEN || '').trim();
+const adminFailures = new Map(); // client address -> times of wrong tokens in the last 15 min
+const ADMIN_FAIL_MAX = 10, ADMIN_FAIL_WINDOW_MS = 15 * 60 * 1000;
+const clientIp = req => String(req.headers['cf-connecting-ip'] || '').trim() ||
+  String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || '?';
+
+function isDirectLocalRequest(req) {
+  const proxied = ['x-forwarded-for', 'cf-connecting-ip', 'x-real-ip', 'forwarded', 'true-client-ip'].some(h => req.headers[h]);
+  return !proxied && ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress);
+}
+
+/** 'ok' | 'disabled' | 'denied' | 'limited' */
+function adminAccess(req) {
+  if (!ADMIN_TOKEN) return isDirectLocalRequest(req) ? 'ok' : 'disabled';
+  const ip = clientIp(req), now = Date.now();
+  const fails = (adminFailures.get(ip) || []).filter(t => now - t < ADMIN_FAIL_WINDOW_MS);
+  if (fails.length >= ADMIN_FAIL_MAX) return 'limited'; // checked before the token: no guessing past the limit
+  const m = /^Bearer\s+(.+)$/i.exec(String(req.headers.authorization || ''));
+  const given = Buffer.from(m ? m[1].trim() : '');
+  const want = Buffer.from(ADMIN_TOKEN);
+  if (given.length === want.length && crypto.timingSafeEqual(given, want)) return 'ok';
+  fails.push(now);
+  adminFailures.set(ip, fails);
+  if (adminFailures.size > 5000) adminFailures.clear();
+  return 'denied';
+}
 const hazard = require('./hazard.js');
 const dam = require('./dam.js');
 const site = require('./site.js');
@@ -135,8 +178,11 @@ const rivers = require('./rivers.js');
 const leaderboard = require('./leaderboard.js');
 const shop = require('./shop.js');
 const siteConfig = require('./site-config.js');
-const traceCache = new Map();
-const networkCache = new Map();
+const traceCache = new Map();     // sketch -> traced river; the pages only send the built-in sketches
+const TRACE_CACHE_MAX = 300;
+const networkCache = new Map();   // tile-ish key -> gzipped network, bounded by total bytes as well
+const NETWORK_CACHE_MAX_BYTES = (Number(process.env.NETWORK_CACHE_MB) || 24) * 1024 * 1024;
+let networkCacheBytes = 0;
 const tileCache = new Map(); // GFW loss and tree cover tiles forwarded for the 3D globe
 
 const MIME = {
@@ -249,8 +295,24 @@ Use markdown bullet points and formulas where helpful. Write formulas in plain t
   }
 }
 
-const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://x');
+// A failure inside one request must never stop the server: answer 500 instead.
+const server = http.createServer((req, res) => {
+  handleRequest(req, res).catch(err => {
+    console.warn('[server] request failed:', req.method, String(req.url).slice(0, 200), err?.message || err);
+    if (res.writableEnded) return;
+    if (res.headersSent) return res.end(); // an answer was already under way: just close it
+    res.writeHead(500, { 'content-type': 'application/json' });
+    res.end(JSON.stringify({ error: 'Something went wrong.' }));
+  });
+});
+process.on('unhandledRejection', err => console.warn('[server] unhandled rejection:', err?.message || err));
+
+async function handleRequest(req, res) {
+  let url;
+  try { url = new URL(req.url, 'http://x'); } catch {
+    res.writeHead(400, { 'content-type': 'text/plain' });
+    return res.end('Bad request');
+  }
 
   // 1. Forest Eyes APIs (/api/...)
   if (url.pathname.startsWith('/api/treeko') || url.pathname.startsWith('/api/gfw') || url.pathname === '/api/health') {
@@ -402,6 +464,12 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
       return res.end(JSON.stringify(data));
     };
+    const access = adminAccess(req);
+    if (access === 'disabled') return jsonRes(404, { error: 'The admin console is turned off on this server. Set ADMIN_TOKEN in the server settings to turn it on.' });
+    if (access === 'limited') return jsonRes(429, { error: 'Too many wrong admin tokens. Wait 15 minutes and try again.' });
+    if (access === 'denied') return jsonRes(401, { error: 'Admin token required.' });
+    // Changes only from the admin page itself (JSON, same site): another website cannot post here
+    if (req.method !== 'GET' && !fromOurPages(req)) return jsonRes(403, { error: 'Admin changes must come from the admin page.' });
     try {
       if (url.pathname === '/api/admin27/overview' && req.method === 'GET') {
         return jsonRes(200, {
@@ -664,6 +732,14 @@ const server = http.createServer(async (req, res) => {
       Math.max(-180, Math.floor(bbox[0] / step) * step), Math.max(-90, Math.floor(bbox[1] / step) * step),
       Math.min(180, Math.ceil(bbox[2] / step) * step), Math.min(90, Math.ceil(bbox[3] / step) * step),
     ];
+    // From zoom 6 the lines are detailed: allow at most what a 4K-wide screen shows at that zoom
+    // (16 tiles of 256 px), plus the snapping margin. A whole-world box at zoom 7 used to run the
+    // server out of memory.
+    const maxSpan = 16 * 360 / 2 ** z + 2 * step;
+    if (z >= 6 && (e - w > maxSpan || n - s > maxSpan)) {
+      res.writeHead(400, { 'content-type': 'application/json' });
+      return res.end(JSON.stringify({ error: `At zoom ${z} the box can be at most ${Math.round(maxSpan * 10) / 10}° wide and high.` }));
+    }
     // Categories to send (1 = small … 5 = largest); default all
     const classes = new Set(String(url.searchParams.get('classes') || '1,2,3,4,5').split(',').map(Number).filter(c => c >= 1 && c <= 5));
     const key = `${z}|${w},${s},${e},${n}|${[...classes].sort().join('')}`;
@@ -674,8 +750,13 @@ const server = http.createServer(async (req, res) => {
       // can sit a few hundred metres off the channel, invisible when zoomed out.
       if (z >= 9) await waterSnap.snapNetwork(net, z, [w, s, e, n]).catch(err => console.warn('[rivers] water snap skipped:', err.message));
       gz = zlib.gzipSync(JSON.stringify(net));
-      if (networkCache.size > 300) networkCache.delete(networkCache.keys().next().value);
-      networkCache.set(key, gz);
+      // Oldest out first, until both the entry count and the total size fit
+      while (networkCache.size && (networkCache.size >= 300 || networkCacheBytes + gz.length > NETWORK_CACHE_MAX_BYTES)) {
+        const oldest = networkCache.keys().next().value;
+        networkCacheBytes -= networkCache.get(oldest).length;
+        networkCache.delete(oldest);
+      }
+      if (gz.length <= NETWORK_CACHE_MAX_BYTES) { networkCache.set(key, gz); networkCacheBytes += gz.length; }
     }
     const acceptsGzip = /\bgzip\b/.test(req.headers['accept-encoding'] || '');
     res.writeHead(200, {
@@ -688,15 +769,23 @@ const server = http.createServer(async (req, res) => {
 
   // Real river geometry from rough sketches (/api/v1/rivers/trace) — { sketches: { id: [[lat, lon], ...] } }
   if (url.pathname === '/api/v1/rivers/trace' && req.method === 'POST') {
+    if (!gisAllowed(req)) return tooMany(res, TOO_MANY_AI);
     try {
       const { sketches } = JSON.parse(await readBody(req, 256 * 1024) || '{}');
       if (!sketches || typeof sketches !== 'object') throw Object.assign(new Error('sketches required'), { status: 400 });
       const out = {};
       for (const [id, sketch] of Object.entries(sketches).slice(0, 50)) {
-        if (!Array.isArray(sketch) || sketch.length < 2 || !sketch.every(p => Array.isArray(p) && p.every(Number.isFinite))) continue;
-        const key = JSON.stringify(sketch);
-        if (!traceCache.has(key)) traceCache.set(key, rivers.traceAlong(sketch));
-        out[id] = traceCache.get(key);
+        if (!Array.isArray(sketch) || sketch.length < 2 || sketch.length > 2000
+          || !sketch.every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite))) continue;
+        // Keyed by a hash (a long sketch would otherwise be its own large key); oldest out first
+        const key = crypto.createHash('sha1').update(JSON.stringify(sketch)).digest('base64');
+        let traced = traceCache.get(key);
+        if (traced === undefined) {
+          traced = rivers.traceAlong(sketch);
+          if (traceCache.size >= TRACE_CACHE_MAX) traceCache.delete(traceCache.keys().next().value);
+          traceCache.set(key, traced);
+        }
+        out[id] = traced;
       }
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
       return res.end(JSON.stringify({ rivers: out, source: 'HydroRIVERS v1.0 (HydroSHEDS)' }));
@@ -709,6 +798,7 @@ const server = http.createServer(async (req, res) => {
   // Snap a drawn river onto its real water for a close-up view (/api/v1/rivers/snap)
   // { lines: [[[lat, lon], ...], ...], bbox: [w, s, e, n], z } → { lines } (only the parts in the box)
   if (url.pathname === '/api/v1/rivers/snap' && req.method === 'POST') {
+    if (!gisAllowed(req)) return tooMany(res, TOO_MANY_AI);
     try {
       const { lines, bbox, z } = JSON.parse(await readBody(req, 1024 * 1024) || '{}');
       const zoom = Math.round(Number(z));
@@ -757,11 +847,15 @@ const server = http.createServer(async (req, res) => {
 
   // Weather Proxy (/api/v1/weather)
   if (url.pathname === '/api/v1/weather') {
-    const lat = url.searchParams.get('lat') || '30.38';
-    const lon = url.searchParams.get('lon') || '79.32';
+    const lat = Number(url.searchParams.get('lat') || 30.38);
+    const lon = Number(url.searchParams.get('lon') || 79.32);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
+      res.writeHead(400, { 'content-type': 'application/json' });
+      return res.end(JSON.stringify({ error: 'Valid lat and lon are required.' }));
+    }
     try {
       const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation,surface_pressure,wind_speed_10m`;
-      const wRes = await fetch(weatherUrl);
+      const wRes = await fetch(weatherUrl, { signal: AbortSignal.timeout(10000) });
       const wData = await wRes.json();
       res.writeHead(200, { 'content-type': 'application/json' });
       return res.end(JSON.stringify(wData));
@@ -778,7 +872,7 @@ const server = http.createServer(async (req, res) => {
 
   res.writeHead(405);
   res.end();
-});
+}
 
 server.listen(PORT, () => {
   console.log(`\n================================================================`);

@@ -70,13 +70,28 @@
     el.textContent = message || '';
   }
 
-  async function api(url, options = {}) {
+  // On a public server the admin API needs the ADMIN_TOKEN from the server settings. It is asked for
+  // once and kept for this browser tab only (sessionStorage).
+  const TOKEN_KEY = 'admin27-token';
+  async function api(url, options = {}, retried = false) {
+    const token = sessionStorage.getItem(TOKEN_KEY) || '';
     const res = await fetch(url, {
-      headers: { 'content-type': 'application/json', Accept: 'application/json' },
+      headers: {
+        'content-type': 'application/json', Accept: 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
       cache: 'no-store',
       ...options,
     });
     const data = await res.json().catch(() => ({}));
+    if (res.status === 401 && !retried) {
+      const entered = window.prompt('Admin token (ADMIN_TOKEN in the server settings):');
+      if (entered && entered.trim()) {
+        sessionStorage.setItem(TOKEN_KEY, entered.trim());
+        return api(url, options, true);
+      }
+    }
+    if (res.status === 401) sessionStorage.removeItem(TOKEN_KEY);
     if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
     return data;
   }

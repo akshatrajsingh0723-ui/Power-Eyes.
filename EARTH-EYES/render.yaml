@@ -6,7 +6,9 @@ services:
     runtime: node
     plan: free
     buildCommand: "true"
-    startCommand: npm start
+    # node directly (npm would add a ~50 MB process); a 192 MB heap leaves room in 512 MB for the
+    # ~250 MB of river, soil and climate data held outside the heap
+    startCommand: node --max-old-space-size=192 backend/server.js
     healthCheckPath: /api/v1/health
     envVars:
       - key: NODE_VERSION
@@ -20,6 +22,9 @@ services:
       - key: GEMINI_API_KEYS
         sync: false
       - key: GFW_API_KEY
+        sync: false
+      # Admin console (/admin27): leave empty to keep it turned off on the public site
+      - key: ADMIN_TOKEN
         sync: false
       - key: BEDROCK_API_KEY
         sync: false
