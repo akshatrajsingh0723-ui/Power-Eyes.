@@ -1,0 +1,45 @@
+# secrets — never upload
+.env
+**/.env
+# raw downloads (data/*.bin are rebuilt from these with scripts/build-rivers.py)
+HydroRIVERS data/
+HydroRIVERS data.zip
+*.gdb/
+# old full River Eyes project: not used by the live app, has its own keys and node_modules
+river-eyes chamoli/
+# tooling / OS
+node_modules/
+.DS_Store
+__MACOSX/
+.claude/
+
+# browser test screenshots (large)
+tests/browser/shots/
+
+# Odisha Solar Map large raw and intermediate data: rebuild with `python src/fetch_data.py` (see DATA.md)
+data/processed/
+data/raw/*
+# keep the small adoption evidence files (official PDFs, tracker snapshot) under version control
+!data/raw/adoption/
+# keep the small, dated OpenStreetMap solar snapshot (ODbL) as evidence
+!data/raw/osm/
+data/raw/osm/*
+!data/raw/osm/osm_solar_odisha_*
+!data/raw/osm/osm_places_odisha_*.sha256
+# small dated OSM ownership-tag snapshot (ODbL), evidence for app/data/farm_ownership.csv
+!data/raw/osm/osm_ownership_odisha_*
+data/raw/adoption/*.txt
+data/raw/adoption/solentra_odisha_????-??-??.html
+data/raw/adoption/pmsg_home.html
+data/raw/adoption/portal_try.html
+data/raw/adoption/_check.txt
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.log
+
+# originals kept locally (copied into docs/)
+/# Project Rooftop Solar Adoption Ac.txt
+/WhatsApp Image*
+dist/

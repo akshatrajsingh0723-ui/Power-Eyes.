@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Earth Eyes — Admin Panel</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%2316a34a'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin27/style.css" />
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-brand">
+      <div class="admin-brand-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M3.6 9h16.8"></path>
+          <path d="M3.6 15h16.8"></path>
+          <path d="M12 3a14 14 0 0 1 0 18"></path>
+          <path d="M12 3a14 14 0 0 0 0 18"></path>
+        </svg>
+      </div>
+      <div class="admin-brand-text">
+        <span class="admin-brand-name">Earth Eyes</span>
+        <span class="admin-pill">ADMIN</span>
+        <span class="admin-route-tag">/admin27</span>
+      </div>
+    </div>
+
+    <div class="admin-header-right">
+      <div class="server-badge" id="hdr-server-badge">
+        <span class="status-dot" id="hdr-status-dot"></span>
+        <span id="hdr-status-text">Connecting…</span>
+      </div>
+      <a href="/" target="_blank" rel="noopener" class="btn btn-secondary">
+        <span>Open Live Site</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="admin-shell">
+    <nav class="admin-nav" aria-label="Admin sections">
+      <button type="button" class="nav-item active" data-section="overview">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+          <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+          <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+        </svg>
+        <span>Overview</span>
+      </button>
+      <button type="button" class="nav-item" data-section="branding">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+        </svg>
+        <span>Site &amp; Branding</span>
+      </button>
+      <button type="button" class="nav-item" data-section="features">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="21" x2="4" y2="14"></line>
+          <line x1="4" y1="10" x2="4" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12" y2="3"></line>
+          <line x1="20" y1="21" x2="20" y2="16"></line>
+          <line x1="20" y1="12" x2="20" y2="3"></line>
+          <line x1="2" y1="14" x2="6" y2="14"></line>
+          <line x1="10" y1="8" x2="14" y2="8"></line>
+          <line x1="18" y1="16" x2="22" y2="16"></line>
+        </svg>
+        <span>Features &amp; Defaults</span>
+      </button>
+      <button type="button" class="nav-item" data-section="leaderboard">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 20V10"></path>
+          <path d="M12 20V4"></path>
+          <path d="M6 20v-6"></path>
+        </svg>
+        <span>Leaderboard</span>
+      </button>
+      <button type="button" class="nav-item" data-section="shop">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l1-5h16l1 5"></path>
+          <path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"></path>
+          <path d="M9 13h6"></path>
+        </svg>
+        <span>Tree Shop</span>
+      </button>
+      <button type="button" class="nav-item" data-section="presets">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span>Hazard Presets</span>
+      </button>
+    </nav>
+
+    <main class="admin-main">
+      <!-- SECTION 1: OVERVIEW -->
+      <section class="admin-section active" id="sec-overview">
+        <div class="section-head">
+          <div>
+            <h1>Platform Overview</h1>
+            <p class="section-sub">Live status, community planting totals, and quick website controls.</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-refresh-overview">Refresh</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Trees Planted</span>
+            <strong class="kpi-value" id="kpi-trees">—</strong>
+            <span class="kpi-sub" id="kpi-trees-sub">—</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Leaderboard Drives</span>
+            <strong class="kpi-value" id="kpi-drives">—</strong>
+            <span class="kpi-sub" id="kpi-drives-sub">—</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Active Modules</span>
+            <strong class="kpi-value" id="kpi-modules">—</strong>
+            <span class="kpi-sub" id="kpi-modules-sub">—</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Server Status</span>
+            <strong class="kpi-value" id="kpi-health">—</strong>
+            <span class="kpi-sub" id="kpi-health-sub">—</span>
+          </div>
+        </div>
+
+        <div class="overview-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2>Quick Controls</h2>
+              <span class="card-note">Saves immediately to live site</span>
+            </div>
+            <div class="quick-list">
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-title">Announcement Banner</div>
+                  <div class="toggle-desc">Show the top notice strip across the public app</div>
+                </div>
+                <input type="checkbox" class="switch-input" id="qa-banner" />
+                <span class="switch-ui"></span>
+              </label>
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-title">Public Leaderboard Submissions</div>
+                  <div class="toggle-desc">Allow NGOs and individuals to log new planting drives</div>
+                </div>
+                <input type="checkbox" class="switch-input" id="qa-submissions" />
+                <span class="switch-ui"></span>
+              </label>
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-title">Maintenance Mode</div>
+                  <div class="toggle-desc">Show maintenance notice on the public site (/admin27 stays open)</div>
+                </div>
+                <input type="checkbox" class="switch-input" id="qa-maintenance" />
+                <span class="switch-ui"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Recent Planting Drives</h2>
+              <button type="button" class="link-btn" id="btn-goto-lb">Manage all</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Contributor</th>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th class="num">Trees</th>
+                  </tr>
+                </thead>
+                <tbody id="overview-recent-body">
+                  <tr><td colspan="4" class="empty-cell">Loading…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: SITE & BRANDING -->
+      <section class="admin-section" id="sec-branding">
+        <div class="section-head">
+          <div>
+            <h1>Site &amp; Branding</h1>
+            <p class="section-sub">Edit public titles, the top announcement banner, and maintenance mode.</p>
+          </div>
+        </div>
+
+        <form id="form-branding" novalidate>
+          <div class="card">
+            <div class="card-head">
+              <h2>Titles &amp; Landing Mode</h2>
+            </div>
+            <div class="form-grid">
+              <div class="field field-wide">
+                <label for="cfg-site-title">Platform Title (Browser Tab)</label>
+                <input type="text" id="cfg-site-title" class="input" maxlength="120" />
+              </div>
+              <div class="field">
+                <label for="cfg-forest-title">Forest Eyes Title</label>
+                <input type="text" id="cfg-forest-title" class="input" maxlength="60" />
+              </div>
+              <div class="field">
+                <label for="cfg-river-title">River Eyes Title</label>
+                <input type="text" id="cfg-river-title" class="input" maxlength="60" />
+              </div>
+              <div class="field">
+                <label for="cfg-hazard-title">Hazard Lens Title</label>
+                <input type="text" id="cfg-hazard-title" class="input" maxlength="60" />
+              </div>
+              <div class="field">
+                <label for="cfg-default-mode">Default Landing Mode</label>
+                <select id="cfg-default-mode" class="input">
+                  <option value="forest">Forest Eyes</option>
+                  <option value="river">River Eyes</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Announcement Banner</h2>
+              <label class="inline-switch">
+                <input type="checkbox" class="switch-input" id="cfg-banner-enabled" />
+                <span class="switch-ui"></span>
+                <span class="inline-switch-label">Show banner on website</span>
+              </label>
+            </div>
+            <div class="form-grid">
+              <div class="field field-wide">
+                <label for="cfg-banner-text">Banner Message</label>
+                <input type="text" id="cfg-banner-text" class="input" maxlength="240" placeholder="e.g. Monsoon reforestation drive is open through September." />
+              </div>
+              <div class="field">
+                <label for="cfg-banner-tone">Style</label>
+                <select id="cfg-banner-tone" class="input">
+                  <option value="info">Info (Blue)</option>
+                  <option value="success">Success (Green)</option>
+                  <option value="warning">Warning (Amber)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cfg-banner-link-label">Optional Link Label</label>
+                <input type="text" id="cfg-banner-link-label" class="input" maxlength="40" placeholder="e.g. Join drive" />
+              </div>
+              <div class="field field-wide">
+                <label for="cfg-banner-link-url">Optional Link URL (https://, /, or #)</label>
+                <input type="text" id="cfg-banner-link-url" class="input" maxlength="300" placeholder="e.g. /forest-eyes/ or https://example.org" />
+              </div>
+            </div>
+            <div class="banner-preview-wrap">
+              <span class="preview-label">Live Preview</span>
+              <div class="banner-preview info" id="banner-preview">
+                <span id="banner-preview-text">Enter a banner message above to preview it here.</span>
+                <span class="banner-preview-link" id="banner-preview-link" hidden></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Maintenance Mode</h2>
+              <label class="inline-switch">
+                <input type="checkbox" class="switch-input" id="cfg-maint-enabled" />
+                <span class="switch-ui"></span>
+                <span class="inline-switch-label">Enable maintenance screen</span>
+              </label>
+            </div>
+            <div class="field">
+              <label for="cfg-maint-message">Public Maintenance Message</label>
+              <textarea id="cfg-maint-message" class="input textarea" rows="3" maxlength="300"></textarea>
+              <span class="field-hint">When enabled, visitors on `/` see this message. `/admin27` always remains accessible.</span>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <button type="submit" class="btn btn-primary" id="btn-save-branding">Save Branding &amp; Banner</button>
+            <span class="inline-status" id="status-branding" role="status"></span>
+            <div class="action-spacer"></div>
+            <button type="button" class="btn btn-danger-outline" id="btn-reset-config">Reset Site Config</button>
+            <div class="confirm-inline hidden" id="confirm-reset-config">
+              <span>Reset all site settings to defaults?</span>
+              <button type="button" class="btn btn-danger btn-sm" id="btn-reset-config-yes">Confirm</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-config-no">Cancel</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- SECTION 3: FEATURES & DEFAULTS -->
+      <section class="admin-section" id="sec-features">
+        <div class="section-head">
+          <div>
+            <h1>Features &amp; Defaults</h1>
+            <p class="section-sub">Toggle public modules and set Forest Eyes' initial map view and search radius.</p>
+          </div>
+        </div>
+
+        <form id="form-features" novalidate>
+          <div class="card">
+            <div class="card-head">
+              <h2>Public Modules</h2>
+            </div>
+            <div class="toggle-grid">
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-title">Hazard Lens</div>
+                  <div class="toggle-desc">Show the Hazard Lens toggle in the top platform switch</div>
+                </div>
+                <input type="checkbox" class="switch-input" id="ft-hazard-lens" />
+                <span class="switch-ui"></span>
+              </label>
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-title">Planting Leaderboard</div>
+                  <div class="toggle-desc">Show the Leaderboard button and planting log shortcut in Forest Eyes</div>
+                </div>
+                <input type="checkbox" class="switch-input" id="ft-leaderboard" />
+                <span class="switch-ui"></span>
+              </label>
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-title">Public Leaderboard Submissions</div>
+                  <div class="toggle-desc">Allow visitors to submit new planting drives (admin entries still work)</div>
+                </div>
+                <input type="checkbox" class="switch-input" id="ft-lb-submissions" />
+                <span class="switch-ui"></span>
+              </label>
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-title">Tree Planner</div>
+                  <div class="toggle-desc">Show the "Which Trees Can Grow Here?" planner in Forest Eyes</div>
+                </div>
+                <input type="checkbox" class="switch-input" id="ft-tree-planner" />
+                <span class="switch-ui"></span>
+              </label>
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-title">Treeko AI Assistant</div>
+                  <div class="toggle-desc">Show the Ask Treeko chat button inside Forest Eyes</div>
+                </div>
+                <input type="checkbox" class="switch-input" id="ft-treeko" />
+                <span class="switch-ui"></span>
+              </label>
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-title">Aqua AI Assistant</div>
+                  <div class="toggle-desc">Show the Ask Aqua hydrology chat button inside River Eyes</div>
+                </div>
+                <input type="checkbox" class="switch-input" id="ft-aqua" />
+                <span class="switch-ui"></span>
+              </label>
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-title">Tree Shop</div>
+                  <div class="toggle-desc">Show the "Buy Trees" storefront button in Forest Eyes</div>
+                </div>
+                <input type="checkbox" class="switch-input" id="ft-tree-shop" />
+                <span class="switch-ui"></span>
+              </label>
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-title">Tree Orders (Checkout)</div>
+                  <div class="toggle-desc">Allow visitors to place orders (browsing stays on if this is off)</div>
+                </div>
+                <input type="checkbox" class="switch-input" id="ft-shop-orders" />
+                <span class="switch-ui"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Forest Eyes Map Defaults</h2>
+            </div>
+            <div class="form-grid form-grid-4">
+              <div class="field">
+                <label for="cfg-radius">Default Radius (1–50 km)</label>
+                <input type="number" id="cfg-radius" class="input" min="1" max="50" step="1" />
+              </div>
+              <div class="field">
+                <label for="cfg-lat">Default Latitude (-85..85)</label>
+                <input type="number" id="cfg-lat" class="input" min="-85" max="85" step="any" />
+              </div>
+              <div class="field">
+                <label for="cfg-lon">Default Longitude (-180..180)</label>
+                <input type="number" id="cfg-lon" class="input" min="-180" max="180" step="any" />
+              </div>
+              <div class="field">
+                <label for="cfg-zoom">Default Zoom (2–16)</label>
+                <input type="number" id="cfg-zoom" class="input" min="2" max="16" step="1" />
+              </div>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <button type="submit" class="btn btn-primary" id="btn-save-features">Save Features &amp; Defaults</button>
+            <span class="inline-status" id="status-features" role="status"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- SECTION 4: LEADERBOARD MANAGER -->
+      <section class="admin-section" id="sec-leaderboard">
+        <div class="section-head">
+          <div>
+            <h1>Leaderboard Manager</h1>
+            <p class="section-sub">Add, edit, or remove NGO and Individual planting drives.</p>
+          </div>
+        </div>
+
+        <div class="lb-admin-toolbar">
+          <div class="seg-filter" role="tablist" aria-label="Filter drives by category">
+            <button type="button" class="seg-btn active" data-lb-filter="all">All</button>
+            <button type="button" class="seg-btn" data-lb-filter="ngo">NGOs</button>
+            <button type="button" class="seg-btn" data-lb-filter="individual">Individuals</button>
+          </div>
+          <input type="search" id="lb-admin-search" class="input lb-admin-search" placeholder="Filter by name or location..." aria-label="Filter planting drives" />
+          <div class="lb-admin-actions">
+            <button type="button" class="btn btn-primary" id="btn-open-add-drive">Add Drive</button>
+            <button type="button" class="btn btn-danger-outline" id="btn-reset-lb">Reset to Seed</button>
+            <div class="confirm-inline hidden" id="confirm-reset-lb">
+              <span>Restore default 16 entries?</span>
+              <button type="button" class="btn btn-danger btn-sm" id="btn-reset-lb-yes">Confirm</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-lb-no">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card hidden" id="lb-editor-card">
+          <div class="card-head">
+            <h2 id="lb-editor-title">Add Planting Drive</h2>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-drive">Cancel</button>
+          </div>
+          <form id="form-drive" novalidate>
+            <input type="hidden" id="drive-id" />
+            <div class="form-grid form-grid-3">
+              <div class="field">
+                <label for="drive-category">Category</label>
+                <select id="drive-category" class="input">
+                  <option value="ngo">NGO</option>
+                  <option value="individual">Individual</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="drive-name">Name</label>
+                <input type="text" id="drive-name" class="input" maxlength="80" placeholder="e.g. Green Canopy Trust" />
+              </div>
+              <div class="field">
+                <label for="drive-trees">Trees Planted</label>
+                <input type="number" id="drive-trees" class="input" min="1" max="10000000" step="1" placeholder="e.g. 1500" />
+              </div>
+              <div class="field">
+                <label for="drive-location">Location</label>
+                <input type="text" id="drive-location" class="input" maxlength="120" placeholder="e.g. Dehradun, Uttarakhand" />
+              </div>
+              <div class="field">
+                <label for="drive-lat">Latitude (optional)</label>
+                <input type="number" id="drive-lat" class="input" min="-85" max="85" step="any" placeholder="e.g. 30.3165" />
+              </div>
+              <div class="field">
+                <label for="drive-lon">Longitude (optional)</label>
+                <input type="number" id="drive-lon" class="input" min="-180" max="180" step="any" placeholder="e.g. 78.0322" />
+              </div>
+            </div>
+            <div class="action-bar">
+              <button type="submit" class="btn btn-primary" id="btn-save-drive">Save Drive</button>
+              <span class="inline-status" id="status-drive" role="status"></span>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th class="num">Trees</th>
+                  <th>Location</th>
+                  <th>Coordinates</th>
+                  <th class="num">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="lb-admin-body">
+                <tr><td colspan="6" class="empty-cell">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: TREE SHOP -->
+      <section class="admin-section" id="sec-shop">
+        <div class="section-head">
+          <div>
+            <h1>Tree Shop</h1>
+            <p class="section-sub">Control which trees users can buy, set prices in ₹, and manage incoming orders.</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-refresh-shop">Refresh</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Trees for Sale</span>
+            <strong class="kpi-value" id="shop-kpi-products">—</strong>
+            <span class="kpi-sub" id="shop-kpi-products-sub">—</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Total Orders</span>
+            <strong class="kpi-value" id="shop-kpi-orders">—</strong>
+            <span class="kpi-sub" id="shop-kpi-orders-sub">—</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Pending Orders</span>
+            <strong class="kpi-value" id="shop-kpi-pending">—</strong>
+            <span class="kpi-sub">Awaiting action</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Order Value</span>
+            <strong class="kpi-value" id="shop-kpi-revenue">—</strong>
+            <span class="kpi-sub" id="shop-kpi-revenue-sub">Excludes cancelled</span>
+          </div>
+        </div>
+
+        <!-- Catalogue manager -->
+        <div class="card">
+          <div class="card-head">
+            <h2>Tree Catalogue</h2>
+            <div class="lb-admin-actions">
+              <button type="button" class="btn btn-primary" id="btn-open-add-tree">Add Tree</button>
+              <button type="button" class="btn btn-danger-outline" id="btn-reset-shop">Reset Catalogue</button>
+              <div class="confirm-inline hidden" id="confirm-reset-shop">
+                <span>Restore the default tree catalogue?</span>
+                <button type="button" class="btn btn-danger btn-sm" id="btn-reset-shop-yes">Confirm</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-shop-no">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-inset hidden" id="tree-editor-card">
+            <div class="card-head">
+              <h3 id="tree-editor-title">Add Tree</h3>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-tree">Cancel</button>
+            </div>
+            <form id="form-tree" novalidate>
+              <input type="hidden" id="tree-id" />
+              <div class="form-grid form-grid-3">
+                <div class="field">
+                  <label for="tree-name">Tree Name</label>
+                  <input type="text" id="tree-name" class="input" maxlength="80" placeholder="e.g. Neem" />
+                </div>
+                <div class="field">
+                  <label for="tree-sci">Scientific Name (optional)</label>
+                  <input type="text" id="tree-sci" class="input" maxlength="120" placeholder="e.g. Azadirachta indica" />
+                </div>
+                <div class="field">
+                  <label for="tree-price">Price (₹)</label>
+                  <input type="number" id="tree-price" class="input" min="1" max="1000000" step="0.01" placeholder="e.g. 80" />
+                </div>
+                <div class="field">
+                  <label for="tree-tag">Category</label>
+                  <select id="tree-tag" class="input">
+                    <option value="native">Native</option>
+                    <option value="fruit">Fruit</option>
+                    <option value="flowering">Flowering</option>
+                    <option value="timber">Timber</option>
+                    <option value="medicinal">Medicinal</option>
+                    <option value="shade">Shade</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="tree-available">Availability</label>
+                  <select id="tree-available" class="input">
+                    <option value="true">Available to buy</option>
+                    <option value="false">Hidden (not for sale)</option>
+                  </select>
+                </div>
+                <div class="field field-wide">
+                  <label for="tree-desc">Description (optional)</label>
+                  <textarea id="tree-desc" class="input textarea" rows="2" maxlength="400" placeholder="Short note shown to buyers"></textarea>
+                </div>
+              </div>
+              <div class="action-bar">
+                <button type="submit" class="btn btn-primary" id="btn-save-tree">Save Tree</button>
+                <span class="inline-status" id="status-tree" role="status"></span>
+              </div>
+            </form>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tree</th>
+                  <th>Category</th>
+                  <th class="num">Price (₹)</th>
+                  <th>Status</th>
+                  <th class="num">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="shop-products-body">
+                <tr><td colspan="5" class="empty-cell">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Orders -->
+        <div class="card">
+          <div class="card-head">
+            <h2>Orders</h2>
+            <div class="seg-filter" role="tablist" aria-label="Filter orders by status">
+              <button type="button" class="seg-btn active" data-order-filter="all">All</button>
+              <button type="button" class="seg-btn" data-order-filter="pending">Pending</button>
+              <button type="button" class="seg-btn" data-order-filter="confirmed">Confirmed</button>
+              <button type="button" class="seg-btn" data-order-filter="fulfilled">Fulfilled</button>
+              <button type="button" class="seg-btn" data-order-filter="cancelled">Cancelled</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Reference</th>
+                  <th>Buyer</th>
+                  <th>Trees</th>
+                  <th class="num">Total (₹)</th>
+                  <th>Status</th>
+                  <th class="num">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="shop-orders-body">
+                <tr><td colspan="6" class="empty-cell">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: HAZARD PRESETS -->
+      <section class="admin-section" id="sec-presets">
+        <div class="section-head">
+          <div>
+            <h1>Hazard Lens Presets</h1>
+            <p class="section-sub">Edit quick-pick locations displayed inside Hazard Lens.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="seg-filter" role="tablist" aria-label="Preset category">
+              <button type="button" class="seg-btn active" data-preset-tab="river">River Presets</button>
+              <button type="button" class="seg-btn" data-preset-tab="forest">Forest Presets</button>
+            </div>
+            <span class="card-note" id="presets-count-note">0 / 12 presets</span>
+          </div>
+
+          <div class="preset-rows" id="preset-rows"></div>
+
+          <div class="preset-add-box">
+            <h3>Add Preset</h3>
+            <div class="form-grid form-grid-preset-add">
+              <div class="field">
+                <label for="new-preset-name">Place Label</label>
+                <input type="text" id="new-preset-name" class="input" maxlength="80" placeholder="e.g. Rishikesh, Uttarakhand (India)" />
+              </div>
+              <div class="field">
+                <label for="new-preset-lat">Latitude</label>
+                <input type="number" id="new-preset-lat" class="input" min="-85" max="85" step="any" placeholder="30.0869" />
+              </div>
+              <div class="field">
+                <label for="new-preset-lon">Longitude</label>
+                <input type="number" id="new-preset-lon" class="input" min="-180" max="180" step="any" placeholder="78.2676" />
+              </div>
+              <div class="field field-btn">
+                <button type="button" class="btn btn-secondary" id="btn-add-preset">Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" id="btn-save-presets">Save Presets</button>
+            <span class="inline-status" id="status-presets" role="status"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="admin-toast hidden" id="admin-toast" role="status" aria-live="polite"></div>
+  <script src="/admin27/app.js"></script>
+</body>
+</html>

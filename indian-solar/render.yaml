@@ -1,0 +1,11 @@
+# Render Blueprint for the India Solar Map: a free static site, no server, no secrets.
+# Render: New > Blueprint > connect this GitHub repo > Apply. The map tiles (site/data/tiles/) are plain JSON files served
+# as they are; the page loads them on demand.
+services:
+  - type: web
+    name: india-solar-map
+    runtime: static
+    branch: main
+    buildCommand: echo "static site, no build step"
+    staticPublishPath: ./site
+    autoDeploy: true

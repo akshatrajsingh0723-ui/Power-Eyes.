@@ -1,0 +1,91 @@
+{
+  "branding": {
+    "siteTitle": "Earth Intelligence Platform — Forest Eyes & River Eyes",
+    "forestTitle": "Forest Eyes",
+    "riverTitle": "River Eyes",
+    "hazardTitle": "Hazard Lens",
+    "defaultMode": "forest"
+  },
+  "banner": {
+    "enabled": false,
+    "text": "",
+    "tone": "info",
+    "linkLabel": "",
+    "linkUrl": ""
+  },
+  "maintenance": {
+    "enabled": false,
+    "message": "Earth Eyes is undergoing scheduled maintenance. Please check back shortly."
+  },
+  "features": {
+    "hazardLens": true,
+    "leaderboard": true,
+    "leaderboardSubmissions": true,
+    "treePlanner": true,
+    "treeko": true,
+    "aqua": true
+  },
+  "forest": {
+    "defaultRadiusKm": 10,
+    "defaultLat": 20,
+    "defaultLon": 0,
+    "defaultZoom": 3
+  },
+  "hazardPresets": {
+    "river": [
+      {
+        "name": "Joshimath, Chamoli (India)",
+        "lat": 30.555,
+        "lon": 79.565
+      },
+      {
+        "name": "Rhine at Cologne (Germany)",
+        "lat": 50.94,
+        "lon": 6.96
+      },
+      {
+        "name": "Amazon near Manaus (Brazil)",
+        "lat": -3.13,
+        "lon": -59.95
+      },
+      {
+        "name": "Derna, Libya (2023 dam failure)",
+        "lat": 32.76,
+        "lon": 22.64
+      },
+      {
+        "name": "Sindh, Indus (Pakistan)",
+        "lat": 26.2,
+        "lon": 68.37
+      }
+    ],
+    "forest": [
+      {
+        "name": "Lábrea, Amazonas (Brazil)",
+        "lat": -7.6,
+        "lon": -64.6
+      },
+      {
+        "name": "Novo Progresso, Pará (Brazil)",
+        "lat": -7.1,
+        "lon": -55.4
+      },
+      {
+        "name": "Porto Velho, Rondônia (Brazil)",
+        "lat": -9.2,
+        "lon": -64.4
+      },
+      {
+        "name": "São Félix do Xingu, Pará (Brazil)",
+        "lat": -6.6,
+        "lon": -52.3
+      },
+      {
+        "name": "Riau, Sumatra (Indonesia)",
+        "lat": -0.2,
+        "lon": 101.95
+      }
+    ]
+  },
+  "updatedAt": null
+}

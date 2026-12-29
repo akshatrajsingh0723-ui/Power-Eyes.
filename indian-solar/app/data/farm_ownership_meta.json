@@ -1,0 +1,70 @@
+{
+ "built_by": "src/farm_ownership.py",
+ "states": [
+  "AN",
+  "AP",
+  "AR",
+  "AS",
+  "BR",
+  "CH",
+  "CG",
+  "DH",
+  "DL",
+  "GA",
+  "GJ",
+  "HR",
+  "HP",
+  "JK",
+  "JH",
+  "KA",
+  "KL",
+  "LA",
+  "LD",
+  "MP",
+  "MH",
+  "MN",
+  "ML",
+  "MZ",
+  "NL",
+  "OD",
+  "PY",
+  "PB",
+  "RJ",
+  "SK",
+  "TN",
+  "TS",
+  "TR",
+  "UP",
+  "UK",
+  "WB"
+ ],
+ "snapshot": "india-261215.osm.pbf",
+ "sha256": "d3b9df87bda770e4c3e8b8555724fecd095e606406349785984fdc04dd079460",
+ "osm_base": "2026-12-15T21:21:14Z",
+ "layer": {
+  "file": "data/processed/osm/ownership.parquet",
+  "bytes": 1094351,
+  "sha256": "dbcca28884c12a39a93b2094b7f1f2b64451870ea069e1f3154d50d0072458c9",
+  "rows": 6478
+ },
+ "licence": "ODbL v1.0, © OpenStreetMap contributors",
+ "filter": "ways and relations with ownership=*; ways and relations with access=private + landuse=*; ways with access=private + leisure, amenity or man_made (src/osm_extract.py is_ownership)",
+ "classes": {
+  "private": "ownership=private, or access=private on an area without an ownership tag",
+  "public": "ownership in ['county', 'government', 'municipal', 'national', 'public', 'state']"
+ },
+ "overlay": "share = site area inside the union of the class's areas; an area counts only where it reaches into the site by more than the outline's corner rounding (under 1 m)",
+ "share_decimals": 1,
+ "share_floor": "a share above 0 that would round to 0 is written as 0.1 % (an upper bound), so a marked site never reads 0 %",
+ "osm_areas_used": {
+  "private": 6407,
+  "public": 59
+ },
+ "sites": 7827,
+ "sites_private": 12,
+ "sites_public": 0,
+ "sites_by_basis": {
+  "outline": 7827
+ },
+ "caveat": "OSM ownership tags are sparse: 'not known' is the normal case and does not mean unowned or government."
+}

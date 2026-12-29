@@ -1,0 +1,767 @@
+state_slug,district_slug,name,portal_name,installs,applications,households,capacity_kw,subsidy_inr,added_7d,added_30d,rank
+andaman-and-nicobar-islands,nicobars,Nicobars,,4,5,4,12,257400,0,0,3
+andaman-and-nicobar-islands,north-and-middle-andaman,North and Middle Andaman,NORTH and MIDDLE ANDAMAN,54,93,54,173,4177272,0,0,2
+andaman-and-nicobar-islands,south-andamans,South Andamans,,684,833,703,2244,48013482,14,53,1
+andhra-pradesh,alluri-sitharama-raju,Alluri Sitharama Raju,,15020,25446,15020,33262,386913900,389,2274,23
+andhra-pradesh,anakapalli,Anakapalli,,21330,32012,21452,59156,1041825390,413,2534,18
+andhra-pradesh,ananthapuramu,Ananthapuramu,,22290,36798,22290,57221,1149632520,437,2704,16
+andhra-pradesh,annamayya,Annamayya,,16552,25531,16574,41013,951641910,460,1046,21
+andhra-pradesh,bapatla,Bapatla,,24621,48881,24747,64884,1365304440,538,2764,12
+andhra-pradesh,chittoor,Chittoor,,25766,40509,25766,59202,933152520,1683,7936,9
+andhra-pradesh,east-godavari,East Godavari,,28841,51331,29009,84043,1451151630,598,3052,5
+andhra-pradesh,eluru,Eluru,,32429,59213,32454,90822,1565608350,1084,5530,3
+andhra-pradesh,guntur,Guntur,,24609,46768,25675,73571,1474929150,350,2701,14
+andhra-pradesh,kakinada,Kakinada,,25519,45325,25562,76221,1232341980,848,4050,10
+andhra-pradesh,konaseema,Konaseema,,15748,33902,15748,43124,584914560,1334,3323,22
+andhra-pradesh,krishna,Krishna,,24638,49157,24932,70482,1300529190,733,3630,11
+andhra-pradesh,kurnool,Kurnool,,27241,32059,27380,66213,1486848120,337,2334,7
+andhra-pradesh,markapuram,Markapuram,,2105,3430,2105,4571,69810000,93,938,27
+andhra-pradesh,nandyal,Nandyal,,17829,34410,17840,45808,841107030,712,2779,20
+andhra-pradesh,ntr,NTR,,21480,51598,22957,64561,1107687390,693,4795,17
+andhra-pradesh,palnadu,Palnadu,,25838,59073,25857,66230,1448868810,670,4111,8
+andhra-pradesh,parvathipuram-manyam,Parvathipuram Manyam,,9372,19796,9372,24599,283859880,698,3033,26
+andhra-pradesh,prakasam,Prakasam,,30768,60376,30825,80335,1652317140,998,5017,4
+andhra-pradesh,sri-potti-sriramulu-nellore,Sri Potti Sriramulu Nellore,,44910,61638,44963,111509,2260010430,2018,7315,2
+andhra-pradesh,sri-sathya-sai,Sri Sathya Sai,,14322,19359,14341,34617,783052740,242,1325,25
+andhra-pradesh,srikakulam,Srikakulam,,24612,34496,24641,68074,1086752850,685,5306,13
+andhra-pradesh,tirupati,Tirupati,,45497,61992,45583,106501,2035697430,1767,8030,1
+andhra-pradesh,visakhapatnam,Visakhapatnam,,14675,18319,18175,50393,963123870,192,832,24
+andhra-pradesh,vizianagaram,Vizianagaram,,20903,33738,20949,60138,986072520,550,3658,19
+andhra-pradesh,west-godavari,West Godavari,,23822,39734,25476,69407,1167032988,1244,4071,15
+andhra-pradesh,ysr,Y.S.R.,,27696,36068,27794,69375,1464182640,499,2192,6
+arunachal-pradesh,changlang,Changlang,,0,5,0,0,0,0,0,3
+arunachal-pradesh,east-siang,East Siang,,0,15,0,0,0,0,0,3
+arunachal-pradesh,lower-dibang-valley,Lower Dibang Valley,,0,2,0,0,0,,0,3
+arunachal-pradesh,lower-siang,Lower Siang,LOWER SIANG,1,15,1,3,85800,0,0,2
+arunachal-pradesh,namsai,Namsai,NAMSAI,0,38,0,0,0,0,0,3
+arunachal-pradesh,papum-pare,Papum Pare,,5,43,5,25,85800,0,2,1
+arunachal-pradesh,tirap,Tirap,,0,27,0,0,0,0,0,3
+arunachal-pradesh,upper-subansiri,Upper Subansiri,,0,1,0,0,0,0,0,3
+arunachal-pradesh,west-siang,West Siang,,0,8,0,0,0,0,0,3
+assam,bajali,Bajali,BAJALI,990,1480,990,3228,71329764,16,69,32
+assam,baksa,Baksa,,11233,18291,11233,36615,851550480,70,371,5
+assam,barpeta,Barpeta,,19573,28999,19573,63468,1510168968,145,735,1
+assam,biswanath,Biswanath,,6302,9677,6302,20727,452557776,115,476,16
+assam,bongaigaon,Bongaigaon,,9158,13751,9158,30152,679540389,91,377,7
+assam,cachar,Cachar,,4682,7604,4682,15731,324251301,99,411,20
+assam,charaideo,Charaideo,CHARAIDEO,3071,4159,3071,10249,239256303,26,81,26
+assam,chirang,Chirang,,3171,4683,3171,10228,219396573,59,229,25
+assam,darrang,Darrang,,8534,15564,8534,27676,590825895,115,538,11
+assam,dhemaji,Dhemaji,,6258,8956,6279,20371,482040108,82,256,17
+assam,dhubri,Dhubri,,18779,29850,18781,60789,1440510951,139,571,2
+assam,dibrugarh,Dibrugarh,,3339,4567,3339,11756,250585500,37,174,23
+assam,dima-hasao,Dima Hasao,,1215,2277,1215,3715,79388529,10,76,31
+assam,goalpara,Goalpara,,8811,12615,8811,28430,659097846,111,406,8
+assam,golaghat,Golaghat,,7199,10577,7448,24053,542917782,75,356,14
+assam,hailakandi,Hailakandi,,2178,3941,2178,7067,140849577,47,189,30
+assam,hojai,Hojai,HOJAI,12808,20821,13063,41329,928245747,169,764,3
+assam,jorhat,Jorhat,,9254,10920,9254,31732,741627975,63,262,6
+assam,kamrup,Kamrup,,7489,11777,7489,24559,534572049,107,553,13
+assam,kamrup-metro,Kamrup Metro,,8733,11367,8886,35393,662694648,76,402,10
+assam,karbi-anglong,Karbi Anglong,,5691,9619,5691,18418,400202055,62,284,18
+assam,karimganj,Karimganj,,2864,4751,3041,9274,203013789,60,214,27
+assam,kokrajhar,Kokrajhar,,5547,8797,5547,18200,425464380,34,189,19
+assam,lakhimpur,Lakhimpur,,8774,13157,8774,28354,673148949,104,319,9
+assam,majuli,Majuli,MAJULI,851,1098,851,2762,64297728,9,43,33
+assam,marigaon,Marigaon,,7582,13273,7582,24359,538188981,81,386,12
+assam,nagaon,Nagaon,,11840,20052,11840,38889,859067187,205,850,4
+assam,nalbari,Nalbari,,3213,4796,3213,10562,225191274,56,257,24
+assam,sivasagar,Sivasagar,SIVASAGAR,2700,3699,2700,9076,203262807,34,164,28
+assam,sonitpur,Sonitpur,,6781,11284,6781,22620,482344236,111,422,15
+assam,south-salmara-mancachar,South Salmara Mancachar,SOUTH SALMARA MANCACHAR,2692,4195,2692,8662,205786218,31,118,29
+assam,tamulpur,Tamulpur,TAMULPUR,298,526,298,930,21093204,5,25,35
+assam,tinsukia,Tinsukia,,3791,5407,3795,12617,288582492,43,179,21
+assam,udalguri,Udalguri,,3456,5255,3456,11183,258051618,42,169,22
+assam,west-karbi-anglong,West Karbi Anglong,WEST KARBI ANGLONG,797,1707,797,2494,53671992,11,50,34
+bihar,araria,Araria,,1015,7502,1015,1835,20493780,126,606,30
+bihar,arwal,Arwal,ARWAL,221,1807,221,729,11530740,5,33,38
+bihar,aurangabad,Aurangabad,,415,3452,415,1551,20580690,18,83,36
+bihar,banka,Banka,,363,1606,363,1247,15563880,14,66,37
+bihar,begusarai,Begusarai,,3477,9238,3477,6094,62663280,547,2327,9
+bihar,bhagalpur,Bhagalpur,,1719,5612,1719,6193,106277670,35,152,27
+bihar,bhojpur,Bhojpur,,2244,13803,2244,4186,62974950,400,1094,18
+bihar,buxar,Buxar,,3997,5396,3997,5263,91622640,303,1681,7
+bihar,darbhanga,Darbhanga,,2077,11253,2077,4668,68970870,186,1007,21
+bihar,gaya,Gaya,,1820,16150,1820,5829,92753250,349,459,25
+bihar,gopalganj,Gopalganj,,2840,7439,2840,3846,35117160,643,2234,11
+bihar,jamui,Jamui,,2790,12842,2790,3672,39779370,990,2254,12
+bihar,jehanabad,Jehanabad,,2494,4189,2494,3754,80102340,246,978,16
+bihar,kaimur-bhabua,Kaimur Bhabua,,4034,9679,4034,5710,88622910,433,2806,6
+bihar,katihar,Katihar,,509,16167,509,1732,16137000,31,123,35
+bihar,khagaria,Khagaria,,2057,8413,2057,4147,44046090,162,943,22
+bihar,kishanganj,Kishanganj,,678,7380,678,1328,15587670,183,428,32
+bihar,lakhisarai,Lakhisarai,,1087,3875,1087,1578,29692530,82,373,29
+bihar,madhepura,Madhepura,,2587,7091,2587,4013,41033160,622,1931,13
+bihar,madhubani,Madhubani,,1124,10961,1124,2247,29597580,48,532,28
+bihar,munger,Munger,,652,4559,653,1985,32201850,36,162,33
+bihar,muzaffarpur,Muzaffarpur,,4242,10172,4242,12957,199598550,273,873,5
+bihar,nalanda,Nalanda,,2298,8603,2298,7704,141696450,41,202,17
+bihar,nawada,Nawada,,780,2292,780,2722,46413390,20,75,31
+bihar,pashchim-champaran,Pashchim Champaran,,2240,13387,2240,5035,87185880,179,571,19
+bihar,patna,Patna,,13846,21501,14124,51348,912452910,196,1030,1
+bihar,purbi-champaran,Purbi Champaran,PURBI CHAMPARAN,3809,14353,3810,6788,123262920,289,1325,8
+bihar,purnia,Purnia,,625,7725,625,2297,31064580,27,92,34
+bihar,rohtas,Rohtas,,2535,10209,2834,4441,39551790,1336,1907,15
+bihar,saharsa,Saharsa,,2579,7164,2579,3527,59747280,634,1371,14
+bihar,samastipur,Samastipur,,1988,14360,1988,5639,85422990,116,426,24
+bihar,saran,Saran,,5575,9732,5575,9279,179636070,248,871,3
+bihar,sheikhpura,Sheikhpura,,2084,3348,2084,2917,55756290,180,779,20
+bihar,sheohar,Sheohar,,2043,2786,2043,2790,60254820,74,300,23
+bihar,sitamarhi,Sitamarhi,,1720,3886,1771,4437,72922020,145,388,26
+bihar,siwan,Siwan,,3364,7469,3364,4641,62687790,1095,2568,10
+bihar,supaul,Supaul,,6663,16629,6663,9430,206642130,484,2647,2
+bihar,vaishali,Vaishali,,5249,18288,5249,9820,135827940,787,2320,4
+chandigarh,chandigarh,Chandigarh,,2089,2187,4713,9990,93609030,20,77,1
+chhattisgarh,balod,Balod,BALOD,4344,11052,4344,14502,222981750,204,716,10
+chhattisgarh,balodabazar-bhatapara,Balodabazar-Bhatapara,,10017,20812,10017,33756,589720440,225,938,4
+chhattisgarh,balrampur-ramanujganj,Balrampur-Ramanujganj,,631,3429,631,2207,33046770,34,109,26
+chhattisgarh,bastar,Bastar,,1801,5848,1801,6194,97817790,88,228,18
+chhattisgarh,bemetara,Bemetara,BEMETARA,2509,6606,2509,8319,142896420,69,251,16
+chhattisgarh,bijapur,Bijapur,,140,1692,140,518,4353600,8,21,33
+chhattisgarh,bilaspur,Bilaspur,,9213,16797,9350,34065,552744690,186,852,5
+chhattisgarh,dakshin-bastar-dantewada,Dakshin Bastar Dantewada,,0,328,0,0,0,0,0,34
+chhattisgarh,dantewada,Dantewada,,337,2369,337,1198,16890720,22,46,31
+chhattisgarh,dhamtari,Dhamtari,,7945,15338,7945,26684,441182640,233,1034,6
+chhattisgarh,durg,Durg,,20916,29542,22167,76167,1296034260,422,1912,2
+chhattisgarh,gariyaband,Gariyaband,GARIYABAND,3165,7052,3384,10374,180998790,66,318,15
+chhattisgarh,gaurella-pendra-marwahi,Gaurella Pendra Marwahi,,638,2136,638,2204,30666690,27,104,25
+chhattisgarh,janjgir-champa,Janjgir Champa,,5857,14733,5857,19962,333478890,170,673,9
+chhattisgarh,jashpur,Jashpur,,1261,5213,1261,4211,61875810,51,178,23
+chhattisgarh,kabeerdham,Kabeerdham,,1765,5056,1765,5947,88578750,62,265,19
+chhattisgarh,kanker,Kanker,,3446,5122,3446,11462,167885100,122,541,13
+chhattisgarh,khairgarh-chhuikhadan-gandai,Khairgarh Chhuikhadan Gandai,KHAIRGARH CHHUIKHADAN GANDAI,1545,4722,1545,5229,76736880,48,211,20
+chhattisgarh,kondagaon,Kondagaon,KONDAGAON,3384,7383,3384,11015,168027300,124,482,14
+chhattisgarh,korba,Korba,,3704,10902,3704,12723,213659430,109,397,11
+chhattisgarh,korea,Korea,,548,4147,548,1861,31862310,14,52,28
+chhattisgarh,mahasamund,Mahasamund,,6602,12343,6602,22098,398043090,176,611,7
+chhattisgarh,manendragarh-chirimiri-bharatpur,Manendragarh Chirimiri Bharatpur,MANENDRAGARH CHIRIMIRI BHARATPUR,379,2820,398,1329,21096960,10,45,29
+chhattisgarh,mohla-manpur-ambagarh-chouki,Mohla Manpur Ambagarh Chouki,MOHLA MANPUR AMBAGARH CHOUKI,616,3955,616,1985,24864960,45,125,27
+chhattisgarh,mungeli,Mungeli,MUNGELI,1497,3720,1497,4990,91319430,18,92,21
+chhattisgarh,narayanpur,Narayanpur,,370,730,370,1285,22572120,12,33,30
+chhattisgarh,raigarh,Raigarh,,6062,16339,6062,21047,357781050,167,613,8
+chhattisgarh,raipur,Raipur,,32061,47732,33142,119113,1965841350,766,2902,1
+chhattisgarh,rajnandgaon,Rajnandgaon,,10072,19112,10072,34625,501422790,391,1567,3
+chhattisgarh,sakti,Sakti,SAKTI,1320,3349,1320,4533,72448290,60,190,22
+chhattisgarh,sarangarh-bilaigarh,Sarangarh Bilaigarh,SARANGARH BILAIGARH,3475,6526,3475,11578,218189670,81,322,12
+chhattisgarh,sukma,Sukma,,172,1114,172,577,10592880,0,10,32
+chhattisgarh,surajpur,Surajpur,SURAJPUR,691,5313,691,2386,33722820,36,98,24
+chhattisgarh,surguja,Surguja,,2447,9147,2447,8917,140762130,80,266,17
+chhattisgarh,uttar-bastar-kanker,Uttar Bastar Kanker,,0,4763,0,0,0,0,0,34
+dadra-nagar-haveli-daman-diu,dadra-and-nagar-haveli,Dadra and Nagar Haveli,,2354,5150,2354,3031,56676000,96,347,1
+dadra-nagar-haveli-daman-diu,daman,Daman,,371,422,371,1437,25554600,0,6,2
+dadra-nagar-haveli-daman-diu,diu,Diu,,171,183,171,690,11046210,3,14,3
+delhi,central,Central Delhi,Central,131,188,131,586,8069790,1,9,11
+delhi,central-north,Central North,,0,4,0,0,0,,,12
+delhi,east,East Delhi,East,907,1249,2296,4217,58938870,20,94,6
+delhi,new-delhi,New Delhi,,269,372,679,1373,21665490,0,8,8
+delhi,north,North Delhi,North,370,661,370,1504,14803350,26,117,7
+delhi,north-east,North East Delhi,North East,1030,1617,1130,4346,62673510,14,126,4
+delhi,north-west,North West Delhi,North West,7786,9680,8208,30580,488406210,106,526,1
+delhi,old-delhi,Old Delhi,,0,10,0,0,0,,,12
+delhi,outer-north,Outer North,,0,1,0,0,0,,,12
+delhi,shahdara,Shahdara,SHAHDARA,208,537,208,853,13152750,2,14,10
+delhi,south,South Delhi,South,983,1400,983,5211,63915300,21,87,5
+delhi,south-east,South East Delhi,South East,233,387,233,1090,14436720,4,25,9
+delhi,south-west,South West Delhi,South West,3051,4212,7274,14736,239094120,68,297,2
+delhi,west,West Delhi,West,1783,2411,1783,8062,116050110,37,155,3
+goa,north-goa,North Goa,NORTH GOA,2271,2719,3262,17742,145496400,41,163,2
+goa,south-goa,South Goa,SOUTH GOA,2421,2852,2734,21239,157446960,48,184,1
+gujarat,ahmedabad,Ahmedabad,,112313,131135,267526,471048,8129130336,1316,6105,2
+gujarat,amreli,Amreli,,30322,40257,31015,100005,2028760500,1090,3202,12
+gujarat,anand,Anand,,34059,40203,38913,134517,2387672304,500,1861,9
+gujarat,arvalli,Arvalli,,7678,10076,7983,27479,532871970,151,585,26
+gujarat,banas-kantha,Banas Kantha,,39378,49353,39498,134824,2760294870,647,2029,8
+gujarat,bharuch,Bharuch,,28636,32827,34785,115428,2020746390,355,1466,13
+gujarat,bhavnagar,Bhavnagar,,47051,57695,54966,164374,3253514910,938,3004,7
+gujarat,botad,Botad,,9718,13357,9815,33202,649553520,421,1125,24
+gujarat,chhotaudepur,Chhotaudepur,,1527,3004,1643,6073,100144470,35,125,32
+gujarat,dahod,Dahod,,3877,6393,4258,15572,266340900,52,240,28
+gujarat,dangs,Dangs,,214,448,214,862,14526330,2,15,33
+gujarat,devbhoomi-dwarka,Devbhoomi Dwarka,,3207,4347,4296,11669,208010040,117,405,30
+gujarat,gandhinagar,Gandhinagar,,21590,25221,44389,85091,1532393730,245,1107,17
+gujarat,gir-somnath,Gir Somnath,,13146,16873,13184,46064,865518000,377,1268,22
+gujarat,jamnagar,Jamnagar,,32108,38335,35802,115252,2269982910,744,2023,10
+gujarat,junagadh,Junagadh,,52487,63032,59904,178636,3673329930,1190,3571,5
+gujarat,kachchh,Kachchh,,27101,29935,27294,105174,1939570392,272,1135,14
+gujarat,kheda,Kheda,,21804,26561,23085,84177,1520349090,345,1200,16
+gujarat,mahesana,Mahesana,,48394,56932,51623,161233,3301781076,758,2621,6
+gujarat,mahisagar,Mahisagar,,5355,8488,5355,18718,350016090,218,662,27
+gujarat,morbi,Morbi,,19494,23868,22716,69046,1357053480,563,1688,19
+gujarat,narmada,Narmada,,2027,3656,2027,7709,132667620,62,150,31
+gujarat,navsari,Navsari,,15764,18458,20290,64188,1108797120,292,1013,20
+gujarat,panch-mahals,Panch Mahals,,9502,12973,9537,37075,664591290,139,566,25
+gujarat,patan,Patan,,20672,25215,21088,72523,1448064738,338,1068,18
+gujarat,porbandar,Porbandar,,11537,13814,11648,40749,802722030,205,708,23
+gujarat,rajkot,Rajkot,,106541,125339,139925,383681,7751044872,1936,5932,3
+gujarat,sabar-kantha,Sabar Kantha,,30375,36616,31448,106070,2200817310,430,1444,11
+gujarat,surat,Surat,,118734,147279,190110,448672,8565116922,1557,5026,1
+gujarat,surendranagar,Surendranagar,,22509,25676,24085,80496,1627725450,340,1139,15
+gujarat,tapi,Tapi,,3868,4741,4249,15177,266777100,53,237,29
+gujarat,vadodara,Vadodara,,80340,94663,145706,316143,5677776858,996,3635,4
+gujarat,valsad,Valsad,,14762,18278,18618,61684,1040732760,272,882,21
+gujarat,vav-tharad,Vav-Tharad,,0,1,0,0,0,,,34
+haryana,ambala,Ambala,,12283,14454,12965,42460,767947590,238,858,4
+haryana,bhiwani,Bhiwani,,7256,9014,7262,22213,388876410,174,605,12
+haryana,charkhi-dadri,Charkhi Dadri,,942,1614,942,2565,41908680,35,142,21
+haryana,faridabad,Faridabad,,4046,4791,4205,17508,214967940,145,527,19
+haryana,fatehabad,Fatehabad,,8715,11103,8715,29650,533889420,196,653,11
+haryana,gurugram,Gurugram,GURUGRAM,10933,12127,13827,62176,479222700,140,600,9
+haryana,hansi,Hansi,,0,1,0,0,0,,,23
+haryana,hisar,Hisar,,11875,15207,12552,39903,694911480,265,997,7
+haryana,jhajjar,Jhajjar,,6329,7759,6547,19882,362433702,117,448,14
+haryana,jind,Jind,,4996,6787,5245,14654,273709020,134,481,17
+haryana,kaithal,Kaithal,,11117,13429,11970,30818,634412910,206,742,8
+haryana,karnal,Karnal,,12224,16146,12437,39983,718581810,244,1020,5
+haryana,kurukshetra,Kurukshetra,,12660,14982,12660,43254,799360920,178,793,3
+haryana,mahendragarh,Mahendragarh,,5163,7501,5163,14871,272526660,156,614,16
+haryana,nuh,Nuh,NUH,457,627,457,1239,23538390,15,40,22
+haryana,palwal,Palwal,,1471,1830,1471,4606,76435020,26,106,20
+haryana,panchkula,Panchkula,,4901,5538,6193,19648,251299230,60,428,18
+haryana,panipat,Panipat,,6500,8258,7223,19813,380582370,90,469,13
+haryana,rewari,Rewari,,12095,14942,12117,35377,703318320,269,945,6
+haryana,rohtak,Rohtak,,9524,11401,10477,30847,575800644,208,715,10
+haryana,sirsa,Sirsa,,15217,20145,15217,51701,912321270,257,1299,1
+haryana,sonipat,Sonipat,,6089,7217,10889,20146,361704030,143,431,15
+haryana,yamunanagar,Yamunanagar,,14200,18633,14200,45633,827821950,338,1257,2
+himachal-pradesh,bilaspur,Bilaspur,,1914,2269,1914,6495,133183578,23,140,5
+himachal-pradesh,chamba,Chamba,,1232,1731,1232,4012,75819876,46,110,7
+himachal-pradesh,hamirpur,Hamirpur,,3292,3694,3292,11089,228902916,55,227,2
+himachal-pradesh,kangra,Kangra,,3495,4179,3520,12090,234720321,106,402,1
+himachal-pradesh,kinnaur,Kinnaur,,26,39,26,80,1783485,0,4,11
+himachal-pradesh,kullu,Kullu,,330,465,330,1141,18854418,7,39,10
+himachal-pradesh,lahaul-and-spiti,Lahaul and Spiti,Lahaul And Spiti,12,18,12,39,514800,0,1,12
+himachal-pradesh,mandi,Mandi,,2397,2886,2397,8079,162629280,43,245,3
+himachal-pradesh,shimla,Shimla,,575,881,575,1946,36401805,20,62,9
+himachal-pradesh,sirmaur,Sirmaur,,1158,1443,1158,3891,86369679,17,81,8
+himachal-pradesh,solan,Solan,,1253,1639,1298,4499,88567677,19,89,6
+himachal-pradesh,una,Una,,2283,2612,2283,7888,153274506,66,237,4
+jammu-and-kashmir,anantnag,Anantnag,,3406,12552,3406,11834,245122944,61,267,5
+jammu-and-kashmir,bandipora,Bandipora,BANDIPORA,1211,6837,1211,4166,94546155,15,56,16
+jammu-and-kashmir,baramulla,Baramulla,BARAMULLA,4215,14636,4215,14840,277803075,105,506,4
+jammu-and-kashmir,budgam,Budgam,,3062,9502,3062,11293,210879075,57,314,7
+jammu-and-kashmir,doda,Doda,,2158,5992,2158,7167,140400711,53,246,9
+jammu-and-kashmir,ganderbal,Ganderbal,,1336,4326,1336,4781,96525000,19,75,15
+jammu-and-kashmir,jammu,Jammu,,7933,12669,7933,29498,572653818,126,604,2
+jammu-and-kashmir,kathua,Kathua,,3201,6420,3255,11297,239070876,37,164,6
+jammu-and-kashmir,kishtwar,Kishtwar,,609,3227,609,2014,46189539,2,32,19
+jammu-and-kashmir,kulgam,Kulgam,,1540,6330,1540,5241,107184825,52,164,14
+jammu-and-kashmir,kupwara,Kupwara,,5443,16957,5443,17256,380278800,69,462,3
+jammu-and-kashmir,poonch,Poonch,POONCH,553,5584,557,1702,39191724,4,26,20
+jammu-and-kashmir,pulwama,Pulwama,,2900,10721,2900,10446,201226212,67,280,8
+jammu-and-kashmir,rajouri,Rajouri,RAJOURI,1573,7349,1573,5412,115017507,30,125,13
+jammu-and-kashmir,ramban,Ramban,,769,3212,769,2506,54076143,17,47,18
+jammu-and-kashmir,reasi,Reasi,,837,3869,837,2772,59909916,13,75,17
+jammu-and-kashmir,samba,Samba,,1614,3110,1614,5631,120613119,13,61,12
+jammu-and-kashmir,shopian,Shopian,SHOPIAN,1871,6895,1871,6382,142226931,20,82,10
+jammu-and-kashmir,srinagar,Srinagar,,8857,14255,8857,36293,645496236,145,632,1
+jammu-and-kashmir,udhampur,Udhampur,,1758,4759,1758,6036,125573415,27,120,11
+jharkhand,bokaro,Bokaro,,204,345,204,788,13450470,6,15,5
+jharkhand,chatra,Chatra,,43,95,43,164,2028000,0,2,15
+jharkhand,deoghar,Deoghar,,649,876,649,2609,39740580,10,53,2
+jharkhand,dhanbad,Dhanbad,,273,463,284,1225,16342440,8,24,4
+jharkhand,dumka,Dumka,,51,130,51,226,2574000,4,6,12
+jharkhand,east-singhbum,East Singhbum,EAST SINGHBUM,572,745,572,2407,33841800,9,51,3
+jharkhand,garhwa,Garhwa,,151,309,153,638,7254000,1,19,7
+jharkhand,giridih,Giridih,,47,153,47,216,2013240,5,11,13
+jharkhand,godda,Godda,,70,167,70,247,3666000,2,5,10
+jharkhand,gumla,Gumla,,23,91,23,90,1170000,0,1,22
+jharkhand,hazaribagh,Hazaribagh,,165,338,165,696,8823870,5,23,6
+jharkhand,jamtara,Jamtara,,24,99,24,84,934650,1,5,21
+jharkhand,khunti,Khunti,,16,63,16,72,843240,0,1,24
+jharkhand,koderma,Koderma,KODERMA,27,53,27,141,1312320,0,0,20
+jharkhand,latehar,Latehar,,36,87,36,135,2090880,1,2,17
+jharkhand,lohardaga,Lohardaga,,46,91,46,173,3089400,1,2,14
+jharkhand,pakur,Pakur,PAKUR,21,42,21,90,1404000,0,1,23
+jharkhand,palamu,Palamu,,91,199,91,376,4990650,2,9,9
+jharkhand,ramgarh,Ramgarh,,93,132,93,397,6227040,1,6,8
+jharkhand,ranchi,Ranchi,,2349,3041,2557,10495,149128950,50,187,1
+jharkhand,sahebganj,Sahebganj,SAHEBGANJ,29,73,29,131,1233240,2,9,19
+jharkhand,saraikela-kharsawan,Saraikela Kharsawan,SARAIKELA KHARSAWAN,41,61,41,198,2184000,2,7,16
+jharkhand,simdega,Simdega,,36,73,36,144,1872000,0,2,17
+jharkhand,west-singhbhum,West Singhbhum,WEST SINGHBHUM,54,81,54,268,3275100,0,2,11
+karnataka,bagalkote,Bagalkote,BAGALKOTE,613,710,613,2262,41259270,11,33,10
+karnataka,ballari,Ballari,BALLARI,387,511,387,1568,24497640,7,25,14
+karnataka,belagavi,Belagavi,BELAGAVI,1502,1995,1589,5231,94281060,34,117,5
+karnataka,bengaluru-rural,Bengaluru Rural,,723,831,723,2920,45727680,11,45,9
+karnataka,bengaluru-urban,Bengaluru Urban,BENGALURU URBAN,11795,13107,24824,55961,829183356,233,1053,1
+karnataka,bidar,Bidar,,157,259,157,614,8774640,4,17,26
+karnataka,chamarajanagar,Chamarajanagar,,100,125,100,359,6442830,0,5,29
+karnataka,chikkaballapura,Chikkaballapura,,116,196,116,469,6495420,0,15,28
+karnataka,chikkamagaluru,Chikkamagaluru,CHIKKAMAGALURU,268,399,268,981,16063170,7,19,19
+karnataka,chitradurga,Chitradurga,,236,295,236,843,15250440,3,8,21
+karnataka,dakshina-kannada,Dakshina Kannada,,3810,4465,4214,15186,250704378,80,330,2
+karnataka,davangere,Davangere,DAVANGERE,476,609,476,1771,27811260,11,31,12
+karnataka,dharwad,Dharwad,,941,1064,941,3873,62708010,10,49,7
+karnataka,gadag,Gadag,,214,252,214,751,13449300,3,14,23
+karnataka,hassan,Hassan,,322,407,322,1224,20098920,4,19,16
+karnataka,haveri,Haveri,,189,244,189,668,12098580,6,12,25
+karnataka,kalaburagi,Kalaburagi,KALABURAGI,422,528,422,1722,26208990,9,36,13
+karnataka,kodagu,Kodagu,,268,323,268,1048,16572450,5,19,19
+karnataka,kolar,Kolar,,145,181,664,604,8957490,3,8,27
+karnataka,koppal,Koppal,,202,270,202,784,11956920,3,19,24
+karnataka,mandya,Mandya,,283,367,321,1066,16662660,8,26,18
+karnataka,mysuru,Mysuru,MYSURU,2487,2776,3008,9719,162179670,25,142,3
+karnataka,raichur,Raichur,,318,422,318,1233,19962510,7,19,17
+karnataka,ramanagara,Ramanagara,,91,135,91,351,5306130,1,6,30
+karnataka,shivamogga,Shivamogga,SHIVAMOGGA,963,1228,1051,3906,63807210,19,67,6
+karnataka,tumakuru,Tumakuru,TUMAKURU,513,665,513,1920,31146120,9,40,11
+karnataka,udupi,Udupi,,2344,2794,2344,9130,153622650,52,182,4
+karnataka,uttara-kannada,Uttara Kannada,,796,897,796,2696,54313290,4,33,8
+karnataka,vijayanagara,Vijayanagara,,215,271,215,850,13725990,2,10,22
+karnataka,vijayapura,Vijayapura,VIJAYAPURA,355,460,355,1449,23301300,4,11,15
+karnataka,yadgir,Yadgir,,34,65,34,141,1773600,1,1,31
+kerala,alappuzha,Alappuzha,,41347,49692,41347,154759,2505599982,1300,4468,5
+kerala,ernakulam,Ernakulam,,76270,88528,78939,300672,4828764240,1999,6945,1
+kerala,idukki,Idukki,,5694,7131,5694,21776,337813290,202,747,13
+kerala,kannur,Kannur,,31372,37723,31644,121832,1908294210,1039,3697,7
+kerala,kasaragod,Kasaragod,,14235,17540,14235,55398,870550380,438,1599,12
+kerala,kollam,Kollam,,45889,53526,46289,175430,2667771960,1240,4996,4
+kerala,kottayam,Kottayam,,28641,34108,28818,112466,1771350690,809,2862,9
+kerala,kozhikode,Kozhikode,,30855,38500,31606,121020,1854756120,927,3330,8
+kerala,malappuram,Malappuram,,36507,44740,36579,140733,2163496266,1378,4266,6
+kerala,palakkad,Palakkad,,27871,33522,28187,104520,1693769010,919,3069,10
+kerala,pathanamthitta,Pathanamthitta,,16931,19367,17077,65401,1033233990,417,1665,11
+kerala,thiruvananthapuram,Thiruvananthapuram,,48434,57532,51151,189410,3009799890,1285,4781,3
+kerala,thrissur,Thrissur,,55688,65880,56222,211753,3414879180,1599,5488,2
+kerala,wayanad,Wayanad,,2963,3921,2963,11059,171909330,134,404,14
+ladakh,kargil,Kargil,,868,1547,868,2713,44687049,41,183,2
+ladakh,leh-ladakh,Leh Ladakh,LEH LADAKH,2274,2957,2274,7464,170135823,28,139,1
+lakshadweep,lakshadweep-district,Lakshadweep,Lakshadweep District,1569,1674,1569,5274,116773800,31,148,1
+madhya-pradesh,agar-malwa,Agar Malwa,,643,832,643,2422,36987900,13,73,42
+madhya-pradesh,alirajpur,Alirajpur,,628,862,628,2395,38362950,11,55,43
+madhya-pradesh,anuppur,Anuppur,,233,340,233,844,15230940,3,24,49
+madhya-pradesh,ashoknagar,Ashoknagar,,1949,2544,1949,7377,132322050,30,140,28
+madhya-pradesh,balaghat,Balaghat,,2138,2949,2138,7903,132149850,48,232,26
+madhya-pradesh,barwani,Barwani,,3200,3923,3200,11457,222650850,28,204,17
+madhya-pradesh,betul,Betul,,3103,3767,3213,11126,205169790,79,268,18
+madhya-pradesh,bhind,Bhind,,158,230,158,635,9877380,4,13,50
+madhya-pradesh,bhopal,Bhopal,,33903,38139,37587,132213,2363262960,456,1856,2
+madhya-pradesh,burhanpur,Burhanpur,,1302,1819,1302,4689,81537960,23,111,35
+madhya-pradesh,chhatarpur,Chhatarpur,,3021,3475,3021,11300,211389150,48,197,20
+madhya-pradesh,chhindwara,Chhindwara,,2984,3895,2984,11098,197132370,59,216,21
+madhya-pradesh,damoh,Damoh,,2460,2923,2460,8550,168738930,22,110,24
+madhya-pradesh,datia,Datia,,718,812,718,2970,46553190,11,51,41
+madhya-pradesh,dewas,Dewas,,4982,6176,4985,17152,348727740,54,236,11
+madhya-pradesh,dhar,Dhar,,5597,7498,5597,20733,354909480,125,526,9
+madhya-pradesh,dindori,Dindori,,110,152,110,391,6924870,1,7,51
+madhya-pradesh,guna,Guna,,3043,3835,3043,12083,194609370,61,281,19
+madhya-pradesh,gwalior,Gwalior,,11660,13500,11660,50361,801852930,195,785,4
+madhya-pradesh,harda,Harda,,2009,2528,2009,7930,133552170,54,178,27
+madhya-pradesh,indore,Indore,,37538,48377,39440,145545,2573225430,580,2658,1
+madhya-pradesh,jabalpur,Jabalpur,,14254,16413,14539,52279,992341920,222,877,3
+madhya-pradesh,jhabua,Jhabua,,921,1202,921,3415,57882900,18,71,39
+madhya-pradesh,katni,Katni,,2430,2851,2430,8979,166189320,46,173,25
+madhya-pradesh,khandwa-east-nimar,Khandwa (East Nimar),,1636,2397,1636,6085,103120680,61,170,32
+madhya-pradesh,khargone-west-nimar,Khargone (West Nimar),,4928,6237,4928,17289,333432240,68,382,12
+madhya-pradesh,maihar,Maihar,,90,161,90,351,5848200,4,10,52
+madhya-pradesh,mandla,Mandla,,537,727,537,1934,34805190,7,39,45
+madhya-pradesh,mandsaur,Mandsaur,,6246,7915,6260,21853,428787132,79,353,8
+madhya-pradesh,mauganj,Mauganj,MAUGANJ,4,51,4,14,156000,1,2,55
+madhya-pradesh,morena,Morena,,358,481,358,1535,20765790,5,30,47
+madhya-pradesh,narmadapuram,Narmadapuram,,4671,5346,4671,17468,318004740,82,316,14
+madhya-pradesh,narsimhapur,Narsimhapur,,1769,2068,1769,6334,120337650,46,134,31
+madhya-pradesh,neemuch,Neemuch,,4913,6042,4920,17079,322602750,82,365,13
+madhya-pradesh,niwari,Niwari,,65,120,65,237,3276000,2,9,54
+madhya-pradesh,pandhurna,Pandhurna,,82,197,82,282,2768130,9,30,53
+madhya-pradesh,panna,Panna,,913,1113,913,3253,58693410,17,66,40
+madhya-pradesh,raisen,Raisen,,2908,3696,2927,10769,183327630,63,257,23
+madhya-pradesh,rajgarh,Rajgarh,,1381,1785,1381,5394,84305100,43,164,33
+madhya-pradesh,ratlam,Ratlam,,9183,11780,9183,31084,612460470,118,606,5
+madhya-pradesh,rewa,Rewa,,4290,5423,4290,15701,293135520,66,282,15
+madhya-pradesh,sagar,Sagar,,5046,6147,5046,18008,338571570,98,322,10
+madhya-pradesh,satna,Satna,,2959,3664,2959,11265,202257930,46,176,22
+madhya-pradesh,sehore,Sehore,,3875,4605,4015,14397,253266780,78,297,16
+madhya-pradesh,seoni,Seoni,,1077,1340,1077,4175,69859410,24,97,37
+madhya-pradesh,shahdol,Shahdol,,1362,1963,1362,4780,87535050,22,123,34
+madhya-pradesh,shajapur,Shajapur,,1236,1631,1236,4435,82384440,23,88,36
+madhya-pradesh,sheopur,Sheopur,,555,651,555,2396,34788000,6,50,44
+madhya-pradesh,shivpuri,Shivpuri,,1845,2215,1854,7786,120443370,32,129,30
+madhya-pradesh,sidhi,Sidhi,,291,393,291,1031,18968970,6,26,48
+madhya-pradesh,singrauli,Singrauli,,1025,1258,1025,3795,70621170,20,76,38
+madhya-pradesh,tikamgarh,Tikamgarh,,1869,2117,1869,6638,129759210,30,114,29
+madhya-pradesh,ujjain,Ujjain,,8181,10181,8356,29125,549988710,79,600,6
+madhya-pradesh,umaria,Umaria,,504,731,504,1721,26846280,21,94,46
+madhya-pradesh,vidisha,Vidisha,,6799,7914,6799,24318,463615560,93,376,7
+maharashtra,ahilyanagar,Ahilyanagar,,40252,55983,41045,134552,2661559170,892,3449,8
+maharashtra,akola,Akola,,26836,34853,27136,96574,1745037480,553,2203,14
+maharashtra,amravati,Amravati,,53771,68207,54816,189897,3625088592,884,3394,6
+maharashtra,beed,Beed,BEED,12869,15989,15505,48604,856864200,270,989,24
+maharashtra,bhandara,Bhandara,,20708,30128,20981,71209,1370941710,444,1614,19
+maharashtra,buldhana,Buldhana,BULDHANA,31256,41429,31336,108568,2084285340,650,2463,10
+maharashtra,chandrapur,Chandrapur,,29007,47994,29007,105309,1856070090,582,2319,11
+maharashtra,chhatrapati-sambhajinagar,Chhatrapati Sambhajinagar,,63439,84031,67944,218381,4312545750,1226,4324,5
+maharashtra,dharashiv,Dharashiv,,7159,10172,7237,25590,453308040,173,699,28
+maharashtra,dhule,Dhule,,26258,47432,26438,92365,1774666680,451,1788,15
+maharashtra,gadchiroli,Gadchiroli,,6841,19589,6841,24193,406895820,196,691,29
+maharashtra,gondia,Gondia,GONDIA,15157,27598,15485,53861,944706330,283,1172,21
+maharashtra,hingoli,Hingoli,,4723,5953,4723,17213,318690390,99,273,32
+maharashtra,jalgaon,Jalgaon,,67144,96206,68393,236667,4537544400,1230,4498,3
+maharashtra,jalna,Jalna,,14618,19046,14633,50816,986919060,277,918,22
+maharashtra,kolhapur,Kolhapur,,44760,63019,47083,150671,2834765274,1085,4462,7
+maharashtra,latur,Latur,,23974,32416,25690,83201,1527267240,563,2094,17
+maharashtra,mumbai,Mumbai,,180,204,8990,4198,57488880,1,6,36
+maharashtra,mumbai-suburban,Mumbai Suburban,,768,993,38318,19825,287503920,11,50,35
+maharashtra,nagpur,Nagpur,,138149,168759,150027,499971,9369238608,2341,8966,1
+maharashtra,nanded,Nanded,,16739,22290,16829,67570,1099577700,323,1363,20
+maharashtra,nandurbar,Nandurbar,,11979,51089,11992,42979,824012340,157,667,26
+maharashtra,nashik,Nashik,,64398,107103,101139,224921,4214805930,1362,5182,4
+maharashtra,palghar,Palghar,PALGHAR,4842,28767,15051,20792,320967630,113,506,31
+maharashtra,parbhani,Parbhani,,11230,14118,11230,40168,759767220,203,686,27
+maharashtra,pune,Pune,,75068,99298,343377,322229,5524282032,1740,6629,2
+maharashtra,raigad,Raigad,RAIGAD,14001,21735,33478,55620,965929890,417,1397,23
+maharashtra,ratnagiri,Ratnagiri,,3682,6922,6584,13135,226611270,76,346,33
+maharashtra,sangli,Sangli,,28346,39768,31030,93643,1786185810,642,2604,12
+maharashtra,satara,Satara,,23076,34120,25442,73461,1384538610,643,2523,18
+maharashtra,sindhudurg,Sindhudurg,,3299,5270,3299,11481,200399280,115,323,34
+maharashtra,solapur,Solapur,,37047,51760,37917,129623,2419738710,689,2896,9
+maharashtra,thane,Thane,,5104,7011,94711,48202,741077340,81,375,30
+maharashtra,wardha,Wardha,,27995,36290,28391,96376,1891034670,515,1898,13
+maharashtra,washim,Washim,,12099,15596,12099,42096,781737630,269,978,25
+maharashtra,yavatmal,Yavatmal,,25945,38656,26260,93362,1697700930,555,2008,16
+manipur,bishnupur,Bishnupur,BISHNUPUR,55,195,55,202,3268518,3,6,6
+manipur,churachandpur,Churachandpur,CHURACHANDPUR,38,50,38,121,2729760,0,1,7
+manipur,imphal-east,Imphal East,IMPHAL EAST,830,1332,830,3166,52531644,33,121,2
+manipur,imphal-west,Imphal West,IMPHAL WEST,1319,1957,1319,5125,90265164,39,151,1
+manipur,jiribam,Jiribam,JIRIBAM,4,23,4,12,85800,0,0,8
+manipur,kakching,Kakching,KAKCHING,100,168,100,332,7035600,2,14,5
+manipur,kangpokpi,Kangpokpi,KANGPOKPI,112,157,112,356,8665800,0,3,4
+manipur,senapati,Senapati,SENAPATI,1,1,1,2,69960,0,0,10
+manipur,tengnoupal,Tengnoupal,TENGNOUPAL,4,6,4,12,343200,0,0,8
+manipur,thoubal,Thoubal,THOUBAL,191,447,191,639,12997644,4,15,3
+manipur,ukhrul,Ukhrul,UKHRUL,0,1,0,0,0,0,0,11
+meghalaya,east-garo-hills,East Garo Hills,,2,59,2,6,0,0,2,7
+meghalaya,east-jaintia-hills,East Jaintia Hills,EAST JAINTIA HILLS,1,2,1,1,34980,0,0,8
+meghalaya,east-khasi-hills,East Khasi Hills,,37,51,37,152,2727219,0,1,1
+meghalaya,eastern-west-khasi-hills,Eastern West Khasi Hills,EASTERN WEST KHASI HILLS,0,2,0,0,0,0,0,10
+meghalaya,north-garo-hills,North Garo Hills,NORTH GARO HILLS,14,123,14,43,549780,1,3,3
+meghalaya,ri-bhoi,Ri Bhoi,,3,13,9248,12,34980,0,0,6
+meghalaya,south-garo-hills,South Garo Hills,,0,8,0,0,0,0,0,10
+meghalaya,south-west-garo-hills,South West Garo Hills,SOUTH WEST GARO HILLS,8,57,8,18,190410,0,2,4
+meghalaya,south-west-khasi-hills,South West Khasi Hills,SOUTH WEST KHASI HILLS,0,1,0,0,0,0,0,10
+meghalaya,west-garo-hills,West Garo Hills,,4,43,4,14,120780,0,1,5
+meghalaya,west-jaintia-hills,West Jaintia Hills,WEST JAINTIA HILLS,17,20,17,30,809952,1,1,2
+meghalaya,west-khasi-hills,West Khasi Hills,,1,7,1,2,68376,0,0,8
+mizoram,aizawl,Aizawl,AIZAWL,1470,1532,1470,6142,112814262,18,99,1
+mizoram,champhai,Champhai,CHAMPHAI,52,56,52,213,3689400,1,3,4
+mizoram,hnahthial,Hnahthial,,1,1,1,5,85800,0,0,11
+mizoram,khawzawl,Khawzawl,KHAWZAWL,20,21,20,72,1544400,0,0,8
+mizoram,kolasib,Kolasib,KOLASIB,81,83,81,310,6042300,0,2,3
+mizoram,lawngtlai,Lawngtlai,LAWNGTLAI,4,4,4,17,343200,0,0,10
+mizoram,lunglei,Lunglei,LUNGLEI,116,117,118,440,8234160,2,7,2
+mizoram,mamit,Mamit,MAMIT,22,22,22,81,1871760,0,0,7
+mizoram,saitual,Saitual,SAITUAL,31,32,31,108,2300760,0,3,6
+mizoram,serchhip,Serchhip,SERCHHIP,36,38,36,156,2214960,0,4,5
+mizoram,siaha,Siaha,,5,5,5,20,257400,2,2,9
+nagaland,chumoukedima,Chumoukedima,,120,187,120,403,7229640,5,20,3
+nagaland,dimapur,Dimapur,,472,602,472,1605,32303832,16,50,1
+nagaland,kiphire,Kiphire,,0,16,0,0,0,0,0,10
+nagaland,kohima,Kohima,,143,176,143,478,8698734,2,23,2
+nagaland,mokokchung,Mokokchung,,72,95,72,222,4461600,1,5,4
+nagaland,mon,Mon,,2,34,2,6,0,0,0,7
+nagaland,niuland,Niuland,,1,2,1,2,69960,0,0,8
+nagaland,peren,Peren,,34,68,34,110,1189320,0,10,5
+nagaland,tuensang,Tuensang,,1,73,1,3,85800,0,0,8
+nagaland,wokha,Wokha,,3,3,3,8,151800,0,0,6
+odisha,anugul,Anugul,,7425,21359,7425,16820,327102750,118,847,19
+odisha,balangir,Balangir,,12527,23690,12534,26151,534845760,239,1089,9
+odisha,baleshwar,Baleshwar,,32120,59360,32125,65221,1234251210,567,3462,1
+odisha,bargarh,Bargarh,,15697,27015,15697,34628,723120990,207,1090,6
+odisha,bhadrak,Bhadrak,,10018,19360,10021,19851,362268120,161,836,14
+odisha,boudh,Boudh,,1657,2833,1657,4294,82305180,11,101,29
+odisha,cuttack,Cuttack,,23089,33992,23793,57891,1161482238,549,2223,3
+odisha,deogarh,Deogarh,,1688,2708,1688,3777,75771660,23,159,28
+odisha,dhenkanal,Dhenkanal,,9620,17490,9620,23518,465232320,224,849,15
+odisha,gajapati,Gajapati,,3884,8019,3884,5973,121852920,27,475,23
+odisha,ganjam,Ganjam,,31000,61454,31000,56915,1190445960,365,3029,2
+odisha,jagatsinghapur,Jagatsinghapur,,11222,17789,11222,24418,501228210,223,1024,12
+odisha,jajapur,Jajapur,,15403,25241,15403,37824,684100530,306,1504,7
+odisha,jharsuguda,Jharsuguda,,5059,7872,5059,13349,260166630,105,431,21
+odisha,kalahandi,Kalahandi,,10218,17493,10218,21279,451568700,288,905,13
+odisha,kandhamal,Kandhamal,,1240,4438,1240,2650,43625580,17,153,30
+odisha,kendrapara,Kendrapara,,8161,12331,8161,14254,286079400,112,581,18
+odisha,kendujhar,Kendujhar,,8833,16984,8850,19335,373010100,149,716,17
+odisha,khordha,Khordha,,22783,31115,23314,66297,1320461730,514,1932,4
+odisha,koraput,Koraput,,2423,7460,2423,6577,117416400,74,324,26
+odisha,malkangiri,Malkangiri,,1764,5028,1764,3733,62621580,29,133,27
+odisha,mayurbhanj,Mayurbhanj,,17607,28887,17607,33155,685624140,215,1914,5
+odisha,nabarangpur,Nabarangpur,NABARANGPUR,3204,7293,3204,4889,95512410,28,266,24
+odisha,nayagarh,Nayagarh,,6518,12474,6518,15548,300354690,178,675,20
+odisha,nuapada,Nuapada,,14223,23054,14223,24032,541175610,194,961,8
+odisha,puri,Puri,,12420,20636,12420,22910,431958390,343,1193,10
+odisha,rayagada,Rayagada,,3092,6569,3092,7626,154235400,38,470,25
+odisha,sambalpur,Sambalpur,,9467,14874,9467,26375,503027070,151,881,16
+odisha,sonepur,Sonepur,,4624,6883,4624,11820,246258780,67,298,22
+odisha,sundargarh,Sundargarh,,11705,22628,11838,29484,595781130,208,886,11
+puducherry,karaikal,Karaikal,,555,639,555,2145,34261260,15,49,2
+puducherry,mahe,Mahe,,159,199,159,693,8814000,5,26,4
+puducherry,puducherry,Puducherry,,6383,7425,6454,23015,407784600,117,470,1
+puducherry,yanam,Yanam,,479,547,479,1634,29766840,13,36,3
+punjab,amritsar,Amritsar,,1321,1480,1321,6299,87651240,14,49,6
+punjab,barnala,Barnala,,1321,1388,1321,6417,92233500,11,46,6
+punjab,bathinda,Bathinda,,2487,2729,4168,11841,163981170,24,103,2
+punjab,faridkot,Faridkot,,738,817,738,3541,50489550,8,25,13
+punjab,fatehgarh-sahib,Fatehgarh Sahib,,309,381,318,1554,17261910,4,19,18
+punjab,fazilka,Fazilka,,997,1263,997,3948,59521890,17,63,12
+punjab,ferozepur,Ferozepur,FEROZEPUR,371,458,371,1673,23770200,8,27,16
+punjab,gurdaspur,Gurdaspur,,728,838,728,3066,49486410,10,32,14
+punjab,hoshiarpur,Hoshiarpur,,1073,1235,1073,3961,64624590,12,40,9
+punjab,jalandhar,Jalandhar,,1001,1203,1004,4789,62622150,8,52,11
+punjab,kapurthala,Kapurthala,,176,237,176,832,11154240,1,8,22
+punjab,ludhiana,Ludhiana,,1597,1903,1719,8703,86877360,23,102,4
+punjab,malerkotla,Malerkotla,MALERKOTLA,295,329,295,1361,18285900,3,28,19
+punjab,mansa,Mansa,,1214,1329,1214,5077,82818570,16,62,8
+punjab,moga,Moga,,643,717,643,3455,44625600,2,15,15
+punjab,pathankot,Pathankot,,332,397,412,1689,22680990,3,10,17
+punjab,patiala,Patiala,,2878,3171,2878,12535,182917530,34,144,1
+punjab,rupnagar,Rupnagar,,269,309,403,1194,17433300,1,9,20
+punjab,sangrur,Sangrur,,1445,1587,1445,6382,99137580,11,57,5
+punjab,sas-nagar,SAS Nagar (Mohali),S.A.S Nagar,2399,2748,2408,11381,146152140,27,171,3
+punjab,shahid-bhagat-singh-nagar,Shahid Bhagat Singh Nagar,,158,199,158,712,10425900,2,6,23
+punjab,sri-muktsar-sahib,Sri Muktsar Sahib,SRI MUKTSAR SAHIB,1022,1214,1043,4666,65950650,10,44,10
+punjab,tarn-taran,Tarn Taran,,195,226,195,802,13948950,3,9,21
+rajasthan,ajmer,Ajmer,,16092,28687,16290,58158,1036794660,373,1361,7
+rajasthan,alwar,Alwar,,8990,14058,9154,39318,579264360,134,531,14
+rajasthan,anoopgarh,Anoopgarh,,557,799,557,2143,31822860,23,69,40
+rajasthan,balotra,Balotra,,2381,10727,2381,9474,134164830,65,222,33
+rajasthan,banswara,Banswara,,2953,11363,2953,11020,177088440,76,251,29
+rajasthan,baran,Baran,,2531,5985,2531,10467,164686350,26,151,32
+rajasthan,barmer,Barmer,,3675,11797,3675,15122,204556230,65,327,23
+rajasthan,beawar,Beawar,,4014,9860,4014,14196,259705110,85,317,20
+rajasthan,bharatpur,Bharatpur,,3991,11447,3991,15608,254542770,59,278,21
+rajasthan,bhilwara,Bhilwara,,14939,27496,15353,53847,927053340,341,1352,10
+rajasthan,bikaner,Bikaner,,14763,24825,14834,60269,967529610,235,1055,11
+rajasthan,bundi,Bundi,,2341,8080,2341,9881,154366050,40,171,34
+rajasthan,chittorgarh,Chittorgarh,CHITTORGARH,10813,21097,10813,38929,728894640,188,667,13
+rajasthan,churu,Churu,,11275,20256,11275,45518,731413350,207,760,12
+rajasthan,dausa,Dausa,,4125,13203,4167,15848,269391900,94,311,19
+rajasthan,deeg,Deeg,,428,4164,428,1581,27960600,1,26,43
+rajasthan,dholpur,Dholpur,DHOLPUR,1914,7535,1914,6311,125861010,17,96,35
+rajasthan,didwana-kuchaman,Didwana Kuchaman,,6804,15293,6804,24944,452072700,97,407,16
+rajasthan,dudu,Dudu,,89,202,89,355,1638000,5,40,50
+rajasthan,dungarpur,Dungarpur,,3221,10513,3221,12290,214921440,48,213,27
+rajasthan,ganganagar,Ganganagar,,32967,39664,32970,112449,2292516714,431,1480,2
+rajasthan,gangapurcity,Gangapurcity,,201,245,201,779,12698700,5,13,47
+rajasthan,hanumangarh,Hanumangarh,,20731,29378,20750,71526,1409711310,348,1088,5
+rajasthan,jaipur,Jaipur,,84016,119274,90179,366443,5234593860,1339,5354,1
+rajasthan,jaipur-gramin,Jaipur Gramin,,1383,2899,1456,5125,31879950,150,492,38
+rajasthan,jaisalmer,Jaisalmer,,798,3555,798,3111,50459250,13,64,39
+rajasthan,jalore,Jalore,JALORE,3420,16297,5643,13068,205618080,104,324,24
+rajasthan,jhalawar,Jhalawar,,3264,9375,3264,12863,219724530,57,215,26
+rajasthan,jhunjhunu,Jhunjhunu,JHUNJHUNU,23295,41521,23527,84492,1502075490,443,1739,4
+rajasthan,jodhpur,Jodhpur,,19874,43789,20493,84863,1272446700,377,1631,6
+rajasthan,jodhpur-gramin,Jodhpur Gramin,,199,620,199,797,3978000,21,98,48
+rajasthan,karauli,Karauli,,1580,6087,1580,6040,102932340,24,90,36
+rajasthan,kekri,Kekri,,414,620,414,1530,26119470,20,45,44
+rajasthan,khairthal-tijara,Khairthal-Tijara,,1499,7520,1499,5834,93649800,33,119,37
+rajasthan,kota,Kota,,15866,24768,15945,67309,993425490,252,983,8
+rajasthan,kotputli-behror,Kotputli-Behror,,3286,10143,4829,12354,209619960,49,229,25
+rajasthan,nagaur,Nagaur,,5043,15268,5043,19208,330046830,63,373,17
+rajasthan,neem-ka-thana,Neem Ka Thana,,284,427,284,1126,17599020,5,31,45
+rajasthan,pali,Pali,,8125,27069,8125,30081,505738290,245,846,15
+rajasthan,phalodi,Phalodi,,553,4491,553,2490,34358310,6,42,41
+rajasthan,pratapgarh,Pratapgarh,,3051,9299,3051,10173,196975620,85,310,28
+rajasthan,rajsamand,Rajsamand,,4233,12231,4233,15212,276361890,97,332,18
+rajasthan,salumbar,Salumbar,,543,3917,543,2125,33201630,8,44,42
+rajasthan,sanchor,Sanchor,,193,257,193,755,12090000,6,23,49
+rajasthan,sawai-madhopur,Sawai Madhopur,,2714,7623,2722,11127,186771990,42,130,31
+rajasthan,shahpura,Shahpura,,226,284,226,795,15285420,4,11,46
+rajasthan,sikar,Sikar,,24476,43432,24593,93955,1619944920,399,1699,3
+rajasthan,sirohi,Sirohi,,2903,9578,2903,10862,194107710,28,154,30
+rajasthan,tonk,Tonk,,3754,13372,3754,14256,237991890,73,293,22
+rajasthan,udaipur,Udaipur,,15741,29834,18310,62474,1066406010,298,1047,9
+sikkim,gangtok,Gangtok,,28,34,28,94,1838430,1,1,1
+sikkim,gyalshing,Gyalshing,,13,52,13,34,951687,0,0,2
+sikkim,mangan,Mangan,,2,2,2,2,73260,0,0,6
+sikkim,namchi,Namchi,,12,18,12,46,943800,0,0,3
+sikkim,pakyong,Pakyong,,10,15,10,33,639672,0,1,4
+sikkim,soreng,Soreng,,5,6,5,21,343200,0,0,5
+tamil-nadu,ariyalur,Ariyalur,,342,417,384,1241,21329700,7,37,37
+tamil-nadu,chengalpattu,Chengalpattu,CHENGALPATTU,8650,9382,13527,33320,596811960,99,466,3
+tamil-nadu,chennai,Chennai,,16691,19459,23134,66069,998329242,414,2072,1
+tamil-nadu,coimbatore,Coimbatore,,15456,17252,21813,56999,998826270,314,1403,2
+tamil-nadu,cuddalore,Cuddalore,,3182,3716,3183,11041,196930500,72,347,15
+tamil-nadu,dharmapuri,Dharmapuri,,1014,1155,1017,3356,61837830,28,108,29
+tamil-nadu,dindigul,Dindigul,,1906,2183,1906,6883,122081370,51,182,20
+tamil-nadu,erode,Erode,,6552,7390,7014,23446,402586170,184,773,4
+tamil-nadu,kallakurichi,Kallakurichi,KALLAKURICHI,892,1033,892,3007,57491550,29,74,32
+tamil-nadu,kanchipuram,Kanchipuram,,4622,5253,4934,17117,291155850,119,488,11
+tamil-nadu,kanniyakumari,Kanniyakumari,,2839,3219,2839,10521,178497450,71,294,18
+tamil-nadu,karur,Karur,,3312,3615,3438,11425,211860900,73,310,14
+tamil-nadu,krishnagiri,Krishnagiri,,1392,2291,1689,4971,84956190,36,179,24
+tamil-nadu,madurai,Madurai,,5533,6271,5739,20700,332160600,122,605,9
+tamil-nadu,mayiladuthurai,Mayiladuthurai,,735,849,735,2615,46351020,12,63,33
+tamil-nadu,nagapattinam,Nagapattinam,,570,693,570,2012,32095740,21,71,35
+tamil-nadu,namakkal,Namakkal,,5882,6492,6037,20724,379935750,117,565,7
+tamil-nadu,perambalur,Perambalur,,496,579,497,1743,31036140,13,53,36
+tamil-nadu,pudukkottai,Pudukkottai,,1019,1183,1068,3625,58876680,30,133,28
+tamil-nadu,ramanathapuram,Ramanathapuram,,945,1079,945,3497,58539030,23,107,30
+tamil-nadu,ranipet,Ranipet,,1194,1374,1194,4262,74097750,25,144,26
+tamil-nadu,salem,Salem,,5924,6678,6201,21621,377120586,123,511,6
+tamil-nadu,sivaganga,Sivaganga,,1277,1476,1277,4658,76219590,24,152,25
+tamil-nadu,tenkasi,Tenkasi,TENKASI,1049,1139,1049,3457,67408710,18,89,27
+tamil-nadu,thanjavur,Thanjavur,,4282,4798,4479,15647,263500620,104,459,12
+tamil-nadu,the-nilgiris,The Nilgiris,,177,217,177,694,11138820,9,21,38
+tamil-nadu,theni,Theni,,897,1030,913,3032,55649220,23,101,31
+tamil-nadu,thiruvallur,Thiruvallur,,5274,5910,5665,19449,340687020,87,408,10
+tamil-nadu,thiruvarur,Thiruvarur,,1471,1706,1471,5213,94489950,25,119,23
+tamil-nadu,thoothukkudi,Thoothukkudi,,2882,3216,2886,10378,185326890,58,249,17
+tamil-nadu,tiruchirappalli,Tiruchirappalli,,6175,6960,6587,22762,383776890,124,636,5
+tamil-nadu,tirunelveli,Tirunelveli,,3167,3659,3221,11704,188991270,80,356,16
+tamil-nadu,tirupathur,Tirupathur,,712,831,712,2431,41240550,18,83,34
+tamil-nadu,tiruppur,Tiruppur,,5874,6752,6026,22024,366159120,151,645,8
+tamil-nadu,tiruvannamalai,Tiruvannamalai,,1680,2004,1714,5718,101743680,39,198,22
+tamil-nadu,vellore,Vellore,,2379,2813,2394,8500,149858010,57,284,19
+tamil-nadu,viluppuram,Viluppuram,,1745,2286,1745,6016,96466830,79,276,21
+tamil-nadu,virudhunagar,Virudhunagar,,3329,3642,3329,11998,209715702,75,320,13
+telangana,adilabad,Adilabad,,1940,2462,1940,7146,120416340,47,192,15
+telangana,bhadradri-kothagudem,Bhadradri Kothagudem,BHADRADRI KOTHAGUDEM,3492,4821,3541,12762,220256130,68,278,7
+telangana,hanumakonda,Hanumakonda,HANUMAKONDA,4858,6482,5170,16477,293640660,162,608,5
+telangana,hyderabad,Hyderabad,,5503,6769,11540,25003,333161940,127,522,4
+telangana,jagitial,Jagitial,,953,1305,953,3522,53319450,42,118,20
+telangana,jangoan,Jangoan,JANGOAN,703,1254,703,2364,41190150,17,73,22
+telangana,jayashankar-bhupalapally,Jayashankar Bhupalapally,JAYASHANKAR BHUPALAPALLY,404,546,404,1273,22616400,19,45,27
+telangana,jogulamba-gadwal,Jogulamba Gadwal,JOGULAMBA GADWAL,200,252,200,808,12278100,7,19,32
+telangana,kamareddy,Kamareddy,KAMAREDDY,611,912,611,2217,32632020,21,81,25
+telangana,karimnagar,Karimnagar,,4231,5773,4318,15492,263469000,105,415,6
+telangana,khammam,Khammam,,10600,17039,10618,30107,569151150,351,1142,3
+telangana,kumuram-bheem-asifabad,Kumuram Bheem Asifabad,KUMURAM BHEEM ASIFABAD,373,622,373,1391,19499880,18,61,29
+telangana,mahabubabad,Mahabubabad,MAHABUBABAD,785,1295,785,2831,42444840,23,124,21
+telangana,mahbubnagar,Mahbubnagar,,1083,1598,1083,3747,55615620,43,173,18
+telangana,mancherial,Mancherial,MANCHERIAL,2646,3717,2781,9441,161028660,52,227,10
+telangana,medak,Medak,,322,480,322,1267,14712480,16,60,31
+telangana,medchal-malkajgiri,Medchal Malkajgiri,MEDCHAL MALKAJGIRI,10653,12704,16405,44946,666021960,238,921,2
+telangana,mulugu,Mulugu,,460,690,460,1480,25121280,19,58,26
+telangana,nagarkurnool,Nagarkurnool,NAGARKURNOOL,1207,1762,1207,3612,66236700,165,195,17
+telangana,nalgonda,Nalgonda,,2795,4184,2838,9480,165446190,57,274,9
+telangana,narayanpet,Narayanpet,,84,141,84,303,4446000,2,16,33
+telangana,nirmal,Nirmal,,655,919,763,2521,37865760,24,89,24
+telangana,nizamabad,Nizamabad,,3326,4503,3418,12889,192053040,101,352,8
+telangana,peddapalli,Peddapalli,PEDDAPALLI,1749,2428,1749,6003,101913300,35,194,16
+telangana,rajanna-sircilla,Rajanna Sircilla,RAJANNA SIRCILLA,393,589,393,1499,20197050,13,57,28
+telangana,ranga-reddy,Ranga Reddy,RANGA REDDY,12230,15427,20579,50503,744185850,257,1077,1
+telangana,sangareddy,Sangareddy,SANGAREDDY,2395,3054,2482,9907,150132030,53,203,12
+telangana,siddipet,Siddipet,SIDDIPET,1000,1414,1000,3549,62733090,18,61,19
+telangana,suryapet,Suryapet,SURYAPET,2389,2995,2413,8427,154459020,42,175,13
+telangana,vikarabad,Vikarabad,VIKARABAD,2429,3746,2429,5316,116412300,176,374,11
+telangana,wanaparthy,Wanaparthy,WANAPARTHY,344,450,344,1302,21522600,5,22,30
+telangana,warangal,Warangal,WARANGAL,2143,2956,2231,7639,128769390,45,236,14
+telangana,yadadri-bhuvanagiri,Yadadri Bhuvanagiri,YADADRI BHUVANAGIRI,656,927,656,2321,37696770,20,70,23
+tripura,dhalai,Dhalai,,200,8300,200,627,12933492,1,18,7
+tripura,gomati,Gomati,,585,1717,585,1906,42236799,12,31,2
+tripura,khowai,Khowai,,195,13191,195,635,14223330,1,12,8
+tripura,north-tripura,North Tripura,,251,4791,251,828,16239564,4,19,6
+tripura,sepahijala,Sepahijala,,487,1173,487,1581,34149324,8,29,4
+tripura,south-tripura,South Tripura,,529,8466,529,1680,41242641,5,16,3
+tripura,unakoti,Unakoti,,295,2236,295,922,20366478,2,17,5
+tripura,west-tripura,West Tripura,,3668,8931,3679,13098,279187458,36,163,1
+uttar-pradesh,agra,Agra,,39468,47688,39531,133792,2498373720,660,2662,4
+uttar-pradesh,aligarh,Aligarh,,20389,25539,20495,68290,1352177730,362,1439,12
+uttar-pradesh,ambedkar-nagar,Ambedkar Nagar,,8963,10943,8963,28269,593688360,122,465,33
+uttar-pradesh,amethi,Amethi,,8733,11434,8733,28145,534344400,148,645,35
+uttar-pradesh,amroha,Amroha,,3039,4070,3039,9581,198891090,23,172,68
+uttar-pradesh,auraiya,Auraiya,,5874,7313,6317,19065,385842840,90,388,46
+uttar-pradesh,ayodhya,Ayodhya,AYODHYA,13956,17354,13956,45692,912963552,208,957,19
+uttar-pradesh,azamgarh,Azamgarh,,6580,8353,6580,21747,437775600,114,387,41
+uttar-pradesh,baghpat,Baghpat,,3414,4276,3414,10756,214998150,62,294,66
+uttar-pradesh,bahraich,Bahraich,,6914,8676,6927,23135,445333500,91,445,39
+uttar-pradesh,ballia,Ballia,,2834,3787,2834,9161,186842130,41,157,70
+uttar-pradesh,balrampur,Balrampur,,2863,3500,2863,9241,181397880,49,203,69
+uttar-pradesh,banda,Banda,,3601,4403,3601,11971,247729680,28,178,65
+uttar-pradesh,bara-banki,Bara Banki,,19056,24448,19056,62771,1246779390,284,1234,14
+uttar-pradesh,bareilly,Bareilly,,38664,45374,38664,128421,2656035030,399,1741,5
+uttar-pradesh,basti,Basti,BASTI,6346,8750,6346,20514,408432660,111,470,45
+uttar-pradesh,bhadohi,Bhadohi,BHADOHI,3725,6058,3725,11430,230000550,60,258,63
+uttar-pradesh,bijnor,Bijnor,,11171,14450,11171,36023,732339630,144,775,26
+uttar-pradesh,budaun,Budaun,,3987,5518,3987,12437,239463420,71,344,56
+uttar-pradesh,bulandshahr,Bulandshahr,,6393,8647,6393,20846,411635250,122,495,44
+uttar-pradesh,chandauli,Chandauli,CHANDAULI,8810,12438,8810,27473,565828890,159,615,34
+uttar-pradesh,chitrakoot,Chitrakoot,,2490,3164,2490,8132,164636610,31,166,71
+uttar-pradesh,deoria,Deoria,,3872,5223,3951,12892,247390290,61,292,59
+uttar-pradesh,etah,Etah,,4708,5852,4708,15478,305971830,113,375,52
+uttar-pradesh,etawah,Etawah,,8595,10034,8595,29477,593687760,107,491,37
+uttar-pradesh,farrukhabad,Farrukhabad,,9553,11869,9553,30548,624973170,158,550,30
+uttar-pradesh,fatehpur,Fatehpur,,9021,11356,9021,28824,574037700,164,770,32
+uttar-pradesh,firozabad,Firozabad,,13921,18084,13921,44981,888859500,254,1097,20
+uttar-pradesh,gautam-buddha-nagar,Gautam Buddha Nagar,,4489,5304,6657,21448,317464980,57,220,54
+uttar-pradesh,ghaziabad,Ghaziabad,,11760,14097,12232,44578,805420020,145,690,25
+uttar-pradesh,ghazipur,Ghazipur,,6500,8971,6500,20595,416529510,122,554,42
+uttar-pradesh,gonda,Gonda,,3898,4941,3898,12948,258860280,41,202,57
+uttar-pradesh,gorakhpur,Gorakhpur,,22704,28574,22895,79331,1502814780,467,1771,10
+uttar-pradesh,hamirpur,Hamirpur,,3879,4808,3923,12343,251296290,52,238,58
+uttar-pradesh,hapur,Hapur,HAPUR,4214,5313,4214,13832,280854000,63,218,55
+uttar-pradesh,hardoi,Hardoi,,9899,12571,9899,32804,651637650,127,646,29
+uttar-pradesh,hathras,Hathras,,6888,8505,6888,22477,455467260,140,504,40
+uttar-pradesh,jalaun,Jalaun,,6492,8190,6492,20986,436780440,83,415,43
+uttar-pradesh,jaunpur,Jaunpur,,8629,12784,8629,27134,549783720,153,616,36
+uttar-pradesh,jhansi,Jhansi,,25101,29392,25101,81913,1755880200,322,1504,7
+uttar-pradesh,kannauj,Kannauj,,3831,4828,3831,12364,250226640,66,275,61
+uttar-pradesh,kanpur-dehat,Kanpur Dehat,,2038,2972,2038,6441,118004160,54,235,74
+uttar-pradesh,kanpur-nagar,Kanpur Nagar,,62088,72425,62306,214583,4163191230,864,3541,3
+uttar-pradesh,kasganj,Kasganj,,3854,4813,3854,12157,245094180,77,361,60
+uttar-pradesh,kaushambi,Kaushambi,,3646,5614,3646,10621,207518670,91,338,64
+uttar-pradesh,kheri,Kheri,,13225,17734,13225,42946,845102400,213,985,21
+uttar-pradesh,kushinagar,Kushinagar,,2419,3383,2566,7596,153938280,36,155,73
+uttar-pradesh,lalitpur,Lalitpur,,5664,6964,5664,18724,388267650,75,378,47
+uttar-pradesh,lucknow,Lucknow,,172899,200264,177748,600513,11918493420,2128,9281,1
+uttar-pradesh,mahoba,Mahoba,,3100,3764,3100,10250,210457500,57,216,67
+uttar-pradesh,mahrajganj,Mahrajganj,,5291,7263,5291,17119,331525920,100,422,48
+uttar-pradesh,mainpuri,Mainpuri,,4507,5573,4507,14658,308160126,59,259,53
+uttar-pradesh,mathura,Mathura,,12374,15778,12453,41863,792265410,241,958,23
+uttar-pradesh,mau,Mau,MAU,4735,5776,4735,15573,323655900,72,236,51
+uttar-pradesh,meerut,Meerut,,21139,26955,21180,71672,1392854250,423,1816,11
+uttar-pradesh,mirzapur,Mirzapur,,12137,18059,12137,37842,760387020,238,1012,24
+uttar-pradesh,moradabad,Moradabad,,12469,16503,12622,42435,790583850,229,990,22
+uttar-pradesh,muzaffarnagar,Muzaffarnagar,,19602,24539,19602,62671,1283077650,243,1120,13
+uttar-pradesh,pilibhit,Pilibhit,,10139,13489,10364,32367,659583510,145,701,28
+uttar-pradesh,pratapgarh,Pratapgarh,,9479,12977,9479,30190,575909490,161,766,31
+uttar-pradesh,prayagraj,Prayagraj,PRAYAGRAJ,35479,45075,35645,117637,2345457282,593,2274,6
+uttar-pradesh,rae-bareli,Rae Bareli,,24963,31501,24963,81934,1662499320,372,1494,8
+uttar-pradesh,rampur,Rampur,,14680,19709,14680,46734,930334770,449,1316,18
+uttar-pradesh,saharanpur,Saharanpur,,23598,31652,23598,78528,1533525150,451,2060,9
+uttar-pradesh,sambhal,Sambhal,SAMBHAL,5037,7037,5037,16418,326220990,77,359,50
+uttar-pradesh,sant-kabir-nagar,Sant Kabir Nagar,,2446,3458,2446,7832,151494300,51,245,72
+uttar-pradesh,shahjahanpur,Shahjahanpur,,17940,23499,17940,57860,1179681180,227,1043,16
+uttar-pradesh,shamli,Shamli,SHAMLI,11033,14815,11033,35876,694544790,244,1047,27
+uttar-pradesh,shrawasti,Shrawasti,,1829,2656,1829,5449,109328730,46,179,75
+uttar-pradesh,siddharthnagar,Siddharthnagar,,3755,4743,3755,12244,233753220,106,342,62
+uttar-pradesh,sitapur,Sitapur,,17997,23175,17997,58247,1154912490,258,1055,15
+uttar-pradesh,sonbhadra,Sonbhadra,SONBHADRA,5228,9050,5228,15671,320354700,95,414,49
+uttar-pradesh,sultanpur,Sultanpur,,7681,9390,8215,24756,521076180,109,434,38
+uttar-pradesh,unnao,Unnao,,17215,21375,17899,56374,1142093610,251,1047,17
+uttar-pradesh,varanasi,Varanasi,,68435,87093,68494,230884,4572136332,1015,4287,2
+uttarakhand,almora,Almora,,1504,1710,1504,5230,119628894,13,63,8
+uttarakhand,bageshwar,Bageshwar,,380,448,380,1362,29508765,6,21,12
+uttarakhand,chamoli,Chamoli,,753,969,753,2581,56677368,26,57,11
+uttarakhand,champawat,Champawat,,2234,2647,2234,7708,161897175,46,169,7
+uttarakhand,dehradun,Dehradun,,44574,52588,45169,165837,3423134906,662,2936,1
+uttarakhand,haridwar,Haridwar,HARIDWAR,22472,27819,22476,78100,1652978580,359,1549,3
+uttarakhand,nainital,Nainital,,19165,22252,19165,69011,1502165438,311,1009,4
+uttarakhand,pauri-garhwal,Pauri Garhwal,,7831,8926,7831,27646,620316173,122,419,5
+uttarakhand,pithoragarh,Pithoragarh,,1236,1439,1236,4339,98824968,10,49,10
+uttarakhand,rudraprayag,Rudraprayag,,181,260,181,595,13817232,9,15,13
+uttarakhand,tehri-garhwal,Tehri Garhwal,,2384,2843,2384,8335,188307603,24,106,6
+uttarakhand,udham-singh-nagar,Udham Singh Nagar,,24591,31537,24619,85403,1884707748,342,1481,2
+uttarakhand,uttarkashi,Uttarkashi,,1402,1810,1402,4942,104736027,34,85,9
+west-bengal,alipurduar,Alipurduar,,161,689,161,509,4568640,12,54,22
+west-bengal,bankura,Bankura,,610,1381,610,1965,22056930,56,190,12
+west-bengal,birbhum,Birbhum,,743,1624,743,2510,28582170,46,198,11
+west-bengal,cooch-behar,Cooch Behar,,479,3283,479,1611,15114840,40,154,14
+west-bengal,dakshin-dinajpur,Dakshin Dinajpur,,286,618,286,998,12372150,11,62,19
+west-bengal,darjeeling,Darjeeling,DARJEELING,320,626,320,1296,11615400,22,91,18
+west-bengal,hooghly,Hooghly,HOOGHLY,1639,3430,1674,5388,67337190,78,343,3
+west-bengal,howrah,Howrah,,472,1010,510,1508,20765790,25,105,15
+west-bengal,jalpaiguri,Jalpaiguri,,423,1602,461,1489,11783940,28,146,16
+west-bengal,jhargram,Jhargram,,162,386,162,555,5947410,9,48,21
+west-bengal,kalimpong,Kalimpong,KALIMPONG,6,196,6,16,273600,0,1,23
+west-bengal,kolkata,Kolkata,,2135,2954,17472,8417,117058770,55,249,2
+west-bengal,malda,Malda,,420,1713,420,1435,12796530,31,141,17
+west-bengal,murshidabad,Murshidabad,,876,2695,876,2969,24903180,87,290,9
+west-bengal,nadia,Nadia,,1355,3147,1355,4472,50024340,94,379,4
+west-bengal,north-24-parganas,North 24 Parganas,,2374,4982,8189,8409,75911340,147,671,1
+west-bengal,paschim-bardhaman,Paschim Bardhaman,PASCHIM BARDHAMAN,822,1614,877,2865,32424630,38,189,10
+west-bengal,paschim-medinipur,Paschim Medinipur,,915,1962,915,3078,33229950,54,241,7
+west-bengal,purba-bardhaman,Purba Bardhaman,PURBA BARDHAMAN,1322,2687,1596,4391,49370370,84,378,5
+west-bengal,purba-medinipur,Purba Medinipur,,895,2283,895,3016,33828360,71,242,8
+west-bengal,purulia,Purulia,,284,760,315,943,9676800,30,97,20
+west-bengal,south-24-parganas,South 24 Parganas,,1020,2763,7387,3470,31497630,81,327,6
+west-bengal,uttar-dinajpur,Uttar Dinajpur,,527,1271,527,1742,20508090,35,132,13

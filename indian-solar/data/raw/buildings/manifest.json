@@ -1,0 +1,11 @@
+{
+ "vida_README.md": {
+  "accessed": "2026-12-17",
+  "bytes": 7780,
+  "etag": "0874b26ed193b33be421bb6ef1b8c22d",
+  "last_modified": "Thu, 29 Jan 2026 13:46:22 GMT",
+  "note": "VIDA dataset README: partitioning (CGAZ ADM0 + S2), schema, licence (ODbL v1.0)",
+  "sha256": "a898edb8d3117845cec05677a5011f0ead4f98d7979fe6efba387091190f68fe",
+  "url": "https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop/vida/google-microsoft-open-buildings/README.md"
+ }
+}

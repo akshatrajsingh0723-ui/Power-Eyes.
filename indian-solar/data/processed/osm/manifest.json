@@ -1,0 +1,363 @@
+{
+ "extract": {
+  "file": "india-261215.osm.pbf",
+  "url": "https://download.geofabrik.de/asia/india/india-261215.osm.pbf",
+  "md5_url": "https://download.geofabrik.de/asia/india/india-261215.osm.pbf.md5",
+  "bytes": 1723878705,
+  "md5": "f3ccb8e6682aa976afc92f272b285ee3",
+  "md5_matches_published": true,
+  "sha256": "d3b9df87bda770e4c3e8b8555724fecd095e606406349785984fdc04dd079460",
+  "accessed": "2026-12-17",
+  "etag": "\"66c04d31-662b510b1627d\"",
+  "last_modified": "Wed, 16 Dec 2026 00:07:48 GMT",
+  "checked": "2026-12-17",
+  "snapshot": "2026-12-15T21:21:14Z",
+  "licence": "ODbL v1.0, (c) OpenStreetMap contributors"
+ },
+ "snapshot": "2026-12-15T21:21:14Z",
+ "licence": "ODbL v1.0, (c) OpenStreetMap contributors",
+ "states": "all",
+ "cuts": {
+  "power": {
+   "group": "power",
+   "source": "india-261215.osm.pbf",
+   "source_sha256": "d3b9df87bda770e4c3e8b8555724fecd095e606406349785984fdc04dd079460",
+   "matched": {
+    "node": 1202,
+    "way": 85440,
+    "relation": 2329
+   },
+   "bytes": 15947183,
+   "built": "2026-12-17",
+   "seconds": 21
+  },
+  "ownership": {
+   "group": "ownership",
+   "source": "india-261215.osm.pbf",
+   "source_sha256": "d3b9df87bda770e4c3e8b8555724fecd095e606406349785984fdc04dd079460",
+   "matched": {
+    "node": 0,
+    "way": 6519,
+    "relation": 8
+   },
+   "bytes": 413256,
+   "built": "2026-12-17",
+   "seconds": 8
+  },
+  "protected": {
+   "group": "protected",
+   "source": "india-261215.osm.pbf",
+   "source_sha256": "d3b9df87bda770e4c3e8b8555724fecd095e606406349785984fdc04dd079460",
+   "matched": {
+    "node": 63,
+    "way": 666,
+    "relation": 273
+   },
+   "bytes": 1897364,
+   "built": "2026-12-17",
+   "seconds": 8
+  },
+  "water": {
+   "group": "water",
+   "source": "india-261215.osm.pbf",
+   "source_sha256": "d3b9df87bda770e4c3e8b8555724fecd095e606406349785984fdc04dd079460",
+   "matched": {
+    "node": 1118,
+    "way": 340696,
+    "relation": 9672
+   },
+   "bytes": 66734625,
+   "built": "2026-12-17",
+   "seconds": 63
+  }
+ },
+ "layers": {
+  "substations": {
+   "file": "substations.parquet",
+   "rows": 17172,
+   "stats": {
+    "outside_states": 5,
+    "kv_tagged": 9492,
+    "by_state": {
+     "AN": 2,
+     "AP": 796,
+     "AR": 42,
+     "AS": 283,
+     "BR": 337,
+     "CG": 320,
+     "CH": 18,
+     "DH": 45,
+     "DL": 265,
+     "GA": 46,
+     "GJ": 2734,
+     "HP": 149,
+     "HR": 626,
+     "JH": 237,
+     "JK": 153,
+     "KA": 1845,
+     "KL": 625,
+     "LA": 20,
+     "MH": 1549,
+     "ML": 46,
+     "MN": 41,
+     "MP": 855,
+     "MZ": 38,
+     "NL": 28,
+     "OD": 501,
+     "PB": 681,
+     "PY": 43,
+     "RJ": 1072,
+     "SK": 20,
+     "TN": 1334,
+     "TR": 37,
+     "TS": 824,
+     "UK": 120,
+     "UP": 1003,
+     "WB": 437
+    },
+    "outside_districts": 1
+   },
+   "run_date": "2026-12-17",
+   "seconds": 0,
+   "peak_rss_gb": 0.92
+  },
+  "lines": {
+   "file": "lines.parquet",
+   "rows": 46050,
+   "stats": {
+    "outside_states": 23
+   },
+   "run_date": "2026-12-17",
+   "seconds": 0,
+   "peak_rss_gb": 1.05,
+   "columns": [
+    "osm_id",
+    "kv",
+    "voltage",
+    "minx",
+    "miny",
+    "maxx",
+    "maxy",
+    "geometry"
+   ]
+  },
+  "protected": {
+   "file": "protected.parquet",
+   "rows": 910,
+   "stats": {
+    "outside_states": 17,
+    "way_polygons": 665,
+    "relation_polygons": 260,
+    "relation_fallback": 2,
+    "node_skipped": 63,
+    "open_way_skipped": 1,
+    "relation_no_ring": 11,
+    "closed_way_failed": 0,
+    "invalid_repaired": 0
+   },
+   "run_date": "2026-12-17",
+   "seconds": 0,
+   "peak_rss_gb": 1.05,
+   "columns": [
+    "osm_type",
+    "osm_id",
+    "name",
+    "boundary",
+    "leisure",
+    "protect_class",
+    "protection_title",
+    "protected_area",
+    "designation",
+    "operator",
+    "minx",
+    "miny",
+    "maxx",
+    "maxy",
+    "geometry"
+   ]
+  },
+  "water": {
+   "file": "water.parquet",
+   "rows": 329123,
+   "stats": {
+    "outside_states": 21168,
+    "way_polygons": 340621,
+    "relation_polygons": 9669,
+    "relation_fallback": 1,
+    "node_skipped": 1118,
+    "open_way_skipped": 75,
+    "relation_no_ring": 2,
+    "closed_way_failed": 0,
+    "invalid_repaired": 0
+   },
+   "run_date": "2026-12-17",
+   "seconds": 10,
+   "peak_rss_gb": 2.39,
+   "columns": [
+    "osm_type",
+    "osm_id",
+    "name",
+    "natural",
+    "water",
+    "landuse",
+    "intermittent",
+    "seasonal",
+    "minx",
+    "miny",
+    "maxx",
+    "maxy",
+    "geometry"
+   ]
+  },
+  "solar": {
+   "file": "solar.parquet",
+   "rows": 25704,
+   "stats": {
+    "outside_states": 17,
+    "by_kind": {
+     "other": 20145,
+     "plant": 3394,
+     "rooftop": 2165
+    },
+    "by_type": {
+     "way": 22449,
+     "relation": 2317,
+     "node": 938
+    },
+    "with_outline": 24766,
+    "by_state": {
+     "AN": 16,
+     "AP": 1515,
+     "AR": 10,
+     "AS": 42,
+     "BR": 35,
+     "CG": 107,
+     "CH": 29,
+     "DH": 6,
+     "DL": 940,
+     "GA": 47,
+     "GJ": 942,
+     "HP": 28,
+     "HR": 1350,
+     "JH": 36,
+     "JK": 4,
+     "KA": 2630,
+     "KL": 469,
+     "LA": 37,
+     "LD": 13,
+     "MH": 1093,
+     "MP": 1805,
+     "MZ": 19,
+     "OD": 326,
+     "PB": 517,
+     "PY": 28,
+     "RJ": 7066,
+     "SK": 1,
+     "TN": 2443,
+     "TR": 2,
+     "TS": 1450,
+     "UK": 112,
+     "UP": 2359,
+     "WB": 227
+    },
+    "outside_districts": 0
+   },
+   "run_date": "2026-12-17",
+   "seconds": 0,
+   "peak_rss_gb": 2.61
+  },
+  "ownership": {
+   "file": "ownership.parquet",
+   "rows": 6478,
+   "stats": {
+    "outside_states": 2,
+    "way_polygons": 6472,
+    "relation_polygons": 8,
+    "relation_fallback": 0,
+    "node_skipped": 0,
+    "open_way_skipped": 47,
+    "relation_no_ring": 0,
+    "closed_way_failed": 0,
+    "invalid_repaired": 0
+   },
+   "run_date": "2026-12-17",
+   "seconds": 0,
+   "peak_rss_gb": 2.61,
+   "columns": [
+    "osm_type",
+    "osm_id",
+    "name",
+    "ownership",
+    "access",
+    "landuse",
+    "leisure",
+    "amenity",
+    "man_made",
+    "operator",
+    "minx",
+    "miny",
+    "maxx",
+    "maxy",
+    "geometry"
+   ]
+  },
+  "places": {
+   "file": "places.parquet",
+   "rows": 298498,
+   "stats": {
+    "outside_states": 921,
+    "by_place": {
+     "village": 177860,
+     "hamlet": 96749,
+     "neighbourhood": 12169,
+     "suburb": 7082,
+     "town": 4137,
+     "city": 501
+    },
+    "by_state": {
+     "AN": 46,
+     "AP": 36623,
+     "AR": 1856,
+     "AS": 1718,
+     "BR": 1547,
+     "CG": 4987,
+     "CH": 74,
+     "DH": 27,
+     "DL": 613,
+     "GA": 1139,
+     "GJ": 3335,
+     "HP": 14130,
+     "HR": 2254,
+     "JH": 6477,
+     "JK": 4345,
+     "KA": 25014,
+     "KL": 8300,
+     "LA": 896,
+     "LD": 11,
+     "MH": 33335,
+     "ML": 356,
+     "MN": 1512,
+     "MP": 30949,
+     "MZ": 229,
+     "NL": 527,
+     "OD": 13066,
+     "PB": 7640,
+     "PY": 94,
+     "RJ": 36068,
+     "SK": 82,
+     "TN": 22343,
+     "TR": 87,
+     "TS": 14979,
+     "UK": 14061,
+     "UP": 5028,
+     "WB": 4750
+    },
+    "outside_districts": 8
+   },
+   "run_date": "2026-12-17",
+   "seconds": 6,
+   "peak_rss_gb": 2.61
+  }
+ },
+ "total_seconds": 6
+}

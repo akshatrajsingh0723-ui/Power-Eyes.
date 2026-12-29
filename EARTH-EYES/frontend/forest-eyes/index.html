@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forest Eyes — Deforestation Intelligence Platform</title>
+  <meta name="description" content="Real-time deforestation tracking and global warming analysis. Analyze any location on Earth." />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="map"></div>
+  <header class="header">
+    <div class="header-brand">
+      <div class="brand-text">
+        <h1>Forest Eyes</h1>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="header-lb-btn header-shop-btn" id="shop-btn" aria-haspopup="dialog" aria-expanded="false" title="Buy trees">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l1-5h16l1 5"></path>
+          <path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"></path>
+          <path d="M9 13h6"></path>
+        </svg>
+        <span>Buy Trees</span>
+      </button>
+      <button type="button" class="header-lb-btn" id="leaderboard-btn" aria-haspopup="dialog" aria-expanded="false" title="Open Planting Leaderboard">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 20V10"></path>
+          <path d="M12 20V4"></path>
+          <path d="M6 20v-6"></path>
+        </svg>
+        <span>Leaderboard</span>
+      </button>
+    </div>
+  </header>
+  <aside class="panel panel-left" id="control-panel">
+    <div class="sidebar-tabs" role="tablist" aria-label="Controls">
+      <button type="button" class="sidebar-tab-btn active" data-target="left-pane-location" onclick="switchForestTab('left', 'left-pane-location', this)">Location</button>
+      <button type="button" class="sidebar-tab-btn" data-target="left-pane-layers" onclick="switchForestTab('left', 'left-pane-layers', this)">Map layers</button>
+    </div>
+
+    <div class="panel-section sidebar-pane active" id="left-pane-location" data-group="left">
+      <div class="input-group">
+        <label for="location-search">Place</label>
+        <div class="search-row">
+          <input type="text" id="location-search" placeholder="e.g. Amazon Rainforest, Brazil" autocomplete="off" />
+          <button class="btn-icon" id="search-btn" title="Search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+        </div>
+        <div class="search-suggestions hidden" id="search-suggestions" role="listbox"></div>
+      </div>
+      <div class="coords-row" style="align-items: flex-end; gap: 8px; margin-bottom: 12px;">
+        <div class="input-group" style="margin-bottom: 0;">
+          <label for="lat-input">Latitude</label>
+          <div class="prefix-input">
+            <span class="prefix" id="lat-prefix">S</span>
+            <input type="number" id="lat-input" placeholder="-3.4653" step="any" min="-90" max="90" />
+          </div>
+        </div>
+        <div class="input-group" style="margin-bottom: 0;">
+          <label for="lng-input">Longitude</label>
+          <div class="prefix-input">
+            <span class="prefix" id="lng-prefix">W</span>
+            <input type="number" id="lng-input" placeholder="-62.2159" step="any" min="-180" max="180" />
+          </div>
+        </div>
+        <button class="btn-icon" id="coords-search-btn" title="Search Coordinates" style="height: 36px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+      </div>
+      <div class="input-group">
+        <div class="slider-head">
+          <label for="radius-input">Radius</label>
+          <span id="radius-display" class="range-value">10 km</span>
+        </div>
+        <input type="range" id="radius-input" min="1" max="50" value="10" />
+      </div>
+      <button class="btn-primary" id="analyze-btn">
+        Analyze Deforestation
+      </button>
+      <!-- [tree-planner] which trees suit the searched place: water, soil, sunlight, air, climate (tree-planner.js) -->
+      <button type="button" class="btn-plant" id="plant-btn" aria-haspopup="dialog" aria-expanded="false">
+        Which Trees Can Grow Here?
+      </button>
+      <div class="data-source-toggle" hidden style="display: none;"><!-- hidden: live data is always used; the radios stay so app.js can read the mode -->
+        <div class="data-source-label">Data Source</div>
+        <div class="toggle-group">
+          <label class="toggle-option">
+            <input type="radio" name="data-source" id="toggle-real-api" value="real" checked />
+            <span class="toggle-option-label">
+              <span class="toggle-dot real"></span>
+              GFW API
+            </span>
+          </label>
+          <label class="toggle-option" style="display: none;">
+            <input type="radio" name="data-source" id="toggle-simulate" value="simulate" />
+            <span class="toggle-option-label">
+              <span class="toggle-dot simulate"></span>
+              Simulate
+            </span>
+          </label>
+        </div>
+        <div class="data-source-hint" id="data-source-hint" style="color: rgba(0, 230, 118, 0.5);">Using live GFW API with authentication</div>
+      </div>
+      <!-- [treeko] chat assistant button; its picture follows the latest analysis (treeko.js) -->
+      <button type="button" class="treeko-pill" id="treeko-btn" data-mood="low" aria-label="Open Treeko chat assistant">
+        <span class="treeko-avatar" aria-hidden="true">
+          <img src="assets/treeko/treeko-low.png" data-mood="low" alt="" />
+          <img src="assets/treeko/treeko-moderate.png" data-mood="moderate" alt="" />
+          <img src="assets/treeko/treeko-high.png" data-mood="high" alt="" />
+        </span>
+        <span class="treeko-name">Ask Treeko</span>
+      </button>
+    </div>
+
+    <!-- Map layers tab pane -->
+    <div class="panel-section sidebar-pane" id="left-pane-layers" data-group="left">
+      <div class="layer-controls" id="layer-controls">
+        <label class="layer-toggle">
+          <input type="checkbox" id="toggle-satellite" checked />
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">Satellite</span>
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" id="toggle-tree-cover" checked />
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">Tree cover</span>
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" id="toggle-tree-loss" checked />
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">Tree loss</span>
+        </label>
+        <div class="layer-select-control" title="Choose how tree loss is drawn.">
+          <label for="tree-loss-mode">Display</label>
+          <select id="tree-loss-mode">
+            <option value="dots">Dots</option>
+            <option value="color">Colour</option>
+            <option value="heatmap">Heatmap</option>
+            <option value="replay">Year replay (2001–2024)</option>
+          </select>
+        </div>
+        <label class="layer-toggle">
+          <input type="checkbox" id="toggle-glad" />
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">GLAD alerts</span>
+        </label>
+        <!-- [globe-zoom] hidden: zooming out of the world view opens the 3D Earth; globe-zoom.js drives this switch -->
+        <label class="layer-toggle hidden" title="Switch from the flat map to an interactive 3D model of Earth.">
+          <input type="checkbox" id="toggle-globe" />
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">3D Earth</span>
+        </label>
+      </div>
+    </div>
+  </aside>
+  <aside class="panel panel-right" id="results-panel">
+    <div class="sidebar-tabs" role="tablist" aria-label="Results">
+      <button type="button" class="sidebar-tab-btn active" data-target="deforestation-section" onclick="switchForestTab('right', 'deforestation-section', this)">Deforestation</button>
+      <button type="button" class="sidebar-tab-btn" data-target="climate-section" onclick="switchForestTab('right', 'climate-section', this)">Climate</button>
+    </div>
+
+    <div class="panel-section sidebar-pane active" id="deforestation-section" data-group="right">
+      <div class="result-placeholder" id="result-placeholder">
+        <p>Select a location and click <strong>Analyze Deforestation</strong>.</p>
+      </div>
+      <div class="result-content hidden" id="result-content">
+        <div class="location-label" id="result-location-name"></div>
+        <div class="api-updated" id="api-updated" style="display: none;"></div>
+        <div class="severity-card" id="severity-card">
+          <div class="severity-icon" id="severity-icon" style="display: none;"></div>
+          <div class="severity-info">
+            <div class="severity-level" id="severity-level"></div>
+            <div class="severity-desc" id="severity-desc"></div>
+          </div>
+        </div>
+        <!-- annual deforestation rate behind the rating (app.js renderSeverityRate) -->
+        <div class="severity-rate" id="severity-rate"></div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-value" id="stat-ha">—</div>
+            <div class="stat-label">Hectares lost</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="stat-co2">—</div>
+            <div class="stat-label">CO₂ emitted (Mg)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="stat-years">—</div>
+            <div class="stat-label">Years analyzed</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="stat-trees">—</div>
+            <div class="stat-label">Trees to plant</div>
+          </div>
+        </div>
+        <div class="chart-section">
+          <div class="chart-title">Annual tree cover loss (ha)</div>
+          <div class="bar-chart" id="bar-chart"></div>
+        </div>
+        <div class="planting-card" id="planting-card">
+          <div class="planting-text">
+            <strong id="planting-number"></strong> trees needed to offset this area's forest loss.
+          </div>
+          <button type="button" class="planting-log-btn" id="planting-log-btn">Log trees planted here</button>
+        </div>
+      </div>
+      <div class="loading-state hidden" id="loading-state">
+        <div class="spinner"></div>
+        <div class="loading-steps">
+          <div class="loading-step" id="step-1">Building search area...</div>
+          <div class="loading-step" id="step-2">Querying satellite records...</div>
+          <div class="loading-step" id="step-3">Calculating tree loss...</div>
+          <div class="loading-step" id="step-4">Loading results...</div>
+        </div>
+      </div>
+      <div class="error-state hidden" id="error-state">
+        <div class="error-message" id="error-message"></div>
+        <button class="btn-secondary" id="retry-btn">Try Again</button>
+      </div>
+    </div>
+    <div class="panel-section sidebar-pane" id="climate-section" data-group="right" style="border-bottom: none;">
+      <div class="climate-placeholder" id="climate-placeholder"><p>Appears after analysis.</p></div>
+      <div class="climate-content hidden" id="climate-content">
+        <div class="climate-grid">
+          <div class="climate-card">
+            <div class="climate-value" id="cv-temp">—</div>
+            <div class="climate-label">Temperature (°C)</div>
+            <div class="climate-bar"><div class="climate-bar-fill" id="cb-temp"></div></div>
+          </div>
+          <div class="climate-card">
+            <div class="climate-value" id="cv-humidity">—</div>
+            <div class="climate-label">Humidity (%)</div>
+            <div class="climate-bar"><div class="climate-bar-fill" id="cb-humidity"></div></div>
+          </div>
+          <div class="climate-card">
+            <div class="climate-value" id="cv-precip">—</div>
+            <div class="climate-label">Precipitation (mm)</div>
+            <div class="climate-bar"><div class="climate-bar-fill" id="cb-precip"></div></div>
+          </div>
+          <div class="climate-card">
+            <div class="climate-value" id="cv-wind">—</div>
+            <div class="climate-label">Wind (km/h)</div>
+            <div class="climate-bar"><div class="climate-bar-fill" id="cb-wind"></div></div>
+          </div>
+        </div>
+        <div class="global-warming-indicator">
+          <div class="gw-title">Warming risk</div>
+          <div class="gw-gauge"><div class="gw-gauge-fill" id="gw-gauge-fill"></div></div>
+          <div class="gw-label" id="gw-label"></div>
+          <div class="gw-description" id="gw-description"></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <script>
+    function switchForestTab(group, targetId, btn) {
+      btn.parentElement.querySelectorAll('.sidebar-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll(`.sidebar-pane[data-group="${group}"]`).forEach(p => p.classList.toggle('active', p.id === targetId));
+    }
+  </script>
+  <div id="globe-container" class="hidden" aria-label="Interactive 3D Earth view"></div>
+  <div id="globe-controls" class="globe-controls hidden" aria-label="3D Earth controls">
+    <button type="button" id="globe-zoom-out" class="globe-control-btn" title="Zoom out" aria-label="Zoom out">−</button>
+    <button type="button" id="globe-zoom-in" class="globe-control-btn" title="Zoom in" aria-label="Zoom in">+</button>
+    <button type="button" id="globe-spin" class="globe-control-btn" title="Toggle spin" aria-label="Toggle spin" aria-pressed="true">Spin</button>
+    <button type="button" id="globe-reset" class="globe-control-btn" title="Reset Earth view" aria-label="Reset Earth view">Reset</button>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="app.js"></script>
+  <script src="heatmap.js"></script>
+  <script src="loss-replay.js"></script>
+  <script src="globe-transition.js"></script>
+  <script src="globe-layers.js"></script>
+  <script src="globe-imagery.js"></script>
+  <script src="globe-zoom.js"></script>
+  <script src="treeko.js"></script>
+  <script src="ai-guard.js"></script>
+  <script src="treeko-brain.js"></script>
+  <script src="treeko-chat.js"></script>
+  <script src="tree-fit.js"></script>
+  <script src="tree-planner.js"></script>
+  <script src="leaderboard.js"></script>
+  <script src="shop.js"></script>
+
+  </body>
+</html>
+
+

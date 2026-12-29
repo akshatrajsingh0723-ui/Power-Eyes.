@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.bin binary
+*.png binary
+*.jpg binary
+# evidence files must stay byte-identical so their SHA-256 hashes hold
+data/raw/** binary
+*.pdf binary
+app/components/site_picker/vendor/** binary
+site/vendor/** binary

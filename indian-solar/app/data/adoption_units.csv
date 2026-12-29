@@ -1,0 +1,19 @@
+unit,state,state_code,kind,tracker_names,districts,installs,applications,capacity_mw,avg_system_kw,subsidy_cr,added_7d,as_on
+AP: Alluri Sitharama Raju,Andhra Pradesh,AP,parent_of,Alluri Sitharama Raju,Alluri Sitharama Raju; Polavaram,15020,25446,33.262,2.21,38.6914,389,2026-12-16
+AS: Bajali + Barpeta,Assam,AS,parent_of,Bajali; Barpeta,Bajali; Barpeta,20563,30479,66.696,3.24,158.1499,161,2026-12-16
+AS: Baksa + Tamulpur,Assam,AS,parent_of,Baksa; Tamulpur,Baksa; Tamulpur,11531,18817,37.545,3.26,87.2644,75,2026-12-16
+DL: whole State/UT,Delhi,DL,parent_of,Central; Central North; East; New Delhi; North; North East; North West; Old Delhi; Outer North; Shahdara; South; South East; South West; West,Central Delhi; Central North Delhi; East Delhi; New Delhi; North Delhi; North East Delhi; North West Delhi; Old Delhi; Outer North Delhi; South Delhi; South East Delhi; South West Delhi; West Delhi,16751,22729,72.558,4.33,110.1206,299,2026-12-16
+GA: South Goa,Goa,GA,parent_of,South Goa,Kushavati; South Goa,2421,2852,21.239,8.77,15.7447,48,2026-12-16
+GJ: Banas Kantha + Vav-Tharad,Gujarat,GJ,parent_of,Banas Kantha; Vav-Tharad,Banaskantha; Vav-Tharad,39378,49354,134.824,3.42,276.0295,647,2026-12-16
+LA: Kargil,Ladakh,LA,parent_of,Kargil,Drass; Kargil; Sankoo; Zanskar,868,1547,2.713,3.13,4.4687,41,2026-12-16
+LA: Leh Ladakh,Ladakh,LA,parent_of,Leh Ladakh,Leh; Nubra; Sham,2274,2957,7.464,3.28,17.0136,28,2026-12-16
+MP: Chhindwara + Pandhurna,Madhya Pradesh,MP,parent_of,Chhindwara; Pandhurna,Chhindwara; Pandhurna,3066,4092,11.38,3.71,19.9901,68,2026-12-16
+MP: Maihar + Satna,Madhya Pradesh,MP,parent_of,Maihar; Satna,Maihar; Satna,3049,3825,11.616,3.81,20.8106,50,2026-12-16
+MP: Mauganj + Rewa,Madhya Pradesh,MP,parent_of,Mauganj; Rewa,Mauganj; Rewa,4294,5474,15.715,3.66,29.3292,67,2026-12-16
+MN: Imphal East + Jiribam,Manipur,MN,parent_of,Imphal East; Jiribam,Imphal East; Jiribam,834,1355,3.178,3.81,5.2617,33,2026-12-16
+MZ: Hnahthial + Lunglei,Mizoram,MZ,parent_of,Hnahthial; Lunglei,Hnahthial; Lunglei,117,118,0.445,3.8,0.832,2,2026-12-16
+NL: Dimapur + Niuland,Nagaland,NL,parent_of,Dimapur; Niuland,Dimapur; Niuland,473,604,1.607,3.4,3.2374,16,2026-12-16
+RJ: Ajmer + Dudu + Jaipur + Jaipur Gramin + Kekri + Tonk,Rajasthan,RJ,parent_of,Ajmer; Dudu; Jaipur; Jaipur Gramin; Kekri; Tonk,Ajmer; Jaipur; Tonk,105748,165054,445.867,4.22,656.9018,1960,2026-12-16
+RJ: Anoopgarh + Bikaner + Ganganagar,Rajasthan,RJ,parent_of,Anoopgarh; Bikaner; Ganganagar,Bikaner; Sri Ganganagar,48287,65288,174.861,3.62,329.1869,689,2026-12-16
+RJ: Gangapurcity + Karauli + Sawai Madhopur,Rajasthan,RJ,parent_of,Gangapurcity; Karauli; Sawai Madhopur,Karauli; Sawai Madhopur,4495,13955,17.946,3.99,30.2403,71,2026-12-16
+RJ: Jhunjhunu + Neem Ka Thana + Sikar,Rajasthan,RJ,parent_of,Jhunjhunu; Neem Ka Thana; Sikar,Jhunjhunu; Sikar,48055,85380,179.573,3.74,313.9619,847,2026-12-16

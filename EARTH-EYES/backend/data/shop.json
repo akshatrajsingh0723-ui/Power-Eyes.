@@ -1,0 +1,115 @@
+{
+  "products": [
+    {
+      "id": "tree-neem",
+      "name": "Neem",
+      "scientificName": "Azadirachta indica",
+      "price": 80,
+      "tag": "medicinal",
+      "available": true,
+      "description": "Hardy, fast-growing shade tree; natural pest repellent and very drought tolerant.",
+      "createdAt": "2026-12-11T11:29:03.713Z",
+      "updatedAt": "2026-12-11T11:29:03.714Z"
+    },
+    {
+      "id": "tree-peepal",
+      "name": "Peepal",
+      "scientificName": "Ficus religiosa",
+      "price": 120,
+      "tag": "native",
+      "available": true,
+      "description": "Long-lived sacred fig with a huge canopy and exceptional oxygen output.",
+      "createdAt": "2026-12-11T11:29:03.714Z",
+      "updatedAt": "2026-12-11T11:29:03.714Z"
+    },
+    {
+      "id": "tree-banyan",
+      "name": "Banyan",
+      "scientificName": "Ficus benghalensis",
+      "price": 150,
+      "tag": "shade",
+      "available": true,
+      "description": "Iconic spreading tree that creates dense habitat and deep shade.",
+      "createdAt": "2026-12-11T11:29:03.714Z",
+      "updatedAt": "2026-12-11T11:29:03.714Z"
+    },
+    {
+      "id": "tree-mango",
+      "name": "Mango",
+      "scientificName": "Mangifera indica",
+      "price": 200,
+      "tag": "fruit",
+      "available": true,
+      "description": "Evergreen fruit tree, excellent for agroforestry and household orchards.",
+      "createdAt": "2026-12-11T11:29:03.714Z",
+      "updatedAt": "2026-12-11T11:29:03.714Z"
+    },
+    {
+      "id": "tree-teak",
+      "name": "Teak",
+      "scientificName": "Tectona grandis",
+      "price": 250,
+      "tag": "timber",
+      "available": true,
+      "description": "Premium hardwood species for long-term timber plantations.",
+      "createdAt": "2026-12-11T11:29:03.714Z",
+      "updatedAt": "2026-12-11T11:29:03.714Z"
+    },
+    {
+      "id": "tree-bamboo",
+      "name": "Bamboo",
+      "scientificName": "Bambusa vulgaris",
+      "price": 60,
+      "tag": "other",
+      "available": true,
+      "description": "Fastest-growing grass; rapid carbon capture and slope stabilisation.",
+      "createdAt": "2026-12-11T11:29:03.714Z",
+      "updatedAt": "2026-12-11T11:29:03.714Z"
+    },
+    {
+      "id": "tree-gulmohar",
+      "name": "Gulmohar",
+      "scientificName": "Delonix regia",
+      "price": 90,
+      "tag": "flowering",
+      "available": true,
+      "description": "Ornamental avenue tree with brilliant red-orange summer blooms.",
+      "createdAt": "2026-12-11T11:29:03.714Z",
+      "updatedAt": "2026-12-11T11:29:03.714Z"
+    },
+    {
+      "id": "tree-amla",
+      "name": "Amla",
+      "scientificName": "Phyllanthus emblica",
+      "price": 110,
+      "tag": "fruit",
+      "available": true,
+      "description": "Indian gooseberry; vitamin-C rich fruit and resilient in poor soils.",
+      "createdAt": "2026-12-11T11:29:03.714Z",
+      "updatedAt": "2026-12-11T11:29:03.714Z"
+    },
+    {
+      "id": "tree-ashoka",
+      "name": "Ashoka",
+      "scientificName": "Saraca asoca",
+      "price": 130,
+      "tag": "flowering",
+      "available": true,
+      "description": "Compact evergreen with fragrant flowers, ideal for urban planting.",
+      "createdAt": "2026-12-11T11:29:03.714Z",
+      "updatedAt": "2026-12-11T11:29:03.714Z"
+    },
+    {
+      "id": "tree-arjuna",
+      "name": "Arjuna",
+      "scientificName": "Terminalia arjuna",
+      "price": 140,
+      "tag": "native",
+      "available": true,
+      "description": "Riverbank native valued for soil binding and medicinal bark.",
+      "createdAt": "2026-12-11T11:29:03.714Z",
+      "updatedAt": "2026-12-11T11:29:03.714Z"
+    }
+  ],
+  "orders": []
+}

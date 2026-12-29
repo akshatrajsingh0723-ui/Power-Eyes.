@@ -1,0 +1,411 @@
+{
+ "ESA_WorldCover_10m_2021_v200_N06E072_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 2379446,
+  "sha256": "39b3c31129d41698a0197e0a90e04363f09cb5bfe5c81ebff7db4d22d1551a0e",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E072_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N06E075_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 14485973,
+  "sha256": "b12ad89fcfd0f4b69fae04844d613abd768cfa01ea989e6688386d759035ec59",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E075_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N06E078_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 34407738,
+  "sha256": "a2de57f330a5a2e36014a3d0e86e8538f3b014d6ed8d7070165a2288a8e4b899",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E078_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N06E090_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 2049250,
+  "sha256": "3e9cabb4d607fedcd098107239f30bbba353cff96842f5d85b2b8d4cdc8d1491",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E090_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N06E093_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 3025549,
+  "sha256": "963f2b81ef003320377aaaa28318c1e3d8ca9e6ae9b33eb67cbb2e069e93235f",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E093_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N09E072_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 2341607,
+  "sha256": "90cc41bc6c887bcda69d7ab0a9e7944afce4ae3215765ce428b11fb6de586a2a",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E072_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N09E075_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 75590338,
+  "sha256": "913f22dd9ba2b05f52eeb104ca88aa5162ec2d0a5dcef1124d4f19546ac49558",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E075_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N09E078_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 92254923,
+  "sha256": "ef5465394f62ee330bbfaaf3f42d67c87e54397e512e742c872a50ad2592fe3a",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E078_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N09E090_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 3062512,
+  "sha256": "1f9baa96cf010d0dc90b56f562ef2e87ad61165cdb20dab4b034030a7513ac81",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E090_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N09E093_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 2056494,
+  "sha256": "a50c71e955465009d8fa6577a4179507c7e1fe7d160478695e54d4aae0392463",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E093_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N12E072_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 11493386,
+  "sha256": "df9c3244d807322ac585390afd8e13e4d6fa2b8a7c3efd9d132e948f2a04a8c9",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N12E072_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N12E075_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 127650362,
+  "sha256": "f9269901e07d86c2e180d661d0e8924e3ee57dd589f7433b9874861b3c65a978",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N12E075_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N12E078_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 119065806,
+  "sha256": "dde192f3e4fdba4e8fe5f4efb9dfa9f1756dc148f39084986e56f0fc0059ee5a",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N12E078_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N12E090_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 3863471,
+  "sha256": "d8e019e36e7b892d3d7be6c7184d948d3e1fe84a54be01e057fd7d9a5de2ffc2",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N12E090_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N12E093_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 2645656,
+  "sha256": "4c195ab93ef19955794e9ab7b6fc62eccb3035e8e03120bafb2a51bfb912ce2d",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N12E093_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N15E072_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 77831415,
+  "sha256": "101be8f8a2ae8ca99bbfd1445f3ca0906edbbaf21daac2916bdb44b167d63ded",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N15E072_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N15E075_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 103154625,
+  "sha256": "59e0a7f216b2d75042deb00256bfe48e1683e98b17ecbf978b70d9ab6885f67b",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N15E075_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N15E078_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 116291512,
+  "sha256": "a89ea7777e0744027ea568a635692a5358709d81c47f71daf83e6b6c8e6a87d7",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N15E078_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N15E081_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 39539634,
+  "sha256": "c8688cf916236e6df08aa076ac813bd3562a122b8feae92c92de6b78989e24e6",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N15E081_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N18E069_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 6316652,
+  "sha256": "de12893236ab88def935ede21fedb2655088b54db21e4c0ff385f5d56525cd30",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18E069_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N18E072_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 125766199,
+  "sha256": "2d28650e0eba865efb08656e45b75a269eaf535f9260a245ae5aad72ee5a5c63",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18E072_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N18E075_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 98525091,
+  "sha256": "edacd31016ab0b13fdf3d84de41c7dc1a9f42f8faadd5b8e21feef5eae2e4f75",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18E075_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N18E078_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 108640122,
+  "sha256": "d5dc4b35680328aa1c1c5a31aba651b8c6010befdb6629ccf1b162de71effff3",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18E078_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N18E081_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 132418174,
+  "sha256": "6c3470a2b235883df2577441199a6e730055776b86eb81f2b9e7f6adbd88278d",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18E081_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N18E084_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 54269282,
+  "sha256": "43a88a24791410e97c68b06be427b2d59a5fbcf73eeb7c7ed224c516fbc7b815",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18E084_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N18E087_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 2002722,
+  "sha256": "21c1aa0b7189713fd823b8944c4e359695a906813cf109c7c985f9a831941b12",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18E087_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N21E066_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 10192573,
+  "sha256": "928628a751319f3aeae15d4fa544d848239b80017b9d755ab42611202a01514b",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E066_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N21E069_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 92933241,
+  "sha256": "16b768f3fd714f1a13fb399d6261a163b71d778227086468922b7cdc5f1fb830",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E069_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N21E072_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 133840887,
+  "sha256": "76d26bcf59645b0dc60c824a5a8c4237aa53ac6b880bd22df4c069bd8d91677e",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E072_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N21E075_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 102720459,
+  "sha256": "3faa728a09171b9dbac9542208818b35665d17f510e0c096d46ade7e6136f09b",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E075_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N21E078_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 118205353,
+  "sha256": "fda1d7e8db8e41c0efea8fd284d3592e156e4df531f04fac0a318395f185f97d",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E078_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N21E081_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 124090449,
+  "sha256": "a2041f7e61ce3abed44fd367d9222154141b01b96f3ab3664f609df25e52cd8f",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E081_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N21E084_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 127991194,
+  "sha256": "aca090736006257bb9ecdbac7a1a03597d38bf0ed56504ac9499ec003e84fbbe",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E084_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N21E087_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 81771213,
+  "sha256": "a652fbd8e327ceb600d309f1934223a8d95d7ab0902dbc524c830aba9587b160",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E087_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N21E090_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 58949208,
+  "sha256": "29a2d31b7f8d1a66c0910aa78b4dc3d7d26379f15e34c9fd3907aee0d32da9ee",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E090_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N21E093_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 94447576,
+  "sha256": "68cf0fb7e4c661128426a2c68578b022e6164a2e93a7c768284442be0521d10b",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E093_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N24E066_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 96971395,
+  "sha256": "81c6fc838f76d163cfa38a989dd8f69f534ce5bb0b68e19636e7ef161d5544af",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E066_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N24E069_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 130383847,
+  "sha256": "880a0b38edb42cb8f807999f94d1fb384bb9caaeb30c4f8f21af032907c6cc04",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E069_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N24E072_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 131047562,
+  "sha256": "7a1ea1fa2226ba34264fe54d6bc57dcd582b89cb20bc42cda6a7ef12867ee9cd",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E072_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N24E075_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 97319738,
+  "sha256": "6716ca9b692e4b012c3894949c2648a1f53cb72269d87c6a1de8418d27207d99",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E075_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N24E078_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 101801980,
+  "sha256": "24b1634023daf56fca5c373a4f1ef53d4726e6ba45f1d823b9f6373d043deede",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E078_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N24E081_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 126723055,
+  "sha256": "c55e245d83af125cd95c17c9c367174d5318a9560ebc4e58493007eafcd24959",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E081_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N24E084_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 123474050,
+  "sha256": "8b1d2333c81cc8ac0de1d9cbdfe5bd8ff85259e919caf8f21502ea8a7f2b4f1b",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E084_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N24E087_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 117460909,
+  "sha256": "f9979e90b9b6247a3229efc31493383b4f3333c235c6ced4439726c1b585300e",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E087_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N24E090_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 98826043,
+  "sha256": "df5e6544bc5b096c1c9f40d107410a7ae83d3c8c31ebabaf817a000d261a4924",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E090_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N24E093_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 55435233,
+  "sha256": "4e15a06ae0683caa81f954e312ede3cb440d82c0905f5e393ec8acb650db4d33",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E093_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N27E069_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 105024722,
+  "sha256": "f023ee9f015c9382dcf312c68b0133f42d0cebb72ba5f48c23a646b37b7becda",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27E069_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N27E072_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 108754189,
+  "sha256": "d5701719d5f34ad89ab56feb5eeb873eb1468535b9b1e3d280ce4253955e0ff7",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27E072_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N27E075_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 91078639,
+  "sha256": "447f74f2168bb14947a77c99a5a05bdf861300f1e0bdb66dd26e7262620f563f",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27E075_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N27E078_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 103610643,
+  "sha256": "b1e2b1ed27b3547cc558fa47fbaaabb1600ce210ba5db9790048f9ddd0ea4c0e",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27E078_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N27E081_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 104848806,
+  "sha256": "53ec713abf379327c053e255d0d5936f81c3ad491ba3b89954c81ba8fa5ee053",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27E081_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N27E084_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 104225123,
+  "sha256": "43dd6237600f5a36b8dcd92228ee12fce3db386a07ac7f95defb90e806a21847",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27E084_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N27E087_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 88835880,
+  "sha256": "d0f9b21302fbf6b1f9c33b52d7357604753614756acce809174479a7bf90eaa7",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27E087_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N27E090_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 84842890,
+  "sha256": "bec06d96ea308f9b3af7c47e832814029e66d440c6c756cd80efeb3d67908b70",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27E090_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N27E093_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 79061337,
+  "sha256": "648aa16f0448cb08eefd46bbd83e3f0dc8ef69af965d9249f59f7f4db29b9eb9",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27E093_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N27E096_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 96124189,
+  "sha256": "fad67c5665b16eb8eb9a580ed56c226c87b215d97f829f44f4511279981a8ff4",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27E096_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N30E072_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 122839390,
+  "sha256": "54c7fcb36c475831bc74767a817f3221b4058d4f05cde4a86181ed83f072e957",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30E072_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N30E075_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 102543746,
+  "sha256": "a001d3a1e3ef918d68308c62d296dd921ed255fb9df5ed9558ff04b79d9567d3",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30E075_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N30E078_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 93012520,
+  "sha256": "dc2cfe8967a0aa15d76bdff760d8f8252d57856698aeb4544d900b26318775f1",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30E078_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N30E081_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 82091849,
+  "sha256": "5d6e57465d780dfe953ba503490f180724e05079a52c6f6c759f87768da1896b",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30E081_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N33E072_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 153200236,
+  "sha256": "86b1d0251d60669c49b57bef06593da1896774fd7334bdb596f16bb20c8af239",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33E072_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N33E075_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 97538409,
+  "sha256": "1cb5803cbedb29c319a0b9c0720e957454f482f5f309fd59ba34db8c69e0d7e4",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33E075_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N33E078_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 38632951,
+  "sha256": "24bba16e77b55194b926dae1115c7f11759b688009bc5d07f8d295c53dce85da",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33E078_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N36E072_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 97576027,
+  "sha256": "8cec035590dbba64da3078649f03c15788155a388972362d262c9f51b14182a3",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36E072_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N36E075_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 71807987,
+  "sha256": "7fc90af2e3ae00f8c1c33dc284affff6bb8caaf857539eb3077e4d586e68e28f",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36E075_Map.tif"
+ },
+ "ESA_WorldCover_10m_2021_v200_N36E078_Map.tif": {
+  "accessed": "2026-12-17",
+  "bytes": 32814014,
+  "sha256": "df5437da94ae1714e59d2d1728426f4ef98bf225bd7c9a696cba87bccd6e933e",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36E078_Map.tif"
+ },
+ "WorldCover_PUM_V2.0.pdf": {
+  "accessed": "2026-12-17",
+  "bytes": 4102952,
+  "sha256": "4301a3d95260d88bd4315f43ccf2a12ef74ad391109b9f36e22b6e51d8490107",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/docs/WorldCover_PUM_V2.0.pdf"
+ },
+ "_not_in_bucket": {
+  "checked": "2026-12-17",
+  "tiles": [
+   "N09E069",
+   "N12E069"
+  ]
+ }
+}

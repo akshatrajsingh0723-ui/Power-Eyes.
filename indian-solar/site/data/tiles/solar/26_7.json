@@ -1,0 +1,1 @@
+{"tile":"26_7","bounds":[75.0,32.0,76.0,33.0],"solar":{"cols":["lat","lon","kind","name","type","id","d","site","pos","m2"],"rows":[[32.4260677,75.9490074,"panels","","node",6505798428,241,null,"b",null]]},"solar_geom":{"type":"FeatureCollection","features":[]}}

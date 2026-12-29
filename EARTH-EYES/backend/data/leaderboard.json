@@ -1,0 +1,162 @@
+[
+  {
+    "id": "seed-ngo-1",
+    "category": "ngo",
+    "name": "SankalpTaru Foundation",
+    "trees": 148500,
+    "location": "Dehradun, Uttarakhand",
+    "lat": 30.3165,
+    "lon": 78.0322,
+    "createdAt": "2026-11-18T09:15:00.000Z"
+  },
+  {
+    "id": "seed-ngo-2",
+    "category": "ngo",
+    "name": "SayTrees Environmental Trust",
+    "trees": 112400,
+    "location": "Bengaluru, Karnataka",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "createdAt": "2026-11-21T11:30:00.000Z"
+  },
+  {
+    "id": "seed-ngo-3",
+    "category": "ngo",
+    "name": "Instituto Socioambiental",
+    "trees": 94200,
+    "location": "Santarém, Pará, Brazil",
+    "lat": -2.4431,
+    "lon": -54.7083,
+    "createdAt": "2026-11-12T14:20:00.000Z"
+  },
+  {
+    "id": "seed-ngo-4",
+    "category": "ngo",
+    "name": "Green Belt Movement",
+    "trees": 81600,
+    "location": "Nyeri, Rift Valley, Kenya",
+    "lat": -0.4201,
+    "lon": 36.9476,
+    "createdAt": "2026-11-25T08:40:00.000Z"
+  },
+  {
+    "id": "seed-ngo-5",
+    "category": "ngo",
+    "name": "Grow-Trees Community",
+    "trees": 67350,
+    "location": "Udaipur, Rajasthan",
+    "lat": 24.5854,
+    "lon": 73.7125,
+    "createdAt": "2026-11-08T10:05:00.000Z"
+  },
+  {
+    "id": "seed-ngo-6",
+    "category": "ngo",
+    "name": "Borneo Nature Foundation",
+    "trees": 53900,
+    "location": "Palangka Raya, Kalimantan",
+    "lat": -2.2136,
+    "lon": 113.9108,
+    "createdAt": "2026-11-28T06:50:00.000Z"
+  },
+  {
+    "id": "seed-ngo-7",
+    "category": "ngo",
+    "name": "Sundarbans Mangrove Collective",
+    "trees": 41800,
+    "location": "Gosaba, West Bengal",
+    "lat": 22.1642,
+    "lon": 88.8065,
+    "createdAt": "2026-12-01T07:25:00.000Z"
+  },
+  {
+    "id": "seed-ngo-8",
+    "category": "ngo",
+    "name": "Aravalli Rewilding Network",
+    "trees": 29450,
+    "location": "Gurugram, Haryana",
+    "lat": 28.4595,
+    "lon": 77.0266,
+    "createdAt": "2026-12-04T12:10:00.000Z"
+  },
+  {
+    "id": "seed-ind-1",
+    "category": "individual",
+    "name": "Raghavendra Kulkarni",
+    "trees": 4250,
+    "location": "Coorg, Karnataka",
+    "lat": 12.3375,
+    "lon": 75.8069,
+    "createdAt": "2026-11-19T10:00:00.000Z"
+  },
+  {
+    "id": "seed-ind-2",
+    "category": "individual",
+    "name": "Meera Deshmukh",
+    "trees": 3180,
+    "location": "Satara, Maharashtra",
+    "lat": 17.6805,
+    "lon": 74.0183,
+    "createdAt": "2026-11-23T15:15:00.000Z"
+  },
+  {
+    "id": "seed-ind-3",
+    "category": "individual",
+    "name": "Lucas Ferreira",
+    "trees": 2640,
+    "location": "Manaus, Amazonas, Brazil",
+    "lat": -3.119,
+    "lon": -60.0217,
+    "createdAt": "2026-11-15T16:45:00.000Z"
+  },
+  {
+    "id": "seed-ind-4",
+    "category": "individual",
+    "name": "Ananya Negi",
+    "trees": 1950,
+    "location": "Rishikesh, Uttarakhand",
+    "lat": 30.0869,
+    "lon": 78.2676,
+    "createdAt": "2026-11-29T08:30:00.000Z"
+  },
+  {
+    "id": "seed-ind-5",
+    "category": "individual",
+    "name": "Wanjiku Kamau",
+    "trees": 1420,
+    "location": "Nanyuki, Laikipia, Kenya",
+    "lat": 0.0167,
+    "lon": 37.0728,
+    "createdAt": "2026-12-02T09:20:00.000Z"
+  },
+  {
+    "id": "seed-ind-6",
+    "category": "individual",
+    "name": "Devendra Singh",
+    "trees": 980,
+    "location": "Jodhpur, Rajasthan",
+    "lat": 26.2389,
+    "lon": 73.0243,
+    "createdAt": "2026-12-05T11:00:00.000Z"
+  },
+  {
+    "id": "seed-ind-7",
+    "category": "individual",
+    "name": "Priya Nair",
+    "trees": 640,
+    "location": "Wayanad, Kerala",
+    "lat": 11.6854,
+    "lon": 76.132,
+    "createdAt": "2026-12-07T07:45:00.000Z"
+  },
+  {
+    "id": "seed-ind-8",
+    "category": "individual",
+    "name": "Harshvardhan Joshi",
+    "trees": 390,
+    "location": "Nainital, Uttarakhand",
+    "lat": 29.3919,
+    "lon": 79.4542,
+    "createdAt": "2026-12-09T13:15:00.000Z"
+  }
+]

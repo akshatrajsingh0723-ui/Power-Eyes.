@@ -1,0 +1,15 @@
+# Data pipeline (src/: rebuild app/data and site/data from the original sources) + tests (tests/, tools/check_site.py)
+-r requirements.txt
+geopandas==1.2.1
+shapely==2.2.0
+pyproj==3.8.0
+requests==2.34.2
+s2sphere==0.2.5
+osmium==4.4.0  # pyosmium: src/osm_extract.py, src/build_boundaries.py read the Geofabrik extract
+# solar farm screening (rasters, connected patches) and PDFs (evidence documents, the Lok Sabha annexure)
+rasterio==1.5.2
+scipy==1.18.1
+pypdf==7.2.0
+cryptography==51.0.0  # pypdf needs it for AES-encrypted PDFs (NISE report)
+pytest==9.2.0
+playwright==1.65.3  # tools/check_site.py (browser check); once: python -m playwright install chromium

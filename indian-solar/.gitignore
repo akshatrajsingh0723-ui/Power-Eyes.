@@ -1,0 +1,52 @@
+# Large raw and intermediate data: rebuild with `python src/fetch_data.py` (see DATA.md)
+data/processed/*
+data/raw/*
+# keep the small provenance files under version control; the data they describe stay ignored: each input folder's
+# manifest.json, the .sha256/.md5 next to saved files, the VIDA lists of the footprint files read in place, and the
+# OSM layer manifest (extract hashes, layer counts). A folder must be re-included before a file inside it can be.
+!data/raw/*/
+data/raw/*/*
+!data/raw/*/manifest.json
+!data/raw/*/*.sha256
+!data/raw/*/*.md5
+!data/raw/buildings/vida_*_files.json
+!data/processed/osm/
+data/processed/osm/*
+!data/processed/osm/manifest.json
+# keep the small adoption evidence files (official PDFs, tracker snapshot) under version control
+!data/raw/adoption/*
+# keep the small, dated OpenStreetMap solar snapshot (ODbL) as evidence
+!data/raw/osm/osm_solar_odisha_*
+!data/raw/osm/osm_places_odisha_*.sha256
+# small dated OSM ownership-tag snapshot (ODbL), evidence for app/data/farm_ownership.csv
+!data/raw/osm/osm_ownership_odisha_*
+data/raw/adoption/*.txt
+data/raw/adoption/solentra_odisha_????-??-??.html
+data/raw/adoption/pmsg_home.html
+data/raw/adoption/portal_try.html
+data/raw/adoption/_check.txt
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.log
+
+# originals kept locally (copied into docs/)
+/# Project Rooftop Solar Adoption Ac.txt
+/WhatsApp Image*
+dist/
+
+# India build: large model inputs (rebuilt by src/fetch_data.py; site/data is the published product)
+app/data/rooftop_grid.parquet
+app/data/rooftop_cell_all.parquet
+app/data/big_roofs*.csv
+app/data/building_bins.csv
+app/data/farm_patches.*
+app/data/farm_outlines.json
+app/data/osm_solar_geom.geojson
+app/data/districts.geojson
+app/data/states.geojson
+app/data/india.geojson
+!data/raw/adoption/solentra/
+data/raw/adoption/solentra/*.html

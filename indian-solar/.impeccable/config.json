@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-25T10:09:59.884Z",
+        "reason": "Claude measured: index.html sets no colours itself; its text uses style.css variables (--muted on --bg 7.53:1 dark, 5.45:1 light; --text 16.3:1/13.9:1), and the style.css scan was clean"
+      }
+    ]
+  }
+}
