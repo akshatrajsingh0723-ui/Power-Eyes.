@@ -20,6 +20,7 @@
 
 const rivers = require('./rivers.js');
 const gemma = require('./gemma.js');
+const guard = require('../frontend/forest-eyes/ai-guard.js');
 
 const STAC = 'https://planetarycomputer.microsoft.com/api/stac/v1/search';
 const DATA = 'https://planetarycomputer.microsoft.com/api/data/v1/item';
@@ -194,11 +195,13 @@ claim anything about dissolved oxygen, BOD, pH, metals or bacteria (satellites c
     });
     const r = gemma.parseJson(out.text);
     const list = v => (Array.isArray(v) ? v : []).slice(0, 4).map(x => String(x).slice(0, 240));
-    return {
+    const resObj = {
       source: out.gemma ? 'gemma' : 'backup', model: out.model,
       summary: String(r.summary || '').slice(0, 500),
       image_observations: list(r.image_observations), likely_causes: list(r.likely_causes), advice: list(r.advice),
     };
+    if (guard.hasBadOutput(resObj)) throw new Error('AI output blocked by safety filter.');
+    return resObj;
   } catch (err) {
     console.warn('[water] AI reading unavailable:', err.message);
     return null;
@@ -248,7 +251,7 @@ async function assess({ lat, lon, name }) {
     throw httpError(404, 'No clear view of open water here in recent images (clouds, or the river is narrower than ~20 m). Try a wider river or a lake.');
   }
   const latest = scenes[0];
-  const placeName = String(name || '').slice(0, 120) || `${point[0].toFixed(3)}, ${point[1].toFixed(3)}`;
+  const placeName = guard.sanitizePlaceName(name, `${point[0].toFixed(3)}, ${point[1].toFixed(3)}`, 120);
   const reading = await interpret(latest, scenes, placeName);
   return {
     place: placeName,

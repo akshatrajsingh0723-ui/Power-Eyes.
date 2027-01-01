@@ -2054,8 +2054,8 @@
 
     <!-- Input Box -->
     <div class="drawer-input-box">
-      <input type="text" id="aqua-input" class="drawer-input" placeholder="Ask a question..." onkeydown="if(event.key==='Enter') submitAquaMessage()" />
-      <button class="btn btn-primary" onclick="submitAquaMessage()">Send</button>
+      <input type="text" id="aqua-input" class="drawer-input" maxlength="1000" placeholder="Ask a question..." onkeydown="if(event.key==='Enter') submitAquaMessage()" />
+      <button class="btn btn-primary" id="aqua-send-btn" onclick="submitAquaMessage()">Send</button>
     </div>
   </aside>
 
@@ -3301,11 +3301,17 @@
       submitAquaMessage();
     }
 
+    let aquaBusy = false;
+
     async function submitAquaMessage() {
+      if (aquaBusy) return;
       const input = document.getElementById('aqua-input');
+      const sendBtn = document.getElementById('aqua-send-btn');
       const text = input.value.trim();
       if (!text) return;
 
+      aquaBusy = true;
+      if (sendBtn) sendBtn.disabled = true;
       appendChatMessage(text, 'user');
       input.value = '';
 
@@ -3314,14 +3320,15 @@
       appendChatMessage('Thinking...', 'aqua', loadingId);
 
       try {
+        const activeRiver = WORLD_RIVERS_REGISTRY?.[activeRiverId];
         const res = await fetch('/api/v1/aqua/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             query: text,
             context: {
-              riverName: WORLD_RIVERS_REGISTRY[activeRiverId].name,
-              coordinates: WORLD_RIVERS_REGISTRY[activeRiverId].centerCoords
+              riverName: activeRiver?.name || 'River Basin',
+              coordinates: Array.isArray(activeRiver?.centerCoords) ? activeRiver.centerCoords : []
             }
           })
         });
@@ -3337,13 +3344,18 @@
           }
         } else {
           const err = await res.json().catch(() => ({}));
-          if (res.status === 429) return appendChatMessage(formatMarkdown(err.error || 'Too many questions. Please wait a few minutes.'), 'aqua');
+          if ([400, 403, 429, 503].includes(res.status)) {
+            return appendChatMessage(formatMarkdown(err.error || 'Request could not be completed.'), 'aqua');
+          }
           appendFallbackAquaAnswer(text);
         }
       } catch (err) {
         const loadingElem = document.getElementById(loadingId);
         if (loadingElem) loadingElem.remove();
         appendFallbackAquaAnswer(text);
+      } finally {
+        aquaBusy = false;
+        if (sendBtn) sendBtn.disabled = false;
       }
     }
 
@@ -3372,12 +3384,13 @@ River Eyes can help with dam siting (power in MW), soil and foundations, floods 
       appendChatMessage(formatMarkdown(answer), 'aqua');
     }
 
-    function appendChatMessage(html, sender, customId) {
+    function appendChatMessage(content, sender, customId) {
       const container = document.getElementById('aqua-messages');
       const bubble = document.createElement('div');
       bubble.className = `chat-bubble ${sender}`;
       if (customId) bubble.id = customId;
-      bubble.innerHTML = html;
+      if (sender === 'user') bubble.textContent = content;
+      else bubble.innerHTML = content;
       container.appendChild(bubble);
       container.scrollTop = container.scrollHeight;
     }
@@ -3387,6 +3400,7 @@ River Eyes can help with dam siting (power in MW), soil and foundations, floods 
       return plainMath(text)
         // escape first: answers come from the model and must never become live HTML
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;')
         .replace(/### (.*?)\n/g, '<h3>$1</h3>')
         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
         .replace(/\*(.*?)\*/g, '<em>$1</em>')

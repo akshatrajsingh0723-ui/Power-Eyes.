@@ -395,7 +395,8 @@
       const data = mode === 'browser' ? await askInBrowser(payload) : await askServer(payload);
       typing.remove();
       const answer = data.answer || '…';
-      history.push({ role: 'treeko', text: answer });
+      if (data.refused) history.pop(); // keep refused turns out of conversation history
+      else history.push({ role: 'treeko', text: answer });
       const bubble = addBubble('treeko', answer);
       if (Array.isArray(data.sites) && data.sites.length) renderSites(bubble, data.sites);
       if (data.removedSites) {
@@ -508,6 +509,9 @@
   window.addEventListener('treeko:open', () => {
     if (panel && !panel.classList.contains('hidden')) close();
     else open();
+  });
+  window.addEventListener('site-config-loaded', e => {
+    if (e.detail?.features?.treeko === false && panel && !panel.classList.contains('hidden')) close();
   });
 
   window.ForestTreekoChat = { open, close, ask, _test: { renderMarkdown, currentContext, escapeHtml, whenModeKnown, savedKey } };

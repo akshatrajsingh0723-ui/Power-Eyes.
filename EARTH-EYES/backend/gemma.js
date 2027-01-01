@@ -156,7 +156,7 @@ async function generate({ system, contents, schema, timeoutMs, jsonMode } = {}, 
             running.delete(ctl);
             if (done) return;
             lastErr = err;
-            console.warn(`[gemma] ${step.provider}:${step.model} failed (${err.upstreamStatus || err.name}: ${String(err.message).slice(0, 120)})`);
+            console.warn(`[gemma] ${step.provider}:${step.model} failed (${err.upstreamStatus || err.name}: ${redactSecrets(String(err.message).slice(0, 120), cfg)})`);
             if (!isRetryable(err)) dead.add(step.model);
             setTimeout(launch, 300);
           });
@@ -174,7 +174,7 @@ async function generate({ system, contents, schema, timeoutMs, jsonMode } = {}, 
       return answer(step, await call(step, Math.min(left, 20000)));
     } catch (err) {
       lastErr = err;
-      console.warn(`[gemma] ${step.provider}:${step.model} failed (${err.upstreamStatus || err.name}: ${String(err.message).slice(0, 120)})`);
+      console.warn(`[gemma] ${step.provider}:${step.model} failed (${err.upstreamStatus || err.name}: ${redactSecrets(String(err.message).slice(0, 120), cfg)})`);
       await sleep(300);
     }
   }
@@ -183,10 +183,28 @@ async function generate({ system, contents, schema, timeoutMs, jsonMode } = {}, 
   throw httpError(502, 'Gemma 4 could not answer right now. Please try again.');
 }
 
-const isRetryable = err => RETRYABLE.has(err.upstreamStatus) || !!err.retry || err.name === 'TimeoutError' || err.name === 'AbortError';
+const NETWORK_ERR_CODES = new Set([
+  'ECONNRESET', 'ETIMEDOUT', 'ENOTFOUND', 'EAI_AGAIN', 'ECONNREFUSED',
+  'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_SOCKET',
+]);
+
+/** Remove configured keys, Google AIza keys, and Bearer tokens before writing logs. */
+function redactSecrets(text, cfg = settings()) {
+  let out = String(text ?? '');
+  for (const secret of [...(cfg?.geminiKeys || []), cfg?.bedrockKey || '']) {
+    if (secret && secret.length >= 6) out = out.split(secret).join('[REDACTED]');
+  }
+  out = out.replace(/AIza[0-9A-Za-z_-]{10,}/g, '[REDACTED]');
+  out = out.replace(/\bBearer\s+\S+/gi, 'Bearer [REDACTED]');
+  return out;
+}
+
+const isRetryable = err => RETRYABLE.has(err?.upstreamStatus) || !!err?.retry ||
+  err?.name === 'TimeoutError' || err?.name === 'AbortError' ||
+  err instanceof TypeError || NETWORK_ERR_CODES.has(err?.code || err?.cause?.code);
 // Google answers 400 "API key not valid" for a wrong key, 401/403 for a key without access
-const isKeyRejection = err => err.upstreamStatus === 401 || err.upstreamStatus === 403 ||
-  (err.upstreamStatus === 400 && /api[ _-]?key/i.test(String(err.message)));
+const isKeyRejection = err => err?.upstreamStatus === 401 || err?.upstreamStatus === 403 ||
+  (err?.upstreamStatus === 400 && /api[ _-]?key/i.test(String(err?.message || '')));
 
 // Keys that are resting: 'key' (rejected) or 'key|model' (that model's quota is used up) -> until (ms)
 const keyRest = new Map();
@@ -216,6 +234,7 @@ function restKey(cfg, key, model, err) {
  */
 function raceKeys(cfg, model, attempt, signal) {
   const keys = usableKeys(cfg, model);
+  if (!keys.length) return Promise.reject(httpError(503, 'No AI keys configured.'));
   const started = Date.now();
   return new Promise((resolve, reject) => {
     const ctls = keys.map(() => new AbortController());
@@ -225,7 +244,7 @@ function raceKeys(cfg, model, attempt, signal) {
     const settle = () => { settled = true; signal?.removeEventListener('abort', abortAll); };
     if (signal?.aborted) abortAll(); else signal?.addEventListener('abort', abortAll, { once: true });
     keys.forEach((key, i) => {
-      attempt(key, ctls[i].signal).then(text => {
+      Promise.resolve().then(() => attempt(key, ctls[i].signal)).then(text => {
         if (settled) return;
         settle();
         ctls.forEach((c, j) => { if (j !== i) c.abort(); }); // the slower keys are cancelled
@@ -363,4 +382,4 @@ function parseJson(text) {
   }
 }
 
-module.exports = { generate, parseJson, describe, settings, looksDegenerate, raceKeys, keyRest };
+module.exports = { generate, parseJson, describe, settings, looksDegenerate, raceKeys, keyRest, redactSecrets };

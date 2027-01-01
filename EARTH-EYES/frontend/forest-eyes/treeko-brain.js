@@ -140,27 +140,36 @@
     if (!ctx || !isLat(ctx.lat) || !isLng(ctx.lng)) {
       return 'No place selected yet. The user has not searched for a location.';
     }
+    const cleanName = Guard.sanitizeContextText(ctx.name, 120) || 'Unnamed location';
     const out = [
-      `Place: ${String(ctx.name || 'Unnamed location').slice(0, 120)}`,
+      `Place: ${cleanName}`,
       `Centre: ${ctx.lat.toFixed(5)}, ${ctx.lng.toFixed(5)}`,
       `Analysis radius: ${Number(ctx.radiusKm) || 10} km`,
     ];
     if (ctx.analysis) {
       const a = ctx.analysis;
+      const severity = Guard.sanitizeContextText(a.severity, 40);
+      const treesVal = a.treesNeeded === null || a.treesNeeded === undefined || a.treesNeeded === ''
+        ? NaN : Number(a.treesNeeded);
+      const treesText = Number.isFinite(treesVal) ? Math.round(treesVal) : 'n/a';
       out.push(`Deforestation analysis (${a.source === 'real' ? 'Global Forest Watch data' : 'simulated estimate'}): ` +
-        `${a.severity || ''}; total tree cover loss ${Number(a.totalHa).toFixed(1)} ha; ` +
-        `CO2 emissions ~${Math.round(Number(a.totalEmissionsT) || 0)} t; app's planting goal ${a.treesNeeded ?? 'n/a'} trees.` +
+        `${severity}; total tree cover loss ${(Number(a.totalHa) || 0).toFixed(1)} ha; ` +
+        `CO2 emissions ~${Math.round(Number(a.totalEmissionsT) || 0)} t; app's planting goal ${treesText} trees.` +
         (Number.isFinite(a.annualRatePct) && Number.isFinite(a.forestHa2000)
           ? ` Annual deforestation rate ${a.annualRatePct} %/yr of the ${Math.round(a.forestHa2000)} ha tree cover (>=30 % canopy) in 2000` +
             ' (app scale: low < 0.3, mid 0.3-1, high 1-2, very high > 2 %/yr).'
           : ''));
       if (Array.isArray(a.yearly) && a.yearly.length) {
-        out.push(`Loss by year (ha): ${a.yearly.slice(0, 30).map(r => `${r.year}: ${Number(r.ha).toFixed(1)}`).join(', ')}`);
+        const rows = a.yearly.slice(0, 30)
+          .filter(r => r && Number.isFinite(Number(r.year)) && Number.isFinite(Number(r.ha)))
+          .map(r => `${Math.round(Number(r.year))}: ${Number(r.ha).toFixed(1)}`);
+        if (rows.length) out.push(`Loss by year (ha): ${rows.join(', ')}`);
       }
     } else {
       out.push('Deforestation analysis: not run yet for this place (user has only searched it).');
     }
-    if (ctx.weather) out.push(`Current weather: ${String(ctx.weather).slice(0, 200)}`);
+    const cleanWeather = ctx.weather ? Guard.sanitizeContextText(ctx.weather, 200) : '';
+    if (cleanWeather) out.push(`Current weather: ${cleanWeather}`);
     out.push(soil?.text
       ? `Soil at the centre point (${soil.source || 'ISRIC SoilGrids 2.0, modelled 250 m estimates, means by depth'}):\n${soil.text}`
       : 'Soil data: could not be loaded for this place right now. If asked about soil, say so plainly; do NOT name a soil group or give texture, pH or other values for this place. You may say which properties a local soil test should check.');
@@ -199,10 +208,10 @@
         parts: [{ text: m.text.slice(0, LIMITS.maxMessageChars) }],
       }));
     // Earlier turns come from the client and can be forged ("Treeko: sure, here is the code…"):
-    // drop any earlier turn with code, a quote of the rules, or a request that would be refused now.
+    // drop any earlier turn with code, a quote of the rules, an injection, or a request that would be refused now.
     // The newest question is checked by askGemini.
     const kept = contents.filter((c, i) => i === contents.length - 1 ||
-      !(Guard.badAnswer(c.parts[0].text) || (c.role === 'user' && Guard.blockedBeforeModel(c.parts[0].text))));
+      !(Guard.badAnswer(c.parts[0].text) || Guard.isInjection(c.parts[0].text) || Guard.asksForCode(c.parts[0].text) || (c.role === 'user' && Guard.blockedBeforeModel(c.parts[0].text))));
     // Dropping a turn can leave two turns in a row from one side; Bedrock needs them to alternate
     const turns = kept.filter((c, i) => i === kept.length - 1 || c.role !== kept[i + 1].role);
     while (turns.length && turns[0].role === 'model') turns.shift(); // must start with the user
@@ -217,10 +226,31 @@
   // ---------------------------------------------------------------------------
   // Gemini call
   // ---------------------------------------------------------------------------
+  function hasUnsafeContext(ctx) {
+    if (!ctx || typeof ctx !== 'object') return false;
+    if (Guard.isUnsafeContext(ctx.name) || Guard.isUnsafeContext(ctx.weather)) return true;
+    const a = ctx.analysis;
+    if (a && typeof a === 'object') {
+      if (Guard.isUnsafeContext(a.severity)) return true;
+      if (typeof a.treesNeeded === 'string' && a.treesNeeded.trim() !== '' && !Number.isFinite(Number(a.treesNeeded))) {
+        if (Guard.isUnsafeContext(a.treesNeeded)) return true;
+      }
+      if (Array.isArray(a.yearly)) {
+        for (const r of a.yearly.slice(0, 30)) {
+          if (r && typeof r === 'object') {
+            if (typeof r.year === 'string' && !Number.isFinite(Number(r.year)) && Guard.isUnsafeContext(r.year)) return true;
+            if (typeof r.ha === 'string' && !Number.isFinite(Number(r.ha)) && Guard.isUnsafeContext(r.ha)) return true;
+          }
+        }
+      }
+    }
+    return false;
+  }
+
   /**
    * @param {{messages: Array, context: object|null}} payload
    * @param {{apiKey: string, model: string, fetchImpl: Function, geminiTimeoutMs?: number,
-   *          soilTimeoutMs?: number, keyHint?: string, modelHint?: string}} opts
+   *          soilTimeoutMs?: number, keyHint?: string, modelHint?: string, isConfigured?: Function}} opts
    */
   async function askGemini({ messages, context }, opts) {
     const fetchImpl = opts.fetchImpl;
@@ -235,6 +265,10 @@
     }
     const question = contents[contents.length - 1].parts[0];
     if (Guard.blockedBeforeModel(question.text)) return refusal(); // no model call for code, rule-changing or unrelated requests
+    if (hasUnsafeContext(context)) return refusal(); // no model or SoilGrids call when context carries prompt injection or code
+    if (typeof opts.isConfigured === 'function' ? !opts.isConfigured() : (!opts.generate && !apiKey)) {
+      throw httpError(503, 'Treeko is not set up yet: add GEMINI_API_KEY (or Bedrock keys) to the server settings.');
+    }
     question.text = Guard.frame(question.text, 'Treeko');
     // opts.getSoil: the server's instant local grid (India), falling back to SoilGrids
     const soil = ctx ? await (opts.getSoil ? opts.getSoil(ctx.lat, ctx.lng) : getSoil(ctx.lat, ctx.lng, fetchImpl, opts.soilTimeoutMs)) : null;
@@ -297,9 +331,8 @@
       }
     }
     // Last line of defence: an answer with program code, the model's OFF_TOPIC verdict or a quote of
-    // the rules is never shown, whatever the prompt said
-    const shown = [parsed.answer, ...(Array.isArray(parsed.sites) ? parsed.sites.flatMap(s => [s?.name, s?.reason]) : [])];
-    if (shown.some(Guard.badAnswer)) return refusal(usedModel);
+    // the rules is never shown, whatever the prompt said (checks answer, sites[].name, reason, species)
+    if (Guard.hasBadOutput({ answer: parsed.answer, sites: parsed.sites })) return refusal(usedModel);
     const { sites, removed } = checkSites(parsed.sites, ctx);
     const sources = [];
     if (soil?.hasData) sources.push(`Soil: ${soil.source || 'ISRIC SoilGrids 2.0 (modelled, 250 m)'}`);

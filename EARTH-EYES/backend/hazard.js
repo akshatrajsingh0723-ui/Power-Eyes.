@@ -17,6 +17,7 @@
 'use strict';
 
 const gemma = require('./gemma.js');
+const guard = require('../frontend/forest-eyes/ai-guard.js');
 const rivers = require('./rivers.js');
 const brain = require('../frontend/forest-eyes/treeko-brain.js');
 const terrainTiles = require('./elevation.js');
@@ -351,7 +352,7 @@ async function assess({ lat, lon, name, focus }) {
   if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 85 || Math.abs(lon) > 180) {
     throw httpError(400, 'Valid lat and lon are required.');
   }
-  const place = String(name || '').slice(0, 120) || `${lat.toFixed(4)}, ${lon.toFixed(4)}`;
+  const place = guard.sanitizePlaceName(name, `${lat.toFixed(4)}, ${lon.toFixed(4)}`, 120);
   const t0 = Date.now();
   console.log(`[hazard] assessing ${place}`);
 
@@ -409,8 +410,10 @@ RULES
   try {
     const out = await gemma.generate({ system, contents: [{ role: 'user', parts }], schema: SCHEMA, timeoutMs: 45000 });
     reading = sanitize(gemma.parseJson(out.text));
+    if (guard.hasBadOutput(reading)) throw new Error('AI output blocked by safety filter.');
     model = out.model; provider = out.provider;
   } catch (err) {
+    reading = null;
     aiError = err instanceof SyntaxError ? 'The model answer was not valid JSON.' : err.message;
   }
   // readingSource tells the UI exactly who produced the reading: 'gemma', 'gemini' (fallback) or 'rules'.

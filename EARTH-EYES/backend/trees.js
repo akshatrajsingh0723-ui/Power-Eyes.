@@ -24,6 +24,7 @@
 const fs = require('fs');
 const path = require('path');
 const gemma = require('./gemma.js');
+const guard = require('../frontend/forest-eyes/ai-guard.js');
 const site = require('./site.js');
 const soilIndia = require('./soil.js');
 const elevation = require('./elevation.js');
@@ -517,7 +518,7 @@ async function report(body) {
   if (!sp) throw httpError(400, 'Unknown tree.');
   const rainfallMm = Number(body.rainfallMm);
   const opts = Number.isFinite(rainfallMm) && rainfallMm > 0 && rainfallMm < 15000 ? { rainfallMm } : {};
-  const place = String(body.name || '').slice(0, 120) || `${lat.toFixed(4)}, ${lon.toFixed(4)}`;
+  const place = guard.sanitizePlaceName(body.name, `${lat.toFixed(4)}, ${lon.toFixed(4)}`, 120);
   const t0 = Date.now();
 
   const data = await gather(lat, lon);
@@ -575,8 +576,10 @@ ${Object.entries(REPORT_FIELDS).map(([k, v]) => `"${k}": ${v}`).join('\n')}`;
       timeoutMs: 40000,
     });
     out = sanitize(gemma.parseJson(answer.text));
+    if (guard.hasBadOutput(out)) throw new Error('AI output blocked by safety filter.');
     model = answer.model;
   } catch (err) {
+    out = null;
     aiError = err instanceof SyntaxError ? 'The model answer was not valid JSON.' : err.message;
   }
   const reportSource = !out ? 'rules' : model.startsWith('gemma') ? 'gemma' : 'backup';

@@ -10,7 +10,9 @@
 const fs = require('fs');
 const path = require('path');
 
-const DATA_FILE = path.join(__dirname, 'data', 'site-config.json');
+const DATA_FILE = process.env.SITE_CONFIG_FILE
+  ? path.resolve(process.env.SITE_CONFIG_FILE)
+  : path.join(__dirname, 'data', 'site-config.json');
 
 const DEFAULT_CONFIG = {
   branding: {

@@ -48,11 +48,21 @@ const { summariseSoil, checkSites, systemPrompt, toContents, haversineKm, soilCa
 // Optional shared model client (the Earth Intelligence server plugs in Gemma 4 here).
 // Without it, Treeko calls Gemini directly with GEMINI_MODEL as before.
 let generator = null;
-function setGenerator(fn) { generator = typeof fn === 'function' ? fn : null; }
+let generatorConfigured = null;
+function setGenerator(fn, isConfiguredFn) {
+  generator = typeof fn === 'function' ? fn : null;
+  generatorConfigured = typeof isConfiguredFn === 'function' ? isConfiguredFn : null;
+}
+
+function isKeyConfigured() {
+  if (generator && generatorConfigured) return !!generatorConfigured();
+  return !!(process.env.GEMINI_API_KEYS || process.env.GEMINI_API_KEY || CONFIG.apiKey).trim();
+}
 
 function askGemini(payload, fetchImpl = fetch) {
   return brain.askGemini(payload, {
     generate: generator ? req => generator(req, fetchImpl) : undefined,
+    isConfigured: isKeyConfigured,
     apiKey: CONFIG.apiKey,
     model: CONFIG.model,
     fetchImpl,
@@ -141,17 +151,16 @@ async function handleApi({ method, path, query = {}, body = '' }, fetchImpl = fe
   const route = i >= 0 ? path.slice(i) : path;
   try {
     if (route === '/api/health' || route === '/api/treeko/health') {
-      return { status: 200, json: { ok: true, model: generator ? 'gemma (shared client)' : CONFIG.model, keyConfigured: !!CONFIG.apiKey, gfwKeyConfigured: !!CONFIG.gfwKey } };
+      return { status: 200, json: { ok: true, model: generator ? 'gemma (shared client)' : CONFIG.model, keyConfigured: isKeyConfigured(), gfwKeyConfigured: !!CONFIG.gfwKey } };
     }
     if (Buffer.byteLength(body || '') > CONFIG.maxBodyBytes) throw httpError(413, 'Message too long.');
     if (route === '/api/treeko') {
       if (method !== 'POST') throw httpError(405, 'Use POST.');
-      if (!CONFIG.apiKey) {
-        throw httpError(503, 'Treeko is not set up yet: add GEMINI_API_KEY to the server settings (.env locally, Lambda environment on AWS).');
-      }
       let payload;
       try { payload = JSON.parse(body || '{}'); } catch { throw httpError(400, 'Bad request.'); }
-      if (!Array.isArray(payload.messages)) throw httpError(400, 'Bad request.');
+      if (!payload || typeof payload !== 'object' || Array.isArray(payload) || !Array.isArray(payload.messages)) {
+        throw httpError(400, 'Bad request.');
+      }
       return { status: 200, json: await askGemini(payload, fetchImpl) };
     }
     if (route === '/api/gfw/geostore') {
