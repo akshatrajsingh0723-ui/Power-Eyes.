@@ -1,0 +1,60 @@
+# Deploys EARTH-EYES to Render (power-eyes.onrender.com) on every push to main.
+#
+# Why this exists: the Render service was created from the public repository URL, and Render
+# does not auto-deploy such services. This workflow runs the tests and, if they pass, calls the
+# service's deploy hook, which deploys the newest commit on main.
+#
+# Setup, once: Render dashboard > power-eyes > Settings > Deploy Hook, copy the URL. Then in GitHub:
+# Settings > Secrets and variables > Actions > New repository secret, name RENDER_DEPLOY_HOOK_URL.
+# Anyone who has that URL can start deploys, so keep it in the secret only.
+#
+# Push with "[skip ci]" in the commit message to skip a deploy. Run it by hand from the Actions tab.
+name: Deploy to Render
+
+on:
+  push:
+    branches: [main]
+    # Same rule as the Render service's root directory: only changes to the app redeploy it
+    paths:
+      - "EARTH-EYES/**"
+      - ".github/workflows/render-deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push replaces a waiting run; the hook always deploys the newest commit anyway
+concurrency:
+  group: render-deploy
+  cancel-in-progress: true
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: EARTH-EYES
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22" # same as NODE_VERSION on Render
+
+      - name: Run tests
+        working-directory: EARTH-EYES
+        run: npm test
+
+      - name: Start Render deploy
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "::error::Secret RENDER_DEPLOY_HOOK_URL is not set. See the setup note at the top of this file."
+            exit 1
+          fi
+          # The answer holds only the new deploy's id, never the hook URL
+          curl --fail-with-body --silent --show-error --max-time 30 --retry 3 --retry-all-errors \
+            -X POST "$RENDER_DEPLOY_HOOK_URL"
+          echo
+          echo "Deploy started. Progress: https://dashboard.render.com/web/srv-dcpnv90ae00c739a2bog/deploys"
